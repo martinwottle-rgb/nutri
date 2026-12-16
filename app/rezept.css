@@ -29,3 +29,15 @@
 .r-auf { flex: none; font-weight: 600; color: var(--r-eiweiss); }
 
 .r-original { display: grid; place-items: center; text-decoration: none; }
+
+/* Warum eine Kombination gut ist */
+button.r-paar { width: 100%; min-height: 44px; border-width: 0 0 1px; background: none; color: inherit; text-align: left; cursor: pointer; }
+.r-paar .r-auf { margin-left: auto; }
+.r-paar > .zeichen { transition: rotate 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+.r-paar[aria-expanded="true"] > .zeichen { rotate: 180deg; }
+.r-warum { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 10px; font-size: var(--klein); }
+.r-warum[hidden] { display: none; }
+.r-warum p { margin: 0; line-height: 1.45; }
+.r-warum .r-tab { font-size: var(--klein); }
+.r-warum .r-zus { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .r-paar > .zeichen { transition: none; } }

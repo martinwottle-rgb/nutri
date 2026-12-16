@@ -1,7 +1,8 @@
 // Seite Heute: Das Gericht füllt den Bildschirm. Oben Mahlzeit und Tagesstand, unten die Knöpfe. Wischen wählt.
 import { zeichen } from './bilder.js';
-import { bildFeld, foto } from './fotos.js';
+import { bildFeld, foto, teller } from './fotos.js';
 import { baueFilter, filterAn } from './alltag.js';
+import { oeffneTeller } from './teller.js';
 import { auswahl } from './bauteile.js';
 import { feder, gummi, tempoMesser, legeAb } from './bewegung.js';
 import { zeig } from './wachsen.js';
@@ -65,21 +66,29 @@ function aenderungen(k) {
 /** Farben eines Fotos für alles, was darauf steht */
 function faerbe(e, k) { const f = foto(k); e.style.setProperty('--grund', f.grund); e.style.setProperty('--text', f.hell ? '#2a1530' : '#ffffff'); e.style.setProperty('--an', f.hell ? '#2a1530' : '#ffffff'); e.style.setProperty('--an-text', f.hell ? '#ffffff' : '#2a1530'); return e; }
 
+/** Was die drei Richtungen tun. Die Marken auf der Karte und die Einführung zeigen dieselben Namen. */
+const WEGE = [['h-ja', 'haken', 'Koche ich', 'rechts'], ['h-nein', 'kreuz', 'Nein', 'links'], ['h-hoch', 'merken', 'Merken', 'hoch']];
+const GEWISCHT = 'nutri-gewischt';
+const schonGewischt = () => { try { return localStorage.getItem(GEWISCHT) === '1'; } catch { return true; } };
+const merkeGewischt = () => { try { localStorage.setItem(GEWISCHT, '1'); } catch { /* dann eben noch einmal */ } };
+/** Einführung auf der ersten Karte, verschwindet mit dem ersten Antippen */
+function baueHilfe() { const h = verdeckt(el('div', 'h-hilfe')); for (const [klasse, , name, pfeil] of WEGE) { const w = el('span', `h-weg ${klasse}-weg`); w.append(zeichen(pfeil), name); h.append(w); } return h; }
+
 /** Eine Karte: Foto auf seiner eigenen Farbe, Name, eine Zeile Werte. oben: die Wischkarte mit Marken. */
 function karteEl(k, oben) {
   const e = faerbe(el('article', oben ? 'h-karte h-oben' : 'h-karte'), k), text = el('div', 'h-text'), werte = el('p', 'h-werte');
-  if (k.topf || k.status === 'gegessen') { const m = el('span', 'h-marke'); m.append(zeichen(k.status === 'gegessen' ? 'haken' : 'box'), k.status === 'gegessen' ? 'Gegessen' : 'Box'); text.append(m); }
+  const marke = k.aus ? null : k.status === 'gegessen' ? ['haken', 'Gegessen'] : k.gewaehlt ? ['haken', 'Gewählt'] : k.topf ? ['box', 'Box'] : null; if (marke) { const m = el('span', 'h-marke'); m.append(zeichen(marke[0]), marke[1]); text.append(m); }
   text.append(el('h2', 'h-name', k.titel));
   const aend = k.fremd ? '' : aenderungen(k); if (aend) text.append(el('p', 'h-zeile', aend));
   const menge = k.fremd ? k.gramm : k.topf ? k.gegart : null;
   for (const t of [`${zahl(k.werte.kcal)}${NBSP}kcal`, `${zahl(k.werte.eiweiss)}${NBSP}g${NBSP}Eiweiß`, menge ? `${zahl(menge)}${NBSP}g` : k.fremd ? null : `${zahl(k.zeit)}${NBSP}min`]) if (t) werte.append(el('span', '', t));
-  text.append(werte); e.append(bildFeld(k, 'h-bild'), text);
-  if (oben) for (const [klasse, name] of [['h-ja', 'herz'], ['h-nein', 'kreuz'], ['h-hoch', 'auf']]) e.append(verdeckt(el('span', `h-urteil ${klasse}`, zeichen(name))));
+  if (!k.aus) text.append(werte); e.append(bildFeld(k, 'h-bild'), text);
+  if (oben) { for (const [klasse, bild, name] of WEGE) { const u = verdeckt(el('span', `h-urteil ${klasse}`, zeichen(bild))); u.append(el('span', '', name)); e.append(u); } if (!schonGewischt()) e.append(baueHilfe()); }
   return e;
 }
 
 /** Vergleichswerte einer Karte für die Änderungserkennung. */
-const kartenDaten = (k) => (k ? [k.schluessel, k.titel, k.werte, k.zeit, k.variante, k.hauptzutaten, k.anders, k.topf, k.gegart, k.status] : null);
+const kartenDaten = (k) => (k ? [k.schluessel, k.titel, k.werte, k.zeit, k.variante, k.hauptzutaten, k.anders, k.topf, k.gegart, k.status, k.gewaehlt] : null);
 
 /**
  * Seite Heute. Zeichnet in ort, meldet sich bei z an und gibt die Abmeldefunktion zurück.
@@ -91,10 +100,10 @@ export function zeigeHeute(ort, z, werkzeug) {
   // ---------- Aufbau (bleibt bestehen) ----------
   const wurzel = el('div', 'h-seite');
   const kopf = el('div', 'h-kopf'), titelEl = el('h1', 'nur-vorlesen'), leiste = el('div', 'h-leiste'), ringe = baueRinge(), ringKnopf = knopf('h-ringe', ringe.svg, 'ringe', () => werkzeug.geh('bilanz'), 'Bilanz');
-  const zweite = el('div', 'h-zweite'), datumEl = knopf('h-tag', '', 'tag', () => z.waehleTag(z.heute)), zurueckPlatz = el('span', 'h-zurueck'), filter = baueFilter(z);
-  const filterKnopf = knopf('rund', zeichen('filter'), 'filter', () => { filterAuf = filter.box.hidden; filterKnopf.setAttribute('aria-expanded', String(filterAuf)); zeig(filter.box, filterAuf); }, 'Filter'); let filterAuf = filterAn(z.filter);
+  const zweite = el('div', 'h-zweite'), datumEl = knopf('h-tag', '', 'tag', () => { tageAuf = tageEl.hidden; datumEl.setAttribute('aria-expanded', String(tageAuf)); zeig(tageEl, tageAuf); }), tageEl = el('div', 'a-filter h-tage'), gemerktEl = el('div', 'h-gemerkt'), zurueckPlatz = el('span', 'h-zurueck'), filter = baueFilter(z);
+  const filterKnopf = knopf('rund', zeichen('filter'), 'filter', () => { filterAuf = filter.box.hidden; filterKnopf.setAttribute('aria-expanded', String(filterAuf)); zeig(filter.box, filterAuf); }, 'Filter'); let filterAuf = filterAn(z.filter), tageAuf = false; tageEl.hidden = true; gemerktEl.hidden = true;
   filter.box.hidden = !filterAuf; filterKnopf.setAttribute('aria-expanded', String(filterAuf));
-  const reiheEins = el('div', 'h-eins'); reiheEins.append(leiste, ringKnopf); zweite.append(zurueckPlatz, datumEl, filterKnopf); kopf.append(titelEl, reiheEins, zweite, filter.box);
+  const reiheEins = el('div', 'h-eins'); reiheEins.append(leiste, ringKnopf); zweite.append(zurueckPlatz, datumEl, filterKnopf); kopf.append(titelEl, reiheEins, zweite, tageEl, filter.box, gemerktEl);
   const bereich = el('div', 'h-bereich');
   const inhalt = el('div', 'h-inhalt');
   // Flug-Ebene: geworfene Karten bleiben hier, auch wenn der Inhalt neu gebaut wird
@@ -120,7 +129,8 @@ export function zeigeHeute(ort, z, werkzeug) {
     const d = z.datum;
     const tag = new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
     const name = d === z.heute ? 'Heute' : d === z.plusTage(z.heute, 1) ? 'Morgen' : tag.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
-    titelEl.textContent = name; datumEl.textContent = name; datumEl.setAttribute('aria-label', `${name}, zurück zu heute`); datumEl.hidden = d === z.heute;
+    titelEl.textContent = name; datumEl.replaceChildren(name, zeichen('klapp')); datumEl.setAttribute('aria-label', `Plan für ${name}, Tag wählen`); datumEl.setAttribute('aria-expanded', String(tageAuf)); datumEl.classList.toggle('h-anders', d !== z.heute);
+    tageEl.replaceChildren(...Array.from({ length: 7 }, (_, i) => { const x = z.plusTage(z.heute, i), t = new Date(`${x}T12:00:00`), b = knopf('a-chip', t.toLocaleDateString('de-DE', { weekday: 'short' }), `tag:${x}`, () => { tageAuf = false; zeig(tageEl, false); if (x !== z.datum) z.waehleTag(x); else kopfAktualisieren(); }); b.setAttribute('aria-pressed', String(x === d)); b.setAttribute('aria-label', i ? t.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) : 'Heute'); return b; }));
     const u = z.uebersicht(), sage = [];
     for (const r of ringe.liste) {
       const ziel = u.ziele[r.id] || 0, anteil = (w) => (ziel > 0 ? klemme(w / ziel, 0, 1) : 0);
@@ -170,15 +180,15 @@ export function zeigeHeute(ort, z, werkzeug) {
     const offen = p.status === 'offen';
     filterKnopf.hidden = !offen; zeig(filter.box, offen && filterAuf);
     filter.zeichne(); filterKnopf.classList.toggle('h-aktiv', filterAn(z.filter));
-    const karten = offen ? z.karten(3) : [];
+    const karten = offen ? z.karten(3) : []; gemerktAktualisieren(offen ? z.gemerkte() : []);
     const rez = offen ? null : z.rezept(p.id);
-    const neu = JSON.stringify([p.id, p.status, z.filter, karten.map(kartenDaten), kartenDaten(rez)]);
+    const fehlt = rez?.fremd ? z.luecke() : 0, neu = JSON.stringify([p.id, p.status, rez?.teile, fehlt, z.filter, karten.map(kartenDaten), kartenDaten(rez)]);
     if (!zwang && neu === sig) return;
     sig = neu;
     const fokus = inhalt.contains(document.activeElement) ? document.activeElement.dataset.f : undefined;
     let neuer;
     if (offen) neuer = baueOffen(karten);
-    else if (rez) neuer = baueRuhig(rez, p.id);
+    else if (rez) neuer = baueRuhig(rez, p.id, fehlt);
     else neuer = el('div');
     const anderer = zuvor && (zuvor.i !== z.plaetze().findIndex((x) => x.id === p.id) || zuvor.tag !== z.datum || zuvor.offen !== offen);
     if (anderer) legeAb(inhalt, inhalt);
@@ -187,6 +197,15 @@ export function zeigeHeute(ort, z, werkzeug) {
     bewege(neuer, p, offen);
     if (fokus) inhalt.querySelector(`[data-f="${fokus}"]`)?.focus({ preventScroll: true });
   }
+
+  /** Beiseite gelegte Gerichte als Teller unter dem Filter. Antippen holt sie zurück. */
+  function gemerktAktualisieren(l) {
+    const da = new Map([...gemerktEl.children].map((b) => [b.dataset.f, b])), neu = l.map((g) => da.get(`gemerkt:${g.schluessel}`) ?? (() => { const b = knopf('h-teller', teller(g), `gemerkt:${g.schluessel}`, () => z.hole(g.schluessel), `${g.titel} zurückholen`); b.title = g.titel; return b; })());
+    for (const b of neu) if (!b.isConnected && !RUHE.matches) b.firstChild.animate([{ scale: '0.4', opacity: 0 }, { scale: '1', opacity: 1 }], { duration: 320, delay: 180, fill: 'backwards', easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)' });
+    if (neu.length) gemerktEl.replaceChildren(verdeckt(zeichenIn('merken')), ...neu);
+    gemerktEl.hidden = !neu.length;
+  }
+  const zeichenIn = (n) => el('span', 'h-gemerkt-zeichen', zeichen(n));
 
   /** Derselbe Platz: Die hinteren Karten rücken vor, Neues klappt auf. Anderer Platz: Der Inhalt schiebt sich aus der Richtung herein. */
   let zuvor = null;
@@ -230,7 +249,7 @@ export function zeigeHeute(ort, z, werkzeug) {
     const knoepfe = faerbe(el('div', 'h-knoepfe'), karten[0]);
     knoepfe.append(
       knopf('h-neben', zeichen('kreuz'), 'nein', () => oben.wirf('nein'), 'Nein'),
-      knopf('h-neben', zeichen('auf'), 'spaeter', () => oben.wirf('spaeter'), 'Heute nicht'),
+      knopf('h-neben', zeichen('merken'), 'gemerkt', () => oben.wirf('gemerkt'), 'Merken'),
       knopf('knopf', 'Koche ich', 'nimm', () => oben.wirf('nimm')),
       knopf('h-neben', zeichen('mehr'), 'ersatz', () => werkzeug.oeffneErsatz(z.platzId), 'Stattdessen'),
     );
@@ -239,7 +258,7 @@ export function zeigeHeute(ort, z, werkzeug) {
   }
 
   /** Belegter Platz: ruhige Karte, Tippen öffnet das Rezept, darunter die Aktionen. */
-  function baueRuhig(rez, id) {
+  function baueRuhig(rez, id, fehlt) {
     const huelle = el('div', 'h-offen');
     const stapel = el('div', 'h-stapel');
     const e = karteEl(rez, false);
@@ -247,16 +266,18 @@ export function zeigeHeute(ort, z, werkzeug) {
     e.tabIndex = 0;
     e.setAttribute('role', 'button');
     e.dataset.f = 'karte';
-    const oeffnen = () => werkzeug.oeffneRezept(id);
-    // Auswärtiges hat kein Rezept
-    if (rez.fremd) { e.removeAttribute('role'); e.removeAttribute('tabindex'); } else {
+    // Auswärtiges hat kein Rezept, Antippen ändert Menge und Teile
+    const oeffnen = () => { if (rez.fremd) oeffneTeller(z, { titel: rez.titel, symbol: rez.symbol, teile: rez.teile, knopfText: 'Fertig', beiFertig: (was) => z.aendereFremd(id, was) }); else werkzeug.oeffneRezept(id); };
+    if (rez.fremd && !rez.teile?.length) { e.removeAttribute('role'); e.removeAttribute('tabindex'); } else {
       e.addEventListener('click', oeffnen);
       e.addEventListener('keydown', (v) => { if (v.key === 'Enter') oeffnen(); });
     }
     stapel.append(e);
     const aktionen = faerbe(el('div', 'h-knoepfe'), rez), anderes = (klasse) => knopf(klasse, 'Anderes', 'anders', () => z.oeffne(id)), mehr = () => knopf('h-neben', zeichen('mehr'), 'ersatz', () => werkzeug.oeffneErsatz(id), 'Stattdessen');
     // Auswärtiges wird nicht gekocht: gleich wieder frei geben statt nur „nicht gegessen“. Essen kann man erst am Tag selbst.
-    if (rez.status === 'gegessen') aktionen.append(rez.fremd ? anderes('knopf zweit') : knopf('knopf zweit', 'Doch nicht gegessen', 'doch', () => z.gegessen(id, false)));
+    const snack = () => { const b = knopf('knopf h-snack', 'Snack dazu', 'snack', () => z.snackDazu()); b.prepend(zeichen('plus')); return b; };
+    if (rez.aus) aktionen.append(anderes('knopf zweit'), ...(fehlt ? [snack()] : []));
+    else if (rez.status === 'gegessen') aktionen.append(...(rez.fremd ? [anderes('knopf zweit'), ...(fehlt ? [snack()] : [])] : [knopf('knopf zweit', 'Doch nicht gegessen', 'doch', () => z.gegessen(id, false))]));
     else { if (z.datum <= z.heute) aktionen.append(anderes('knopf zweit'), knopf('knopf', 'Gegessen', 'gegessen', () => z.gegessen(id, true))); else aktionen.append(anderes('knopf')); if (!rez.fremd) aktionen.append(mehr()); }
     huelle.append(stapel, aktionen);
     return huelle;
@@ -273,7 +294,7 @@ export function zeigeHeute(ort, z, werkzeug) {
       marke('h-ja').style.opacity = klemme(px / (0.35 * w), 0, 1);
       marke('h-nein').style.opacity = klemme(-px / (0.35 * w), 0, 1);
       e.classList.toggle('h-zieht', Math.abs(px) + Math.abs(py) > 2);
-      marke('h-hoch').style.opacity = klemme(-py / (0.3 * h), 0, 1);
+      marke('h-hoch').style.opacity = klemme(-py / (0.2 * h), 0, 1);
     };
     const fx = feder(0, (x) => { px = x; zeichne(); });
     const fy = feder(0, (y) => { py = y; zeichne(); });
@@ -288,11 +309,11 @@ export function zeigeHeute(ort, z, werkzeug) {
       else z.lege(k.schluessel, art);
       aktualisiere(true);
     };
-    /** art: 'nimm' rechts, 'nein' links, 'spaeter' hoch. Die Karte fliegt in die Flug-Ebene, die Aktion läuft sofort. */
+    /** art: 'nimm' rechts, 'nein' links, 'gemerkt' hoch. Die Karte fliegt in die Flug-Ebene, die Aktion läuft sofort. */
     const wirf = (art, tempo = 0) => {
       if (griff || e.classList.contains('h-fliegt')) return;
       const { w, h } = groesse();
-      const hoch = art === 'spaeter';
+      const hoch = art === 'gemerkt'; merkeGewischt();
       const ziel = hoch ? -(h + 200) : (art === 'nimm' ? 1 : -1) * (w + 200);
       const v = Math.sign(ziel) * Math.max(Math.abs(tempo), 900);
       e.classList.add('h-fliegt');
@@ -300,12 +321,18 @@ export function zeigeHeute(ort, z, werkzeug) {
       flug.append(e);
       if (RUHE.matches) {
         e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'forwards' }).onfinish = () => e.remove();
-      } else if (hoch) {
-        fy.zu(ziel, { tempo: v, antwort: 0.5, danach: () => e.remove() });
-      } else {
+      } else if (!hoch) {
         fx.zu(ziel, { tempo: v, antwort: 0.5, danach: () => e.remove() });
       }
       aktion(art);
+      if (hoch && !RUHE.matches) fliegZum(gemerktEl.querySelector(`[data-f="gemerkt:${CSS.escape(k.schluessel)}"]`), w, h, v);
+    };
+    /** Die gemerkte Karte schrumpft auf ihren Teller. Passt er nicht hin, fliegt sie nach oben weg. */
+    const fliegZum = (platz, w, h, v) => {
+      if (!platz) { fy.zu(-(h + 200), { tempo: v, antwort: 0.5, danach: () => e.remove() }); return; }
+      const r = platz.getBoundingClientRect(), o = flug.getBoundingClientRect(), x = r.x + r.width / 2 - o.x - w / 2, y = r.y + r.height / 2 - o.y - h / 2, rand = Math.max(0, (h - w) / 2);
+      e.style.transformOrigin = '50% 50%';
+      e.animate([{ transform: e.style.transform || 'none', clipPath: 'inset(0px 0px round 36px)', opacity: 1 }, { opacity: 1, offset: 0.75 }, { transform: `translate3d(${x}px, ${y}px, 0) scale(${r.width / w})`, clipPath: `inset(${rand}px 0px round ${w / 2}px)`, opacity: 0 }], { duration: 440, easing: 'cubic-bezier(0.3, 0.9, 0.3, 1)', fill: 'forwards' }).onfinish = () => e.remove();
     };
 
     e.addEventListener('pointerdown', (v) => {
@@ -317,6 +344,7 @@ export function zeigeHeute(ort, z, werkzeug) {
       my.neu(v.clientY, v.timeStamp);
       e.setPointerCapture(v.pointerId);
       zieht = true;
+      const hilfe = e.querySelector('.h-hilfe'); if (hilfe) { merkeGewischt(); hilfe.classList.add('h-weg-damit'); }
     });
     e.addEventListener('pointermove', (v) => {
       if (!griff || v.pointerId !== griff.id) return;
@@ -356,9 +384,9 @@ export function zeigeHeute(ort, z, werkzeug) {
         wirf(lx > 0 ? 'nimm' : 'nein', tx);
         return;
       }
-      if (g.achse === 'y' && ly < -0.3 * h) {
+      if (g.achse === 'y' && ly < -0.2 * h) {
         endeZug();
-        wirf('spaeter', ty);
+        wirf('gemerkt', ty);
         return;
       }
       federZurueck(tx, ty);
@@ -386,5 +414,5 @@ export function zeigeHeute(ort, z, werkzeug) {
   // ---------- Anmeldung ----------
   const ab = z.beiAenderung(() => aktualisiere());
   aktualisiere(true);
-  return ab;
+  return () => { ab(); z.beendeBlaettern(); };
 }

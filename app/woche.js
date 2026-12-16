@@ -3,6 +3,7 @@ import { umbau } from './wachsen.js';
 import { zeichen } from './bilder.js';
 import { teller } from './fotos.js';
 import { baueWuensche, euro, oeffneWunsch } from './alltag.js';
+import { oeffneVorkochen } from './vorkochen.js';
 import { feder } from './bewegung.js';
 
 const HALTEN = 350;
@@ -49,8 +50,9 @@ export function zeigeWoche(ort, z, werkzeug) {
   const boxZeile = baue('div', 'w-boxen');
   const tageEl = baue('div', 'w-tage');
   const kopfEl = baue('div', 'a-kopf'), kostenEl = baue('span', 'a-kosten'), wuenscheEl = baue('div');
+  const vorkochen = baue('button', 'knopf zweit w-vorkochen'); vorkochen.type = 'button'; vorkochen.dataset.fokus = 'vorkochen'; vorkochen.append(zeichen('box'), 'Vorkochen'); vorkochen.addEventListener('click', () => oeffneVorkochen(z));
   kopfEl.append(baue('h1', 'gross', 'Woche'), kostenEl);
-  wurzel.append(kopfEl, boxZeile, tageEl, wuenscheEl);
+  wurzel.append(kopfEl, vorkochen, boxZeile, tageEl, wuenscheEl);
   ort.append(wurzel);
 
   let gewaehlt = null; // Topf-Id der gewählten Box (Tippweg)
@@ -177,6 +179,7 @@ export function zeigeWoche(ort, z, werkzeug) {
       }
       karte.append(kopf);
       for (const p of z.plaetze(datum)) karte.append(zeile(datum, p));
+      if (z.luecke(datum)) { const s = baue('button', 'knopf zweit w-snack', zeichen('plus')); s.type = 'button'; s.dataset.fokus = `snack:${datum}`; s.append('Snack dazu'); s.addEventListener('click', () => { z.snackDazu(datum); werkzeug.geh('heute'); }); karte.append(s); }
       tageEl.append(karte);
     }
     markiere(gewaehlt);
@@ -198,7 +201,7 @@ export function zeigeWoche(ort, z, werkzeug) {
     if (p.status === 'offen') {
       gericht.append(baue('span', 'leise', 'Offen'));
     } else {
-      if (p.status === 'gegessen') gericht.append(symbol('haken'), ' ');
+      if (p.status === 'gegessen' && !p.bild?.aus) gericht.append(symbol('haken'), ' ');
       if (p.topf) gericht.append(symbol('box'), ' ');
       if (p.fest) gericht.append(symbol('nadel'), ' ');
       gericht.append(document.createTextNode(p.titel ?? ''));
@@ -242,7 +245,7 @@ export function zeigeWoche(ort, z, werkzeug) {
       return;
     }
     z.waehleTag(datum);
-    z.waehlePlatz(p.id);
+    z.blaettere(p.id);
     werkzeug.geh('heute');
   }
 

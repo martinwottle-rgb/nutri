@@ -7,9 +7,9 @@ const HALB = 60;
 const RUHE = 10;
 /** Stärkste Wirkung auf die Reihenfolge; die Vorliebe je Gericht wirkt bis 0,15. Mehr als 0,05 kostete in werkzeuge/lernsimulation.mjs Tage im Rahmen und sparte kaum Wischer. */
 export const STARK = { gelernt: 0.05, regel: 0.1, regelnMax: 0.2 };
-const STIMME = { genommen: 1, nein: -1, spaeter: -0.3 };
+const STIMME = { genommen: 1, nein: -1, spaeter: -0.3, gemerkt: 0.3 };
 /** Ereignisse, die „Rückgängig“ zurücknehmen kann */
-const UMKEHRBAR = new Set(['genommen', 'nein', 'spaeter', 'ersetzt', 'ausgelassen', 'verschoben']);
+const UMKEHRBAR = new Set(['genommen', 'nein', 'spaeter', 'gemerkt', 'ersetzt', 'ausgelassen', 'verschoben']);
 const ROLLEN = new Set(['eiweiss', 'beilage', 'gemuese', 'obst']);
 const TAGS = { fleisch: 'Fleisch', gefluegel: 'Geflügel', fisch: 'Fisch', huelsenfrucht: 'Hülsenfrüchte', soja: 'Soja', ei: 'Eier' };
 const KUECHE = { deutsch: 'Deutsch', italienisch: 'Italienisch', asiatisch: 'Asiatisch', griechisch: 'Griechisch', mediterran: 'Mediterran', amerikanisch: 'Amerikanisch', orientalisch: 'Orientalisch', mexikanisch: 'Mexikanisch', indisch: 'Indisch' };

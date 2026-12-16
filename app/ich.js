@@ -5,6 +5,7 @@ import { baueDaten, oeffneGelernt, oeffneQuellen } from './daten.js';
 import { baueGerichteListe, oeffneGericht } from './gericht.js';
 import { baueGewicht } from './gewicht.js';
 import { oeffneMitesser } from './mitesser.js';
+import { lade, neuDa } from './neu.js';
 
 const MAKROS = [
   ['eiweiss', 'Eiweiß'],
@@ -95,7 +96,12 @@ export function zeigeIch(ort, z, werkzeug) {
     quellen.dataset.fokus = 'quellen';
     quellen.addEventListener('click', oeffneQuellen);
 
-    umbau(wurzel, () => wurzel.replaceChildren(baue('h1', 'gross', 'Ich'), karte, baue('h2', 'w-abschnitt', 'Gewicht'), baueGewicht(z), baue('h2', 'w-abschnitt', 'Wer isst mit?'), liste, neu, baue('h2', 'w-abschnitt', 'Gerichte'), baueGerichteListe(z), gericht, baue('h2', 'w-abschnitt', 'Profil'), profil, kueche, gelernt, baueDaten(z), quellen));
+    const version = baue('button', 'knopf', 'Neue Version laden');
+    version.type = 'button';
+    version.addEventListener('click', () => { version.disabled = true; lade(); });
+
+    if (neuDa()) document.querySelector('.neu')?.remove(); // der Knopf hier ersetzt die Leiste
+    umbau(wurzel, () => wurzel.replaceChildren(baue('h1', 'gross', 'Ich'), ...(neuDa() ? [version] : []), karte, baue('h2', 'w-abschnitt', 'Gewicht'), baueGewicht(z), baue('h2', 'w-abschnitt', 'Wer isst mit?'), liste, neu, baue('h2', 'w-abschnitt', 'Gerichte'), baueGerichteListe(z), gericht, baue('h2', 'w-abschnitt', 'Profil'), profil, kueche, gelernt, baueDaten(z), quellen));
     fokusSetzen(merk);
     if (window.scrollY !== scroll) window.scrollTo(0, scroll);
   }

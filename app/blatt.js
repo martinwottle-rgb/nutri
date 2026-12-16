@@ -24,6 +24,9 @@ export function oeffneBlatt({ titel, fuelle, beiZu }) {
   h2.textContent = titel; h2.id = `blatt-${Math.round(performance.now() * 10)}`; b.setAttribute('aria-labelledby', h2.id);
   x.type = 'button'; x.append(zeichen('kreuz')); x.setAttribute('aria-label', 'Schließen');
   kopf.append(h2, x); b.append(kopf, inhalt); document.body.append(b);
+  // Eigene Schicht zum Abdunkeln: Nur ihre Deckkraft ändert sich, das Blatt muss dafür nicht neu berechnet werden
+  const dunkel = document.createElement('div'); dunkel.className = 'blatt-dunkel'; dunkel.setAttribute('aria-hidden', 'true'); if (dunkel.showPopover) dunkel.popover = 'manual'; document.body.append(dunkel);
+  let hoch = 0; const masse = new ResizeObserver(() => { hoch = b.offsetHeight; }); masse.observe(b);
   let h = 600, griff = null, zu = false, weg = null, versatz = 0; const messer = tempoMesser();
 
   // ---------- Wachsen ----------
@@ -36,7 +39,8 @@ export function oeffneBlatt({ titel, fuelle, beiZu }) {
     Object.assign(geist.style, { width: `${s.w}px`, height: `${s.h}px`, transform: `scale(${z.w / s.w})` }); if (bild) geist.style.background = quell.dataset.farbe || 'transparent';
     const oben = inhalt.scrollTop > 0, teile = oben ? [] : [...(quell.dataset?.teil ? [quell] : []), ...quell.querySelectorAll('[data-teil]')].map((q) => ({ q, e: inhalt.querySelector(`[data-teil="${q.dataset.teil}"]`) })).filter((t) => t.e).map((t) => { const e = t.e; e.classList.add('teil-fertig'); for (let k = e; k !== inhalt; k = k.parentElement) if (!k.classList.contains('traegt')) { k.classList.add('traegt'); if (k !== e) trenne(k); } e.style.transform = ''; return { e, von: kern(t.q), da: kern(e) }; });
     b.classList.add('waechst'); b.classList.toggle('waechst-oben', oben); b.append(geist);
-    return { quell, s, z, geist, teile, rund: parseFloat(css.borderTopLeftRadius) || 14, bild };
+    const blenden = [kopf, ...[...inhalt.children].filter((e) => !e.classList.contains('traegt')), ...b.querySelectorAll('.blatt-grund, .teil-fertig .bm-label, .teil-fertig .bm-ziel')]; hoch = z.h;
+    return { blenden, quell, s, z, geist, teile, rund: parseFloat(css.borderTopLeftRadius) || 14, bild };
   }
   /** Die Fläche unter einem gemeinsamen Bild blendet für sich, sonst verdeckt sie unterwegs das Alte. */
   function trenne(k) {
@@ -45,23 +49,23 @@ export function oeffneBlatt({ titel, fuelle, beiZu }) {
   }
   function loese() {
     if (!weg) return; weg.geist.remove(); weg.quell.style.visibility = ''; b.classList.remove('waechst', 'waechst-oben'); b.style.clipPath = ''; b.style.opacity = '';
-    for (const t of weg.teile) t.e.style.transform = ''; for (const e of b.querySelectorAll('.traegt')) e.classList.remove('traegt'); for (const g of b.querySelectorAll('.blatt-grund')) { g.parentElement.style.background = ''; g.remove(); } weg = null;
+    for (const e of weg.blenden) e.style.opacity = ''; for (const t of weg.teile) t.e.style.transform = ''; for (const e of b.querySelectorAll('.traegt')) e.classList.remove('traegt'); for (const g of b.querySelectorAll('.blatt-grund')) { g.parentElement.style.background = ''; g.remove(); } weg = null;
   }
   function zeichne() {
     const yy = y.x + hub.x, p = weg ? auf.x : 1;
-    b.style.setProperty('--dunkel', (0.45 * klemme(p) * klemme(1 - y.x / h)).toFixed(3));
+    dunkel.style.opacity = klemme(p) * klemme(1 - y.x / h);
     if (!weg) { b.style.transform = `translateY(${yy}px)`; return; }
-    const { s, z } = weg, hoehe = b.offsetHeight, zy = z.y + (z.h - hoehe), r = { x: misch(s.x, z.x, p), y: misch(s.y, zy, p), w: Math.max(1, misch(s.w, z.w, p)), h: misch(s.h, hoehe, p) }, k = r.w / z.w;
+    const { s, z } = weg, hoehe = hoch, zy = z.y + (z.h - hoehe), r = { x: misch(s.x, z.x, p), y: misch(s.y, zy, p), w: Math.max(1, misch(s.w, z.w, p)), h: misch(s.h, hoehe, p) }, k = r.w / z.w;
     b.style.transform = `translate(${r.x - z.x}px, ${r.y - zy + yy}px) scale(${k})`;
     b.style.clipPath = `inset(0 0 ${Math.max(0, hoehe - r.h / k)}px 0 round ${misch(weg.rund, 28, klemme(p)) / k}px ${misch(weg.rund, 28, klemme(p)) / k}px ${misch(weg.rund, 0, klemme(p)) / k}px ${misch(weg.rund, 0, klemme(p)) / k}px)`;
     b.style.opacity = klemme(p * 60); if (!weg.bild) weg.quell.style.visibility = p > 0.012 ? 'hidden' : '';
-    weg.geist.style.opacity = klemme(1 - p / 0.4); b.style.setProperty('--auf', klemme((p - 0.2) / 0.5).toFixed(3));
+    weg.geist.style.opacity = klemme(1 - p / 0.4); const sicht = klemme((p - 0.2) / 0.5); if (sicht !== weg.sicht) { weg.sicht = sicht; for (const e of weg.blenden) e.style.opacity = sicht; }
     for (const t of weg.teile) { const g = t.da, cy = g.y + (zy - z.y), mx = misch(t.von.x, g.x, p), my = misch(t.von.y, cy, p), lx = (mx - r.x) / k, ly = (my - r.y) / k; t.e.style.transform = `translate(${lx - (g.x - z.x)}px, ${ly - (cy - zy)}px) scale(${misch(t.von.w, g.w, p) / (k * g.w)})`; }
   }
   const y = feder(0, () => zeichne()), hub = feder(0, () => zeichne()), auf = feder(1, () => zeichne()); auf.genau = 0.001;
 
   // ---------- Öffnen und Schließen ----------
-  const ende = () => { if (!b.isConnected) return; loese(); b.close(); b.remove(); beiZu?.(); };
+  const ende = () => { if (!b.isConnected) return; loese(); masse.disconnect(); dunkel.remove(); b.close(); b.remove(); beiZu?.(); };
   const schliesse = (tempo) => {
     if (zu) return; zu = true; const t = typeof tempo === 'number' ? tempo : undefined;
     if (!weg) { const mitte = y.x; weg = von && !RUHE.matches ? verbinde(finde()) : null; if (weg) { auf.setze(1); y.setze(mitte); } }
@@ -94,7 +98,7 @@ export function oeffneBlatt({ titel, fuelle, beiZu }) {
   });
 
   fuelle(inhalt, () => schliesse());
-  b.showModal(); h = b.offsetHeight; weg = verbinde(von);
+  dunkel.showPopover?.(); b.showModal(); h = b.offsetHeight; weg = verbinde(von);
   if (weg) { auf.setze(0); oeffne(); } else { y.setze(h); oeffne(); }
   return { inhalt, schliesse: () => schliesse(), setzeTitel: (t) => { if (h2.textContent === t) return; h2.textContent = t; if (b.open && !RUHE.matches) h2.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); } };
 }

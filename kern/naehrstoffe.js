@@ -161,7 +161,7 @@ export function baueNaehrstoffe({ db, vorrat, referenz, synergien }) {
     for (const a of alle) for (const b of alle) {
       if (a === b || a.e.score >= 0.95 || b.e.quoten[a.e.limitierend] <= 1) continue;
       const gewinn = eiweiss([a.t, b.t]).score - a.e.score;
-      if (gewinn >= 0.1 && (!best || gewinn * a.g > best.wert)) best = { a: a.t, b: b.t, limitierend: a.e.limitierend, wert: gewinn * a.g };
+      if (gewinn >= 0.1 && (!best || gewinn * a.g > best.wert)) best = { a: a.t, b: b.t, limitierend: a.e.limitierend, wert: gewinn * a.g, zeilen: [a, b] };
     }
     return best;
   };
@@ -201,9 +201,20 @@ export function baueNaehrstoffe({ db, vorrat, referenz, synergien }) {
     const wuerze = gewuerze.flatMap((g) => vorrat.gewuerze[g] || []);
     if (wuerze.includes('kurkuma') && wuerze.includes('schwarzer_pfeffer')) dazu('kurkuma_pfeffer', 'Curcumin', 'Pfeffer', 'Kurkuma');
     const e = ergaenzung(l);
-    if (e) dazu('eiweiss_ergaenzung', 'Eiweiß', e.b, e.a);
+    if (e) { dazu('eiweiss_ergaenzung', 'Eiweiß', e.b, e.a); aus.at(-1).paar = e; }
     const rang = { foerdert: 0, ergaenzt: 0, hemmt: 1 };
     return aus.sort((a, b) => rang[a.art] - rang[b.art] || Math.abs(b.gewicht) - Math.abs(a.gewicht));
+  };
+
+  /**
+   * Warum eine Kombination gut ist. Bei Eiweiß die knappe Aminosäure jedes Teils und beider zusammen, wert 1 = Bedarf gedeckt.
+   * @param {object} x Eintrag aus kombinationen()
+   * @returns {{text: string, amino: string|null, zeilen: {name: string, eiweiss: number, wert: number}[]}}
+   */
+  const erklaere = (x) => {
+    const fuelle = (w) => regel[x.id].hinweis.replace(/\{(\w+)\}/g, (_, n) => w[n] ?? ''); if (!x.paar) return { text: fuelle({ ausloeser: x.a, betrifft: x.b }), amino: null, zeilen: [] };
+    const { zeilen: [a, b], limitierend: n } = x.paar, beide = eiweiss([a.t, b.t]);
+    return { text: fuelle({ a: a.t.name, b: b.t.name, limitierend: AMINO[n] }), amino: AMINO[n], zeilen: [...[a, b].map((y) => ({ name: y.t.name, eiweiss: y.g, wert: y.e.quoten[n] })), { name: 'Zusammen', eiweiss: a.g + b.g, wert: beide.quoten[n] }] };
   };
 
   // ---------- Bilanz ----------
@@ -254,5 +265,5 @@ export function baueNaehrstoffe({ db, vorrat, referenz, synergien }) {
   /** Deckung je Nährstoff, 0 bis 1 */
   const deckung = (tag, ziel) => Float64Array.from(ALLE, (n, i) => (ziel[n] ? Math.min(1, tag[i] / ziel[n].ziel) : 1));
 
-  return { fein, makroQuellen, ziele, summe, eiweiss, kombinationen, bilanz, quellen, reich, luecken, deckung, vektor };
+  return { fein, makroQuellen, ziele, summe, eiweiss, kombinationen, erklaere, bilanz, quellen, reich, luecken, deckung, vektor };
 }

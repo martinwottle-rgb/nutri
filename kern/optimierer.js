@@ -10,6 +10,8 @@ const NUR_UNTERGRENZE_VORGABE = ['ballaststoffe'];
 const NUR_OBERGRENZE_VORGABE = ['zucker'];
 /** Vorgabe für das Gewicht der Abweichung von der Standardportion. */
 const LAMBDA_VORGABE = 0.1; // Claude 14.12.: 0.3 hielt Portionen im Probetag zu stark am Standard; endgültig in Etappe 4 mit echten Gerichten einstellen
+/** Gewicht der Abweichung einer Mahlzeit von ihrem Kalorienanteil (nur mit soll). */
+const SOLL_GEWICHT = 8;
 /** Obergrenze für vollständiges Durchprobieren der Variantenkombinationen. */
 const MAX_KOMBINATIONEN = 64;
 /** Anzahl Durchgänge beim gierigen Verfahren. */
@@ -87,6 +89,7 @@ function normiere(eingabe) {
     return {
       id: m.id,
       hauptmahlzeit: !!m.hauptmahlzeit,
+      soll: m.soll > 0 ? m.soll : null,
       varianten: m.varianten.map((v) => {
         const schluessel = new Set();
         const komponenten = v.komponenten.map((k) => {
@@ -130,6 +133,7 @@ function normiere(eingabe) {
     bewertet,
     lambda: eingabe.lambda ?? LAMBDA_VORGABE,
     eiweissIdx: namen.indexOf('eiweiss'),
+    kcalIdx: namen.indexOf('kcal'),
     eiweissZiel: eingabe.eiweissProHauptmahlzeit ?? null,
     mu: eingabe.mu ?? 1,
     offen: normOffen,
@@ -182,6 +186,9 @@ function bewerteIntern(o, sel) {
       if (e < z) j += o.mu * ((z - e) / z) ** 2;
     });
   }
+
+  // soll: Kalorien, die eine Mahlzeit nach ihrem Anteil am Tag haben soll
+  if (o.kcalIdx >= 0) o.offen.forEach((m, i) => { if (m.soll) j += SOLL_GEWICHT * (mahlzeitTot[i][o.kcalIdx] / m.soll - 1) ** 2; });
 
   return { j, ist, mahlzeitTot };
 }

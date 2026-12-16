@@ -1,0 +1,2071 @@
+[
+ {
+  "id": "ks_tortellini_panna",
+  "name": "Tortellini alla panna",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 15,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "quelle": "https://www.kitchenstories.com/tortellini-alla-panna-tortellini-in-schinken-sahne-sosse-a-b/192446",
+  "komponenten": [
+   {
+    "zutat": "tortellini",
+    "garart": "kochen",
+    "min": 80,
+    "standard": 140,
+    "max": 240,
+    "schritt": 20,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "kochschinken",
+    "garart": "pfanne",
+    "min": 20,
+    "standard": 40,
+    "max": 120,
+    "schritt": 20,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "sahne",
+    "min": 20,
+    "standard": 50,
+    "max": 120,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "parmesan",
+    "min": 10,
+    "standard": 25,
+    "max": 60,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "eigelb",
+    "min": 20,
+    "standard": 20,
+    "max": 20,
+    "schritt": 20,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 8,
+    "schritt": 2,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 0,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "topping",
+    "optional": true
+   }
+  ],
+  "gewuerze": [
+   "muskat",
+   "pfeffer",
+   "gemuesebruehe"
+  ],
+  "schritte": [
+   "Tortellini nach Packung in Salzwasser kochen. Schinken würfeln und im Öl kurz anbraten.",
+   "Sahne{gemuesebruehe: und etwas Brühe} angießen und fünf Minuten leise köcheln lassen. Mit Pfeffer und Muskat würzen.",
+   "Tortellini in die Soße geben und vom Herd nehmen. Parmesan und Eigelb zügig unterrühren.",
+   "Bei kleiner Hitze cremig rühren, nicht mehr kochen, sonst gerinnt das Ei.{petersilie: Petersilie darüberstreuen.}"
+  ]
+ },
+ {
+  "id": "ks_grilllachs",
+  "name": "Gegrillter Lachs in würziger Marinade",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 30,
+  "warten": 30,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "quelle": "https://www.kitchenstories.com/gegrillter-lachs/198063",
+  "komponenten": [
+   {
+    "zutat": "lachs",
+    "garart": "pfanne",
+    "min": 125,
+    "standard": 125,
+    "max": 250,
+    "schritt": 125,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 250,
+    "max": 450,
+    "schritt": 50,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "gruene_bohnen",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 200,
+    "max": 300,
+    "schritt": 50,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 4,
+    "standard": 8,
+    "max": 20,
+    "schritt": 2,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "paprika_geraeuchert",
+   "koriandersamen",
+   "kreuzkuemmel",
+   "chili"
+  ],
+  "schritte": [
+   "Paprikapulver, Kreuzkümmel, Chili{koriandersamen:, Koriander}, Salz und eine Prise Zucker mischen. Lachs damit einreiben, 30 Minuten ziehen lassen.",
+   "Kartoffeln und Bohnen als Beilage in Salzwasser garen.",
+   "Grill oder Grillpfanne erhitzen, Öl hineingeben. Lachs auf der Haut vier bis fünf Minuten grillen.",
+   "Wenden, weitere vier Minuten grillen und mit der Beilage anrichten."
+  ]
+ },
+ {
+  "id": "ks_wuerstchengulasch",
+  "name": "Schneller Würstchengulasch",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "quelle": "https://www.kitchenstories.com/schneller-wuerstchen-gulasch-a-d/191310",
+  "komponenten": [
+   {
+    "zutat": "wiener",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 100,
+    "max": 200,
+    "schritt": 50,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "speck",
+    "garart": "pfanne",
+    "min": 0,
+    "standard": 20,
+    "max": 40,
+    "schritt": 10,
+    "rolle": "topping",
+    "optional": true
+   },
+   {
+    "zutat": "paprika",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 150,
+    "max": 225,
+    "schritt": 75,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 40,
+    "standard": 40,
+    "max": 80,
+    "schritt": 40,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 3,
+    "standard": 3,
+    "max": 6,
+    "schritt": 3,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 100,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "tomatenmark",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "creme_fraiche",
+    "min": 10,
+    "standard": 15,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 2,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "kochen",
+    "min": 0,
+    "standard": 150,
+    "max": 400,
+    "schritt": 50,
+    "rolle": "beilage",
+    "optional": true
+   }
+  ],
+  "gewuerze": [
+   "paprika_geraeuchert",
+   "thymian",
+   "pfeffer",
+   "gemuesebruehe"
+  ],
+  "schritte": [
+   "Zwiebel und Knoblauch hacken, Paprika in Streifen und Würstchen in Stücke schneiden.",
+   "Zwiebel und Knoblauch{speck: mit dem Bacon} im Öl anbraten. Paprika und Würstchen kurz mitbraten, dann Tomatenmark und Paprikapulver.",
+   "Tomaten, Thymian{gemuesebruehe:, Brühe} und etwas Wasser zugeben und 20 Minuten halb zugedeckt köcheln lassen.{kartoffel: Kartoffeln als Beilage in Salzwasser kochen.}",
+   "Crème fraîche einrühren und mit Salz und Pfeffer abschmecken."
+  ]
+ },
+ {
+  "id": "ks_schlemmerfilet",
+  "name": "Schlemmerfilet à la Bordelaise",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "quelle": "https://www.kitchenstories.com/einfaches-schlemmerfilet-a-la-bordelaise/199196",
+  "komponenten": [
+   {
+    "zutat": "kabeljau",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 125,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "gruene_bohnen",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 150,
+    "max": 300,
+    "schritt": 50,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "paniermehl",
+    "garart": "ofen",
+    "min": 15,
+    "standard": 40,
+    "max": 70,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "butter",
+    "min": 10,
+    "standard": 22,
+    "max": 38,
+    "schritt": 2,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "ei",
+    "garart": "ofen",
+    "min": 0,
+    "standard": 0,
+    "max": 55,
+    "schritt": 55,
+    "rolle": "eiweiss",
+    "optional": true
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 20,
+    "standard": 20,
+    "max": 40,
+    "schritt": 20,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 3,
+    "standard": 3,
+    "max": 6,
+    "schritt": 3,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weisswein",
+    "min": 0,
+    "standard": 25,
+    "max": 40,
+    "schritt": 5,
+    "rolle": "sosse",
+    "optional": true
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 0,
+    "standard": 2,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "topping",
+    "optional": true
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "paprika_edelsuess",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Ofen auf 200 Grad vorheizen. Zwiebel und Knoblauch hacken und in zwei Dritteln der Butter glasig dünsten.",
+   "{weisswein:Mit Weißwein ablöschen. }Etwas Zitronensaft zugeben, einkochen, dann mit Panko und Paprikapulver feucht vermengen{ei:, dabei Ei unterkneten}.",
+   "Kabeljau in eine gefettete Form legen, salzen, mit den Bröseln bedecken und 12 bis 15 Minuten backen.",
+   "Bohnen in Salzwasser garen. Restliche Butter leicht bräunen und mit Zitronensaft ablöschen.",
+   "Fisch mit Bohnen und Zitronenbutter anrichten.{petersilie: Petersilie darüberstreuen.}"
+  ]
+ },
+ {
+  "id": "ks_kartoffelwaffeln",
+  "name": "Käsige Kartoffelwaffeln mit Speck und Ei",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 45,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "quelle": "https://www.kitchenstories.com/kasige-kartoffelwaffeln-mit-speck-und-ei/195095",
+  "komponenten": [
+   {
+    "zutat": "kartoffel",
+    "garart": "pfanne",
+    "min": 150,
+    "standard": 225,
+    "max": 350,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "parmesan",
+    "min": 15,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "speck",
+    "garart": "pfanne",
+    "min": 12,
+    "standard": 24,
+    "max": 48,
+    "schritt": 12,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "cornichons",
+    "min": 20,
+    "standard": 30,
+    "max": 60,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 15,
+    "standard": 30,
+    "max": 100,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "mayonnaise",
+    "min": 0,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "sosse",
+    "optional": true
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 4,
+    "standard": 10,
+    "max": 20,
+    "schritt": 2,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "schnittlauch",
+    "min": 0,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "topping",
+    "optional": true
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "paprika_edelsuess",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Kartoffeln schälen, grob reiben und in einem Tuch fest ausdrücken. Mit Parmesan, Mehl, Öl, Salz und Pfeffer mischen.",
+   "Im heißen Waffeleisen 10 bis 12 Minuten goldbraun und knusprig backen.",
+   "Bacon knusprig braten, herausnehmen und das Ei im Bratfett braten.",
+   "Joghurt{mayonnaise:, Mayonnaise} und Paprikapulver verrühren. Waffeln mit Bacon, Cornichons und Ei belegen.{schnittlauch: Schnittlauch darüberstreuen.}"
+  ]
+ },
+ {
+  "id": "ks_parmesankartoffeln",
+  "name": "Parmesan-Kartoffeln mit Bohnen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 55,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "ofen",
+   "mixer"
+  ],
+  "quelle": "https://www.kitchenstories.com/knusprige-parmesan-kartoffeln-mit-bohnen-und-barlauch-dip/197483",
+  "komponenten": [
+   {
+    "zutat": "kartoffel",
+    "garart": "ofen",
+    "min": 150,
+    "standard": 250,
+    "max": 450,
+    "schritt": 50,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "weisse_bohnen",
+    "garart": "ofen",
+    "min": 80,
+    "standard": 130,
+    "max": 240,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "parmesan",
+    "garart": "ofen",
+    "min": 15,
+    "standard": 30,
+    "max": 60,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "butter",
+    "min": 4,
+    "standard": 6,
+    "max": 20,
+    "schritt": 2,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "creme_fraiche",
+    "min": 5,
+    "standard": 10,
+    "max": 40,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "mayonnaise",
+    "min": 0,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse",
+    "optional": true
+   },
+   {
+    "zutat": "baerlauch",
+    "min": 5,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer"
+  ],
+  "schritte": [
+   "Ofen samt Auflaufform auf 220 Grad vorheizen. Kartoffeln halbieren, Bohnen abspülen, Parmesan reiben.",
+   "Butter in der heißen Form schmelzen, drei Viertel Parmesan hineinstreuen. Kartoffeln mit der Schnittfläche darauflegen.",
+   "20 Minuten backen. Bohnen und restlichen Parmesan darübergeben und weitere 10 Minuten backen.",
+   "Crème fraîche, Bärlauch und Zitronensaft{mayonnaise: mit Mayonnaise} im Mixer pürieren, abschmecken und dazu reichen."
+  ]
+ },
+ {
+  "id": "ks_pilzravioli",
+  "name": "Pilz-Ravioli mit Salbeibutter",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 45,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "quelle": "https://www.kitchenstories.com/pilz-ravioli-mit-steinpilzen-und-salbei-butter-sauce-6bbc/212648",
+  "komponenten": [
+   {
+    "zutat": "pilzravioli",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 160,
+    "max": 260,
+    "schritt": 20,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "steinpilze",
+    "garart": "pfanne",
+    "min": 75,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "spinat",
+    "garart": "duensten",
+    "min": 25,
+    "standard": 50,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "butter",
+    "min": 8,
+    "standard": 14,
+    "max": 30,
+    "schritt": 2,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 20,
+    "standard": 20,
+    "max": 40,
+    "schritt": 20,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 3,
+    "standard": 3,
+    "max": 6,
+    "schritt": 3,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weisswein",
+    "min": 0,
+    "standard": 50,
+    "max": 75,
+    "schritt": 25,
+    "rolle": "sosse",
+    "optional": true
+   },
+   {
+    "zutat": "pinienkerne",
+    "min": 0,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "topping",
+    "optional": true
+   },
+   {
+    "zutat": "parmesan",
+    "min": 5,
+    "standard": 15,
+    "max": 40,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 5,
+    "max": 10,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "salbei",
+   "muskat",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Zwiebel und Knoblauch in der Hälfte der Butter glasig dünsten. Salbei{weisswein:, Weißwein} und etwas Wasser zehn Minuten ziehen lassen.",
+   "{pinienkerne:Pinienkerne ohne Fett goldbraun rösten und herausnehmen. }Steinpilze putzen und in etwas Butter vier Minuten kräftig braten.",
+   "Spinat zugeben und zusammenfallen lassen. Mit Muskat, Zitronensaft, Salz und Pfeffer würzen.",
+   "Ravioli nach Packung garen. Den Salbeisud absieben und mit der restlichen Butter aufschlagen.",
+   "Ravioli mit Pilzen, Sud und Parmesan anrichten{pinienkerne: und mit Pinienkernen bestreuen}."
+  ]
+ },
+ {
+  "id": "ks_smashed_potato",
+  "name": "Smashed Potato Salad mit Ei",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 65,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "quelle": "https://www.kitchenstories.com/knuspriger-smashed-potato-salad-mit-zuckerschoten-und-ei/194135",
+  "komponenten": [
+   {
+    "zutat": "kartoffel",
+    "garart": "ofen",
+    "min": 150,
+    "standard": 300,
+    "max": 450,
+    "schritt": 50,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "kochen",
+    "min": 55,
+    "standard": 110,
+    "max": 165,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zuckerschoten",
+    "min": 30,
+    "standard": 50,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "min": 10,
+    "standard": 10,
+    "max": 20,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 20,
+    "standard": 40,
+    "max": 120,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "mayonnaise",
+    "min": 0,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "sosse",
+    "optional": true
+   },
+   {
+    "zutat": "kapern",
+    "min": 0,
+    "standard": 5,
+    "max": 10,
+    "schritt": 5,
+    "rolle": "wuerze",
+    "optional": true
+   },
+   {
+    "zutat": "senf",
+    "min": 2,
+    "standard": 2,
+    "max": 4,
+    "schritt": 1,
+    "rolle": "wuerze"
+   },
+   {
+    "zutat": "honig",
+    "min": 0,
+    "standard": 2,
+    "max": 4,
+    "schritt": 1,
+    "rolle": "wuerze",
+    "optional": true
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 5,
+    "max": 10,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "parmesan",
+    "min": 5,
+    "standard": 10,
+    "max": 35,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 4,
+    "standard": 8,
+    "max": 18,
+    "schritt": 2,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 0,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "topping",
+    "optional": true
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "dill",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Ofen auf 200 Grad vorheizen. Kleine Kartoffeln in Salzwasser 12 bis 15 Minuten kochen und abgießen.",
+   "Auf dem Blech flach drücken, mit Öl beträufeln, würzen und 30 bis 40 Minuten knusprig backen.",
+   "Eier sieben Minuten wachsweich kochen. Zuckerschoten schräg in Streifen schneiden, Zwiebel fein hacken.",
+   "Joghurt, Zwiebel, Senf, Dill und Zitronensaft verrühren{mayonnaise:, dazu Mayonnaise}{honig:, Honig}{kapern:, Kapern}{petersilie:, Petersilie}.",
+   "Parmesan über die heißen Kartoffeln reiben. Zuckerschoten und Eier darauf verteilen und mit dem Dressing beträufeln."
+  ]
+ },
+ {
+  "id": "ks_tortellinisalat",
+  "name": "Mediterraner Tortellini-Salat mit Pesto",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch",
+   "mediterran"
+  ],
+  "zeit": 20,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd",
+   "mixer"
+  ],
+  "quelle": "https://www.kitchenstories.com/einfacher-mediterraner-tortellini-salat-mit-pesto/194935",
+  "komponenten": [
+   {
+    "zutat": "tortelloni",
+    "garart": "kochen",
+    "min": 80,
+    "standard": 130,
+    "max": 220,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomate",
+    "garart": "duensten",
+    "min": 100,
+    "standard": 125,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "rucola",
+    "min": 20,
+    "standard": 25,
+    "max": 60,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "min": 10,
+    "standard": 20,
+    "max": 40,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 3,
+    "standard": 3,
+    "max": 6,
+    "schritt": 3,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "parmesan",
+    "min": 15,
+    "standard": 30,
+    "max": 60,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "pinienkerne",
+    "min": 0,
+    "standard": 12,
+    "max": 24,
+    "schritt": 4,
+    "rolle": "topping",
+    "optional": true
+   },
+   {
+    "zutat": "basilikum",
+    "min": 3,
+    "standard": 5,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 4,
+    "standard": 8,
+    "max": 20,
+    "schritt": 2,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 5,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer"
+  ],
+  "schritte": [
+   "Tortelloni nach Packung kochen und abgießen.{pinienkerne: Pinienkerne in einer Pfanne goldbraun rösten.} Zwiebel in feine Ringe schneiden.",
+   "Tomaten mit Knoblauch in etwas Öl zwei bis drei Minuten braten. Knoblauch herausnehmen und aufheben.",
+   "Den Knoblauch mit der Hälfte von Rucola und Parmesan, Basilikum und Öl im Mixer zu Pesto verarbeiten.",
+   "Alles mit Zitronensaft und dem restlichen Rucola mischen. Mit Parmesan{pinienkerne: und Pinienkernen} bestreuen und warm servieren."
+  ]
+ },
+ {
+  "id": "ks_granola",
+  "name": "Goldenes Granola mit Joghurt",
+  "mahlzeit": [
+   "fruehstueck"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 45,
+  "mealprep": {
+   "tage": 4,
+   "einfrieren": false
+  },
+  "geraete": [
+   "ofen"
+  ],
+  "quelle": "https://www.kitchenstories.com/selbstgemachtes-goldenes-granola-mit-joghurt/192313",
+  "komponenten": [
+   {
+    "zutat": "joghurt_griechisch",
+    "min": 100,
+    "standard": 150,
+    "max": 300,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "haferflocken",
+    "garart": "ofen",
+    "min": 15,
+    "standard": 30,
+    "max": 60,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "haselnuesse",
+    "garart": "ofen",
+    "min": 0,
+    "standard": 15,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "topping",
+    "optional": true
+   },
+   {
+    "zutat": "mango_getrocknet",
+    "min": 0,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "obst",
+    "optional": true
+   },
+   {
+    "zutat": "aprikosen_getrocknet",
+    "min": 5,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "rosinen",
+    "min": 0,
+    "standard": 5,
+    "max": 10,
+    "schritt": 5,
+    "rolle": "obst",
+    "optional": true
+   },
+   {
+    "zutat": "walnussoel",
+    "min": 0,
+    "standard": 6,
+    "max": 12,
+    "schritt": 2,
+    "rolle": "fett",
+    "optional": true
+   },
+   {
+    "zutat": "ahornsirup",
+    "min": 4,
+    "standard": 8,
+    "max": 16,
+    "schritt": 4,
+    "rolle": "wuerze"
+   },
+   {
+    "zutat": "beeren",
+    "min": 50,
+    "standard": 75,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "skyr",
+    "min": 0,
+    "standard": 50,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "eiweiss",
+    "optional": true
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "zimt"
+  ],
+  "schritte": [
+   "Ofen auf 180 Grad vorheizen. Aprikosen{mango_getrocknet:, Mango}{haselnuesse:, Haselnüsse} grob hacken.",
+   "Mit Haferflocken, Ahornsirup und etwas Salz mischen{rosinen:, Rosinen dazugeben}{walnussoel: und mit Walnussöl vermengen}.",
+   "Auf dem Blech verteilen, 15 bis 20 Minuten backen und abkühlen lassen.",
+   "Joghurt{skyr: und Skyr} mit dem Granola schichten, Beeren daraufgeben und mit Zimt bestäuben."
+  ]
+ },
+ {
+  "id": "ks_erbsenfritters",
+  "name": "Erbsen-Fritters mit Feta und Radieschen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "mediterran"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "quelle": "https://www.kitchenstories.com/schnelle-erbsen-fritters-mit-feta-und-radieschensalat/174261",
+  "komponenten": [
+   {
+    "zutat": "erbsen",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 15,
+    "standard": 25,
+    "max": 45,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "paniermehl",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "feta",
+    "min": 20,
+    "standard": 40,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "radieschen",
+    "min": 50,
+    "standard": 75,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "pfanne",
+    "min": 3,
+    "standard": 3,
+    "max": 6,
+    "schritt": 3,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 6,
+    "standard": 14,
+    "max": 26,
+    "schritt": 2,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "minze",
+   "dill",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Erbsen auftauen. Radieschen fein hobeln und mit Zitronensaft, etwas Öl, Salz und einer Prise Zucker 15 Minuten ziehen lassen.",
+   "Erbsen zerdrücken. Ei, Mehl, Panko, Knoblauch, die halben Kräuter und eine Prise Backpulver untermischen.",
+   "Kleine Bratlinge formen und im restlichen Öl je Seite drei bis vier Minuten goldbraun braten.",
+   "Mit dem Radieschensalat anrichten, Feta darüberbröseln und mit Minze und Dill bestreuen."
+  ]
+ },
+ {
+  "id": "ks_sesamfeta",
+  "name": "Feta in Sesamkruste mit Chili-Honig",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "mediterran"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "quelle": "https://www.kitchenstories.com/knuspriger-feta-in-sesamkruste-mit-chili-honig/201562",
+  "komponenten": [
+   {
+    "zutat": "feta",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 80,
+    "max": 150,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "sesam",
+    "garart": "pfanne",
+    "min": 6,
+    "standard": 14,
+    "max": 22,
+    "schritt": 2,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 55,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "spargel",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 100,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "min": 50,
+    "standard": 75,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weisse_bohnen",
+    "garart": "pfanne",
+    "min": 40,
+    "standard": 80,
+    "max": 200,
+    "schritt": 20,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "spinat",
+    "min": 25,
+    "standard": 40,
+    "max": 80,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "honig",
+    "min": 5,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "balsamico",
+    "min": 4,
+    "standard": 6,
+    "max": 10,
+    "schritt": 2,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 4,
+    "standard": 8,
+    "max": 18,
+    "schritt": 2,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "chili",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Spargel in Stücke schneiden und in etwas Öl vier bis fünf Minuten braten. Bohnen kurz mitbraten, würzen und herausnehmen.",
+   "Feta halbieren und nacheinander in Mehl, verquirltem Ei und Sesam wenden.",
+   "Im restlichen Öl je Seite zwei bis drei Minuten goldbraun braten. Balsamico und Chili mit Honig verrühren.",
+   "Spinat, Tomaten und Gemüse mit Zitronensaft mischen. Feta darauflegen und mit der Chilisoße beträufeln."
+  ]
+ },
+ {
+  "id": "ks_knoblauchgarnelen",
+  "name": "Spanische Knoblauch-Garnelen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "mediterran"
+  ],
+  "zeit": 10,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "quelle": "https://www.kitchenstories.com/spanische-knoblauch-garnelen/171811",
+  "komponenten": [
+   {
+    "zutat": "garnelen",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "pfanne",
+    "min": 3,
+    "standard": 6,
+    "max": 9,
+    "schritt": 3,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 8,
+    "standard": 16,
+    "max": 26,
+    "schritt": 2,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "weisswein",
+    "min": 0,
+    "standard": 25,
+    "max": 40,
+    "schritt": 5,
+    "rolle": "sosse",
+    "optional": true
+   },
+   {
+    "zutat": "broetchen",
+    "min": 60,
+    "standard": 60,
+    "max": 120,
+    "schritt": 60,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomate",
+    "min": 0,
+    "standard": 100,
+    "max": 250,
+    "schritt": 50,
+    "rolle": "gemuese",
+    "optional": true
+   },
+   {
+    "zutat": "petersilie",
+    "min": 0,
+    "standard": 5,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "topping",
+    "optional": true
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "chili"
+  ],
+  "schritte": [
+   "Garnelen auftauen und trocken tupfen. Knoblauch in dünne Scheiben schneiden.",
+   "Öl bei mittlerer Hitze erwärmen und den Knoblauch eine Minute darin ziehen lassen, ohne dass er bräunt.",
+   "Garnelen und Chili drei bis vier Minuten mitbraten.{weisswein: Weißwein angießen und kurz einkochen lassen.}",
+   "Salzen{petersilie:, mit Petersilie bestreuen} und mit geröstetem Brötchen servieren.{tomate: Tomaten dazu aufschneiden.}"
+  ]
+ },
+ {
+  "id": "ks_enchiladas",
+  "name": "Vegetarische Enchiladas",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "mexikanisch"
+  ],
+  "zeit": 45,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "quelle": "https://www.kitchenstories.com/vegetarische-enchiladas/174064",
+  "komponenten": [
+   {
+    "zutat": "tortilla",
+    "garart": "ofen",
+    "min": 60,
+    "standard": 120,
+    "max": 180,
+    "schritt": 60,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "kidneybohnen",
+    "garart": "kochen",
+    "min": 60,
+    "standard": 100,
+    "max": 240,
+    "schritt": 20,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "mais",
+    "garart": "kochen",
+    "min": 25,
+    "standard": 50,
+    "max": 100,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 75,
+    "max": 150,
+    "schritt": 75,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 40,
+    "standard": 40,
+    "max": 80,
+    "schritt": 40,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 3,
+    "standard": 3,
+    "max": 6,
+    "schritt": 3,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "cheddar",
+    "garart": "ofen",
+    "min": 10,
+    "standard": 25,
+    "max": 60,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "saure_sahne",
+    "min": 0,
+    "standard": 20,
+    "max": 60,
+    "schritt": 10,
+    "rolle": "sosse",
+    "optional": true
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 12,
+    "schritt": 2,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "fruehlingszwiebel",
+    "min": 0,
+    "standard": 15,
+    "max": 30,
+    "schritt": 15,
+    "rolle": "topping",
+    "optional": true
+   }
+  ],
+  "gewuerze": [
+   "chili",
+   "paprika_geraeuchert",
+   "kreuzkuemmel",
+   "gemuesebruehe",
+   "koriander_frisch"
+  ],
+  "schritte": [
+   "Ofen auf 200 Grad vorheizen. Paprika, Zwiebel und Knoblauch würfeln und im Öl anbraten. Bohnen und Mais kurz mitbraten.",
+   "Tomaten mit{gemuesebruehe: Brühe,} Chili, Paprikapulver und Kreuzkümmel etwa zehn Minuten dick einkochen.",
+   "Tortillas mit dem Gemüse füllen, aufrollen und mit der Naht nach unten in eine gefettete Form legen.",
+   "Soße und Cheddar darübergeben und 15 bis 20 Minuten goldbraun backen.",
+   "{fruehlingszwiebel:Frühlingszwiebel}{koriander_frisch: und Koriander} darüberstreuen.{saure_sahne: Saure Sahne dazu reichen.}"
+  ]
+ },
+ {
+  "id": "ks_gnocchisalat",
+  "name": "Gnocchi-Salat mit Haselnuss-Pesto",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 20,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd",
+   "mixer"
+  ],
+  "quelle": "https://www.kitchenstories.com/gnocchi-salat-mit-pesto/195735",
+  "komponenten": [
+   {
+    "zutat": "gnocchi",
+    "garart": "kochen",
+    "min": 80,
+    "standard": 130,
+    "max": 250,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "zuckerschoten",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 150,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "min": 75,
+    "standard": 100,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "rucola",
+    "min": 10,
+    "standard": 20,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "haselnuesse",
+    "min": 8,
+    "standard": 16,
+    "max": 28,
+    "schritt": 4,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 8,
+    "standard": 18,
+    "max": 32,
+    "schritt": 2,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "min": 3,
+    "standard": 3,
+    "max": 3,
+    "schritt": 3,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer"
+  ],
+  "schritte": [
+   "Gnocchi mit der Hälfte der Zuckerschoten in Salzwasser garen, abgießen und kalt abspülen.",
+   "Tomaten halbieren, die übrigen Zuckerschoten in feine Streifen schneiden. Einige Haselnüsse hacken und beiseitelegen.",
+   "Petersilie, übrige Haselnüsse, Öl, Knoblauch und etwas Zitronensaft im Mixer zu Pesto verarbeiten.",
+   "Pesto mit den Gnocchi mischen. Rucola, Tomaten und Zuckerschoten unterheben, abschmecken und mit Haselnüssen bestreuen."
+  ]
+ },
+ {
+  "id": "ks_honigkarottenrisotto",
+  "name": "Risotto mit Honig-Karotten und Speck",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 70,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "quelle": "https://www.kitchenstories.com/risotto-mit-honig-karotten-und-speck/204523",
+  "komponenten": [
+   {
+    "zutat": "risottoreis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 65,
+    "max": 110,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "ofen",
+    "min": 80,
+    "standard": 160,
+    "max": 240,
+    "schritt": 80,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "speck",
+    "garart": "pfanne",
+    "min": 12,
+    "standard": 24,
+    "max": 60,
+    "schritt": 12,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "parmesan",
+    "min": 10,
+    "standard": 20,
+    "max": 60,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "butter",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 4,
+    "max": 12,
+    "schritt": 2,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "honig",
+    "min": 4,
+    "standard": 8,
+    "max": 16,
+    "schritt": 4,
+    "rolle": "wuerze"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 40,
+    "standard": 40,
+    "max": 80,
+    "schritt": 40,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 3,
+    "standard": 3,
+    "max": 6,
+    "schritt": 3,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weisswein",
+    "min": 0,
+    "standard": 50,
+    "max": 75,
+    "schritt": 25,
+    "rolle": "sosse",
+    "optional": true
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "thymian",
+   "pfeffer",
+   "gemuesebruehe"
+  ],
+  "schritte": [
+   "Ofen auf 250 Grad vorheizen. Karotten in Scheiben schneiden, mit Öl, Salz und Pfeffer mischen und zehn Minuten rösten.",
+   "Zwiebel und Knoblauch in etwas Butter andünsten, Reis glasig mitrühren.{weisswein: Weißwein angießen und einkochen lassen.}",
+   "Thymian zugeben. Heißes Wasser{gemuesebruehe: mit Brühe} nach und nach einrühren, bis der Reis cremig und bissfest ist.",
+   "Bacon knusprig braten und herausnehmen. Karotten im Bratfett mit Honig und etwas Butter karamellisieren.",
+   "Parmesan und restliche Butter unter den Risotto rühren. Mit Karotten und Bacon anrichten."
+  ]
+ },
+ {
+  "id": "ks_kartoffelsalat",
+  "name": "Schwäbischer Kartoffelsalat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 60,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "quelle": "https://www.kitchenstories.com/klassischer-deutscher-kartoffelsalat-a-b/193693",
+  "komponenten": [
+   {
+    "zutat": "kartoffel",
+    "garart": "kochen",
+    "min": 150,
+    "standard": 250,
+    "max": 450,
+    "schritt": 50,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 40,
+    "standard": 40,
+    "max": 80,
+    "schritt": 40,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "wuerze"
+   },
+   {
+    "zutat": "senf",
+    "min": 4,
+    "standard": 8,
+    "max": 12,
+    "schritt": 2,
+    "rolle": "wuerze"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 6,
+    "standard": 14,
+    "max": 30,
+    "schritt": 2,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "staerke",
+    "min": 0,
+    "standard": 2,
+    "max": 4,
+    "schritt": 1,
+    "rolle": "wuerze",
+    "optional": true
+   },
+   {
+    "zutat": "petersilie",
+    "min": 0,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "topping",
+    "optional": true
+   },
+   {
+    "zutat": "gurke",
+    "min": 0,
+    "standard": 100,
+    "max": 200,
+    "schritt": 50,
+    "rolle": "gemuese",
+    "optional": true
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "varianten": [
+   {
+    "id": "wiener",
+    "name": "mit Wiener",
+    "komponenten": [
+     {
+      "zutat": "wiener",
+      "garart": "kochen",
+      "min": 50,
+      "standard": 100,
+      "max": 200,
+      "schritt": 50,
+      "rolle": "eiweiss"
+     }
+    ]
+   },
+   {
+    "id": "ei",
+    "name": "mit Ei",
+    "komponenten": [
+     {
+      "zutat": "ei",
+      "garart": "kochen",
+      "min": 55,
+      "standard": 110,
+      "max": 220,
+      "schritt": 55,
+      "rolle": "eiweiss"
+     }
+    ]
+   }
+  ],
+  "gewuerze": [
+   "lorbeer",
+   "pfeffer",
+   "gemuesebruehe"
+  ],
+  "schritte": [
+   "Kartoffeln in Salzwasser 20 bis 25 Minuten kochen. Zwiebel fein würfeln und in etwas Öl glasig dünsten.",
+   "Mit Essig und Wasser{gemuesebruehe: samt Brühe} ablöschen, mit Lorbeer aufkochen. Senf, Öl und Zucker einrühren.{staerke: Mit Stärke binden.}",
+   "Kartoffeln in Scheiben schneiden, mit dem heißen Sud übergießen und mindestens 20 Minuten ziehen lassen.",
+   "{petersilie:Petersilie unterheben. }{gurke:Gurke hobeln und untermischen. }{wiener:Wiener erwärmen und dazu servieren.}{ei:Eier kochen und dazu servieren.}"
+  ]
+ }
+]

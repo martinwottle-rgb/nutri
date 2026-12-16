@@ -21,7 +21,7 @@ body.voll { overflow: hidden; overscroll-behavior: none; }
 .h-bogen { fill: none; stroke-width: 4px; stroke-linecap: butt; transition: stroke-dashoffset 500ms var(--aus); }
 .h-plan { opacity: 0.28; }
 .h-zurueck { display: block; width: 44px; height: 44px; margin-right: auto; }
-.h-tag { min-height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--blatt); color: var(--text); font-size: var(--klein); font-weight: 600; cursor: pointer; }
+.h-tag { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px 0 16px; border: 0; border-radius: 14px; background: var(--blatt); color: var(--text); font-size: var(--klein); font-weight: 600; cursor: pointer; }
 .h-zweite .rund { background: var(--blatt); margin-left: auto; }
 .h-zweite .h-tag + .rund { margin-left: auto; }
 .h-zweite .rund.h-aktiv { background: var(--an); color: var(--an-text); }
@@ -44,7 +44,34 @@ body.voll { overflow: hidden; overscroll-behavior: none; }
 .h-marke { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 
 /* Marken beim Ziehen */
-.h-urteil { position: absolute; top: 42%; left: 50%; width: 88px; height: 88px; margin: -44px; border-radius: 50%; display: grid; place-items: center; background: var(--an); color: var(--an-text); font-size: 32px; opacity: 0; pointer-events: none; }
+.h-urteil { position: absolute; top: 42%; left: 50%; width: 108px; height: 108px; margin: -54px; border-radius: 50%; display: grid; place-items: center; gap: 2px; align-content: center; justify-items: center; background: var(--an); color: var(--an-text); font-size: 30px; font-weight: 600; line-height: 1.2; opacity: 0; pointer-events: none; }
+
+.h-urteil > span { font-size: var(--klein); }
+
+.h-urteil.h-hoch { top: 56%; }
+
+/* Tag */
+.h-zweite { display: grid; grid-template-columns: 44px 1fr 44px; justify-items: center; }
+.h-zweite > .rund { grid-column: 3; }
+.h-tag .zeichen { transition: rotate 240ms var(--aus); }
+.h-tag[aria-expanded="true"] .zeichen { rotate: 180deg; }
+.h-tag.h-anders { background: var(--gelb); color: #2a1530; }
+
+/* Gemerktes: Teller am rechten Rand */
+.h-gemerkt { align-self: flex-end; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 52px; padding: 8px 4px 4px; border-radius: 26px; background: var(--blatt); }
+.h-gemerkt[hidden] { display: none; }
+.h-gemerkt-zeichen { height: 20px; font-size: 18px; }
+.h-teller { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.h-teller > span, .h-teller .teller { display: block; width: 44px; height: 44px; }
+
+/* Einführung */
+.h-hilfe { position: absolute; inset: 0; z-index: 4; background: rgba(26, 13, 30, 0.62); color: #fff; font-size: var(--mittel); font-weight: 600; pointer-events: none; transition: opacity 240ms ease; }
+.h-hilfe.h-weg-damit { opacity: 0; }
+.h-weg { position: absolute; display: flex; align-items: center; gap: 8px; }
+.h-weg .zeichen { font-size: 30px; }
+.h-ja-weg { right: 20px; top: 44%; flex-direction: row-reverse; }
+.h-nein-weg { left: 20px; top: 44%; }
+.h-hoch-weg { left: 50%; top: 26%; translate: -50% 0; flex-direction: column; }
 
 /* Knöpfe */
 .h-knoepfe { position: absolute; z-index: 6; left: 24px; right: 24px; bottom: calc(var(--leiste) + 18px); display: flex; gap: 8px; color: var(--text); --flaeche: color-mix(in srgb, var(--text) 11%, transparent); }

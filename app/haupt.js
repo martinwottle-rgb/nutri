@@ -6,6 +6,7 @@ import { zeigeEinkauf } from './einkauf.js';
 import { oeffneErsatz } from './ersatz.js';
 import { zeigeIch } from './ich.js';
 import { ladeFotos } from './fotos.js';
+import { beiNeuer, neuDa, zeigeHinweis } from './neu.js';
 import { baueLeiste } from './leiste.js';
 import { oeffneRezept } from './rezept.js';
 import { zeigeWoche } from './woche.js';
@@ -37,13 +38,15 @@ export async function starteHaupt({ wurzel, profil, beiProfil }) {
     window.scrollTo(0, 0);
   };
   const werkzeug = { oeffneRezept: (platzId) => oeffneRezept(z, platzId), oeffneErsatz: (platzId) => oeffneErsatz(z, platzId), geh, beiProfil: () => { aufraeumen?.(); document.body.classList.remove('haupt', 'voll'); beiProfil(z.gewicht().jetzt); } };
-  const leiste = baueLeiste(REITER, (id) => { if (id === 'heute' && z.datum !== z.heute) z.waehleTag(z.heute); if (id !== aktiv) geh(id); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  // Punkt am Reiter Ich, wenn ein Vorschlag wartet
-  const hinweis = () => { const b = leiste.knoepfe.get('ich'), da = !!z.gewicht().vorschlag; b.classList.toggle('gw-hinweis', da); b.setAttribute('aria-label', da ? 'Ich, neuer Vorschlag' : 'Ich'); };
+  const leiste = baueLeiste(REITER, (id) => { if (id === 'heute' && aktiv === 'heute' && z.datum !== z.heute) z.waehleTag(z.heute); else if (id !== aktiv) geh(id); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  // Punkt am Reiter Ich, wenn ein Vorschlag oder eine neue Version wartet
+  const hinweis = () => { const b = leiste.knoepfe.get('ich'), vorschlag = !!z.gewicht().vorschlag, da = vorschlag || neuDa(); b.classList.toggle('gw-hinweis', da); b.setAttribute('aria-label', vorschlag ? 'Ich, neuer Vorschlag' : da ? 'Ich, neue Version' : 'Ich'); };
   z.beiAenderung(hinweis); hinweis();
   wurzel.replaceChildren(ort, leiste.teil);
+  beiNeuer(() => { hinweis(); zeigeHinweis(); });
   ladeFotos();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) z.pruefeDatum(); });
+  // Nach einer Stunde Pause beginnt die App wieder bei der nächsten Mahlzeit
+  let weg = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) weg = Date.now(); else z.pruefeDatum(Date.now() - weg > 36e5 && aktiv === 'heute' && !document.querySelector('dialog[open]')); });
   geh('heute');
   wurzel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
 }

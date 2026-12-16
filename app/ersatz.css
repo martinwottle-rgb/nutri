@@ -22,3 +22,25 @@
 }
 
 .x-raster .x-gross .x-sym { font-size: 24px; }
+
+/* Teller und Foto (Präfix t-) */
+.x-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.t-gruppen { display: flex; flex-direction: column; }
+.t-gruppe { border-bottom: 1px solid var(--linie); }
+.t-kopf { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 0; border: 0; background: none; color: var(--text); font-size: var(--mittel); text-align: left; cursor: pointer; }
+.t-kopf > span:first-child { flex: none; }
+.t-wahl { flex: 1; min-width: 0; text-align: right; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t-kopf .zeichen { transition: rotate 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+.t-kopf[aria-expanded="true"] .zeichen { rotate: 180deg; }
+.t-innen { display: flex; flex-direction: column; gap: 10px; padding-bottom: 14px; }
+.t-innen[hidden], .t-mengen[hidden] { display: none; }
+.t-mengen { display: flex; flex-direction: column; gap: 8px; }
+.t-name input { max-width: none; }
+.t-schritt { display: flex; align-items: center; gap: 14px; }
+.t-schritt > .knopf { flex: 1; min-width: 0; }
+.t-nr { flex: none; width: 1.2em; font-size: var(--mittel); font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+.t-antwort textarea { min-height: 96px; }
+.a-chips.x-wochentage { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.x-wochentage .a-chip { min-width: 0; padding: 0; }
+@media (prefers-reduced-motion: reduce) { .t-kopf .zeichen { transition: none; } }
+.x-raster .kachel { padding: 10px 4px; }

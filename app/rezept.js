@@ -53,7 +53,7 @@ export function oeffneRezept(z, platzId) {
   // Feste Behälter in fester Reihenfolge. Sie werden ersetzt, nur die Balkenzeilen bleiben einzeln.
   const bild = bildFeld(anfang, 'r-bild'); bild.hidden = !foto(anfang).name;
   const werte = el('dl', 'werte4');
-  const paare = el('div', 'r-paare');
+  const paare = el('div', 'r-paare'), ganz = el('div'), offen = new Set(); // offen: aufgeklappte Kombinationen
   const vorne = el('div', 'r-abschnitt');
   const balken = el('div', 'r-abschnitt');
   const kochen = el('div', 'r-abschnitt');
@@ -80,7 +80,7 @@ export function oeffneRezept(z, platzId) {
     if (!o) return;
     drossel.offen = null;
     drossel.zuletzt = performance.now();
-    z.setzeMenge(platzId, o.zutat, o.menge);
+    if (o.zutat) z.setzeMenge(platzId, o.zutat, o.menge); else z.setzePortion(platzId, o.menge);
   }
   /** Beim Ziehen höchstens alle 120 ms an den Zustand, der letzte Wert kommt sicher an. */
   function sendeMenge(zutat, menge) {
@@ -104,6 +104,11 @@ export function oeffneRezept(z, platzId) {
     zeig(c, teile.length > 0);
   };
 
+  /** Ganze Mahlzeit im gleichen Verhältnis. Was gerade gezogen wird, bleibt stehen. */
+  const zeigeGanz = (r) => {
+    const an = r.status === 'gewaehlt' && r.portion != null; if (an && !ganz.contains(document.activeElement)) ganz.replaceChildren(dickerBalken({ name: 'Ganze Portion', wert: r.portion, min: Math.min(50, Math.floor(r.portion / 5) * 5), max: Math.max(200, Math.ceil(r.portion / 5) * 5), schritt: 5, einheit: '%', beiAenderung: (v) => sendeMenge(null, v) }));
+    zeig(ganz, an);
+  };
   const portionen = (wert, min, max) => {
     const zeile = el('div', 'r-zeile');
     const zb = zaehler({ name: 'Portionen', wert, min, max, beiAenderung: (n) => z.vorkochen(platzId, n) });
@@ -180,13 +185,20 @@ export function oeffneRezept(z, platzId) {
     return teile;
   };
 
+  /** Erklärung einer Kombination. Bei Eiweiß mit der knappen Aminosäure, 100 % deckt den Bedarf. */
+  const warumTeil = ({ text, amino, zeilen }) => {
+    const e = el('div', 'r-warum'); e.append(el('p', null, text)); if (!amino) return e;
+    const tab = el('div', 'r-tab'); tab.append(el('span'), el('span', 'r-kopf', 'Eiweiß'), el('span', 'r-kopf', amino));
+    zeilen.forEach((x, i) => { const k = i === zeilen.length - 1 ? ' r-zus' : ''; tab.append(el('span', k.trim(), x.name), el('span', `r-zahl${k}`, `${x.eiweiss.toLocaleString('de-DE', { maximumFractionDigits: 1 })} g`), el('span', `r-zahl${k}`, `${Math.round(100 * x.wert)} %`)); });
+    e.append(tab); return e;
+  };
   /** Was sich in dieser Mahlzeit gut ergänzt, höchstens zwei. Hemmendes steht nur in der Bilanz. */
   const paarTeile = (r) => (r.kombinationen || []).filter((x) => x.art !== 'hemmt' && x.b).slice(0, 2).map((x) => {
-    const e = el('div', 'r-paar');
-    const auf = el('span', 'r-auf', `${x.ziel} `);
-    auf.append(zeichen('auf'));
-    e.append(el('span', null, `${x.b} + ${x.a}`), auf);
-    return e;
+    const e = el('button', 'r-paar'), auf = el('span', 'r-auf', `${x.ziel} `), warum = warumTeil(x.mehr), huelle = el('div');
+    e.type = 'button'; e.dataset.schluessel = `paar:${x.id}`; auf.append(zeichen('auf')); e.append(el('span', null, `${x.b} + ${x.a}`), auf, zeichen('klapp'));
+    warum.hidden = !offen.has(x.id); e.setAttribute('aria-expanded', String(!warum.hidden));
+    e.addEventListener('click', () => { const an = !offen.has(x.id); if (an) offen.add(x.id); else offen.delete(x.id); e.setAttribute('aria-expanded', String(an)); zeig(warum, an); });
+    huelle.append(e, warum); return huelle;
   });
 
   const zeile = (x) => {
@@ -269,6 +281,7 @@ export function oeffneRezept(z, platzId) {
     zeig(preis, r.kosten != null);
     setze(paare, paarTeile(r));
     setze(vorne, vorneTeile(r));
+    zeigeGanz(r);
     zeigeReihen(balkenListe(r));
     setze(kochen, r.status === 'offen' ? [] : kochenTeile(r));
     setze(schritte, (r.topfInfo && !r.topfInfo.kochtag ? [] : r.schritte).map((s) => el('li', null, s)));
@@ -283,7 +296,7 @@ export function oeffneRezept(z, platzId) {
     titel: anfang.titel,
     fuelle: (box) => {
       inhalt = box;
-      box.append(bild, werte, preis, paare, vorne, balken, kochen, schritte, herkunft, fuss);
+      box.append(bild, werte, preis, paare, vorne, ganz, balken, kochen, schritte, herkunft, fuss);
       zeichne();
     },
     beiZu: () => {

@@ -2,6 +2,7 @@
 // Ein unvollständiger Entwurf (profilEntwurf) wird als Onboarding fortgesetzt.
 import './druck.js';
 import { starteHaupt } from './haupt.js';
+import { beobachte } from './neu.js';
 import { starteOnboarding } from './onboarding/ablauf.js';
 import { ausFrueherem, berechneZiele, neuesProfil } from './profil.js';
 import { lies, loesche, schreibe } from './speicher.js';
@@ -57,7 +58,7 @@ async function aendern(profil, gewicht) {
  */
 async function offline() {
   if (!('serviceWorker' in navigator) || location.port === '8590') return false;
-  const sw = navigator.serviceWorker, melde = () => sw.register(new URL('../sw.js', import.meta.url)).then((r) => document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); }));
+  const sw = navigator.serviceWorker, melde = () => sw.register(new URL('../sw.js', import.meta.url)).then((r) => { beobachte(r); document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); }); });
   const r = await sw.getRegistration();
   if (r?.waiting) {
     const neu = new Promise((ok) => sw.addEventListener('controllerchange', () => ok(true), { once: true }));

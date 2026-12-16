@@ -12,9 +12,13 @@ const ANTEIL = { fruehstueck: 0.25, mittag: 0.35, abend: 0.3, snack: 0.1 };
 /** Couch-Puffer: Anteil der Kalorien aus Eiweiß, Fett und Kohlenhydraten (Mischung aus Süßem und Salzigem). */
 const PUFFER = { eiweiss: 0.05, fett: 0.4, kh: 0.55 };
 /** Wie stark Nährstofflücken, gute Kombinationen, Eiweißqualität und schon vorhandene oder eingeplante Zutaten die Reihenfolge der Karten bestimmen. */
-export const QUALITAET = { luecken: 6, kombination: 0.03, eiweiss: 0.1, da: 0.3, rahmen: 0.3, eigen: 3 };
+export const QUALITAET = { luecken: 6, kombination: 0.03, eiweiss: 0.1, da: 0.3, rahmen: 0.3, eigen: 3, quelle: 0.1 };
 const FORM_RANG = ['alles', 'flexi', 'pesce', 'vegetarisch', 'vegan'];
 /** Box: Portion darf um so viel von der gleichmäßigen Teilung abweichen. */
+/** So viel größer als im Rezept vorgesehen darf eine Portion werden, wenn eine andere Mahlzeit ausfällt. */
+const MEHR = 1.25;
+/** Höchstens so viel mal ihr üblicher Anteil am Tag. Eine ausgefallene Mahlzeit passt noch hinein, bei zweien kommt der Vorschlag für einen Snack. */
+const DECKEL = 1.6;
 const BOX_MIN = 0.7, BOX_MAX = 1.3;
 
 const HAUPT = {
@@ -58,7 +62,7 @@ export function neuerTag(profil, datum) {
 
 /** Passt einen gespeicherten Tag an geänderte Mahlzeitenzahl an. Gewähltes und Gegessenes bleibt erhalten. */
 export function gleicheTagAn(tag, profil) {
-  const soll = plaetzeFuer(profil).map((p) => p.id);
+  const soll = [...plaetzeFuer(profil).map((p) => p.id), ...(tag.dazu || [])];
   const alt = new Map(tag.plaetze.map((p) => [p.id, p]));
   const bleibt = tag.plaetze.filter((p) => !soll.includes(p.id) && p.status !== 'offen').map((p) => p.id);
   const reihe = Object.keys(NAMEN).filter((id) => soll.includes(id) || bleibt.includes(id));
@@ -245,7 +249,16 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
         offen.push({ ...m, varianten: varianten.map((v) => ({ ...v, komponenten: v.komponenten.map((x) => (x.id in hand ? { ...x, min: hand[x.id], max: hand[x.id], standard: hand[x.id] } : x)) })) });
       }
     }
-    return { ziele: zieleFuer(tag, k), fest, offen, eiweissProHauptmahlzeit: ziele.eiweissProHauptmahlzeit };
+    let z = zieleFuer(tag, k);
+    // Fällt etwas aus oder ist etwas Fremdes dabei, wachsen die übrigen Mahlzeiten im gleichen Verhältnis
+    if (tag.plaetze.some((p) => p.karte?.fremd)) {
+      const anteil = (id) => ANTEIL[plaetze.get(id).art], rest = z.kcal - fest.reduce((s, w) => s + w.kcal, 0);
+      const alle = tag.plaetze.filter((p) => (ersatz && p.id === ersatz.id) || !(p.status === 'gegessen' || p.karte?.fremd)).reduce((s, p) => s + anteil(p.id), 0);
+      const je = Math.min(rest / alle, (z.kcal / summeAnteile) * DECKEL), zuviel = rest - je * alle;
+      if (zuviel > 1) z = { ...z, kcal: z.kcal - zuviel, fett: Math.max(0, z.fett - (zuviel * 0.4) / 9), kh: Math.max(0, z.kh - (zuviel * 0.6) / 4) };
+      if (rest > 0) offen.forEach((m, i) => { offen[i] = { ...m, soll: je * anteil(m.id), varianten: filterVon(tag, k)?.nurDa || m.varianten[0]?.id === 'box' ? m.varianten : m.varianten.map((v) => ({ ...v, komponenten: v.komponenten.map((x) => (x.max > x.min ? { ...x, max: x.max * MEHR } : x)) })) }; });
+    }
+    return { ziele: z, fest, offen, eiweissProHauptmahlzeit: ziele.eiweissProHauptmahlzeit };
   };
 
   // ---------- Nährstoffe ----------
@@ -254,7 +267,7 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
   /** Meine Portion eines Platzes als Liste von Zutaten (g roh) bzw. Auswärtiges am Stück. */
   const teile = (p, k) => {
     if (!p.karte) return [];
-    if (p.karte.fremd) { const f = p.karte.fremd; return f.art === 'aus' ? [] : [{ name: f.titel, werte: f.werte, ohne: f.art === 'produkt' }]; }
+    if (p.karte.fremd) { const f = p.karte.fremd; return f.art === 'aus' ? [] : [{ name: f.titel, werte: f.werte, ohne: f.art === 'produkt' || !!f.teile?.some((t) => !t.code && !t.zutat) }]; }
     if (!p.topf) return alsTeile(varianteVon(p.karte, p.gast), p.karte.gramm);
     const t = topfVon(p.topf, k);
     return alsTeile(varianteVon(t, t.gast), t.gramm, (t.portionen * p.karte.gegart) / topfIch(t));
@@ -379,8 +392,8 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
     return s;
   };
 
-  /** Eigene Rezepte zuerst. Nicht, wenn sie in den drei Tagen davor oder danach dran sind oder abgelehnt wurden. */
-  const vorrang = (g, tag, k) => !!g.eigen && ((k.geschmack || {})[g.id] || 0) >= 0 && !(k.verlauf || []).some((v) => v.gericht === g.id && v.datum !== tag.datum && Math.abs(tageZwischen(v.datum, tag.datum)) <= 3);
+  /** Eigene und echte Rezepte (mit Quelle) zuerst. Nicht, wenn sie in den drei Tagen davor oder danach dran sind oder abgelehnt wurden. */
+  const vorrang = (g, tag, k) => !!(g.eigen || g.quelle) && ((k.geschmack || {})[g.id] || 0) >= 0 && !(k.verlauf || []).some((v) => v.gericht === g.id && v.datum !== tag.datum && Math.abs(tageZwischen(v.datum, tag.datum)) <= 3);
 
   /**
    * Kartenstapel eines offenen Platzes, beste zuerst. Boxen aus dem Vorrat liegen oben.
@@ -402,7 +415,7 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
       if ((nur && !nur.has(g.id)) || !g.mahlzeit.includes(art) || heute.has(g.id) || p.weg.includes(g.id)) continue;
       const moeglich = kochbar(g, p, tag, k); if (!moeglich) continue;
       const r = optimiere(eingabe(tag, k, moeglich)), m = r.mahlzeiten.find((x) => x.id === platzId);
-      karten.push({ gericht: g.id, variante: m.variante, gramm: m.gramm, punkte: r.j + (r.imRahmen ? 0 : QUALITAET.rahmen) + zuschlag(g, tag, platzId, k) + qualitaet(tag, platzId, g.id, r, p.gast, k) + (vorschlaege.has(g.id) ? 0.1 : vorrang(g, tag, k) ? -QUALITAET.eigen : 0) + (k.budget ? teuer(preisVonGramm(m.gramm, k), ((k.budget / 7) * ANTEIL[art]) / summeAnteile) : 0) });
+      karten.push({ gericht: g.id, variante: m.variante, gramm: m.gramm, punkte: r.j + (r.imRahmen ? 0 : QUALITAET.rahmen) + zuschlag(g, tag, platzId, k) + qualitaet(tag, platzId, g.id, r, p.gast, k) + (vorschlaege.has(g.id) ? 0.1 : vorrang(g, tag, k) ? -(g.eigen ? QUALITAET.eigen : QUALITAET.quelle) : 0) + (k.budget ? teuer(preisVonGramm(m.gramm, k), ((k.budget / 7) * ANTEIL[art]) / summeAnteile) : 0) });
     }
     return karten.sort((a, b) => a.punkte - b.punkte);
   };
@@ -438,7 +451,7 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
     const beste = new Map();
     for (let runde = 0; runde < 3; runde++) for (const p of offen) {
       const l = stapel(tag, p.id, k, beste.get(p.id));
-      if (!runde) beste.set(p.id, new Set([...l.slice(0, 30).map((c) => c.gericht), ...l.filter((c) => nachId.get(c.gericht).eigen).map((c) => c.gericht)]));
+      if (!runde) beste.set(p.id, new Set([...l.slice(0, 30).map((c) => c.gericht), ...l.filter((c) => nachId.get(c.gericht).eigen || nachId.get(c.gericht).quelle).map((c) => c.gericht)]));
       legeVor(p, l[0]);
     }
     return rechneMengen(tag, k);
@@ -453,6 +466,17 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
     if (puffer) for (const n of KERN) plan[n] += puffer[n];
     const ziel = zieleFuer(tag, k), ab = (n) => Math.abs(plan[n] / ziel[n] - 1);
     return { ziele: ziel, plan, stand: werte(mit.filter((p) => p.status === 'gegessen')), puffer: puffer ? puffer.kcal : 0, imRahmen: ab('kcal') <= 0.05 && ['eiweiss', 'fett', 'kh'].every((n) => ab(n) <= 0.1) };
+  };
+
+  /** kcal, die an einem Tag mit Ausgelassenem oder Fremdem trotz größerer Portionen fehlen; 0 unter 7 % des Ziels. Dann lohnt ein Snack. */
+  const luecke = (tag, k) => {
+    if (!tag.plaetze.some((p) => p.karte?.fremd) || tag.plaetze.some((p) => !p.karte)) return 0;
+    const u = uebersicht(tag, k), f = u.ziele.kcal - u.plan.kcal; return f >= u.ziele.kcal * 0.07 ? Math.round(f) : 0;
+  };
+  /** Legt einen weiteren Snackplatz an. @returns {string|null} id */
+  const snackDazu = (tag) => {
+    const id = ['snack', 'snack2', 'snack3'].find((x) => !tag.plaetze.some((p) => p.id === x)); if (!id) return null;
+    tag.dazu = [...(tag.dazu || []), id]; gleicheTagAn(tag, profil); return id;
   };
 
   // ---------- Anzeige und Kochen ----------
@@ -480,7 +504,7 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
     const gast = topf ? topf.gastGramm : gastId ? gastGramm(p.karte, gastId, platzId) : null;
     const teil = topf ? p.karte.gegart / (topfIch(topf) / n) : 1;
     return varianteVon(p.karte, gastId).komponenten.map((x) => ({
-      zutat: x.zutat, name: zutatName(vorrat, x), rolle: x.rolle, laktosefrei: !!x.laktosefrei, min: x.min, max: x.max, schritt: x.schritt, roh: gramm[x.zutat] || 0,
+      zutat: x.zutat, name: zutatName(vorrat, x), rolle: x.rolle, laktosefrei: !!x.laktosefrei, min: Math.min(x.min, gramm[x.zutat] ?? x.min), max: Math.max(x.max, gramm[x.zutat] || 0), schritt: x.schritt, roh: gramm[x.zutat] || 0,
       kochen: ((gramm[x.zutat] || 0) + (gast ? gast[x.zutat] || 0 : 0)) * n, ich: gegart(x, gramm[x.zutat] || 0) * teil, gast: gast ? gegart(x, gast[x.zutat] || 0) : null,
     })).filter((z) => z.kochen > 0 || z.max > 0);
   };
@@ -494,9 +518,14 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
       .filter((x) => x.anteil >= 0.2).sort((a, b) => b.anteil - a.anteil).slice(0, 2).map(({ zutat, name, gramm }) => ({ zutat, name, gramm }));
   };
 
+  /** Anteil der üblichen Portion in Prozent, nach Kalorien */
+  const portion = (karte, gastId) => { const v = varianteVon(karte, gastId), s = werteVon(db, vorrat, v).kcal; return s > 0 ? (100 * werteVon(db, vorrat, v, karte.gramm).kcal) / s : 100; };
+  /** Mengen der ganzen Mahlzeit im gleichen Verhältnis: {zutat: g}. Gewürze wie Salz gehen mit, gerundet wird auf den Schritt der Zutat. */
+  const skaliere = (karte, gastId, gramm, f) => Object.fromEntries(varianteVon(karte, gastId).komponenten.filter((x) => gramm[x.zutat] > 0).map((x) => [x.zutat, Math.max(Math.min(x.schritt, gramm[x.zutat]), Math.round((gramm[x.zutat] * f) / x.schritt) * x.schritt)]));
+
   /** Name und Eckdaten einer Karte oder eines Platzes. */
   const beschreibe = (karte, { gast = null, topf = null } = {}, k = null) => {
-    if (karte.fremd) { const f = karte.fremd; return { id: 'fremd', fremd: true, titel: f.titel, vorhanden: [], zeit: 0, kueche: [], mealprep: { tage: 0, einfrieren: false }, variante: '', varianten: [], werte: f.werte, gramm: f.gramm, hauptzutaten: f.symbol ? [f.symbol] : [] }; }
+    if (karte.fremd) { const f = karte.fremd; return { id: 'fremd', fremd: true, titel: f.titel, vorhanden: [], zeit: 0, kueche: [], mealprep: { tage: 0, einfrieren: false }, variante: '', varianten: [], werte: f.werte, gramm: f.gramm, aus: f.art === 'aus', teile: f.teile || null, symbol: f.symbol, hauptzutaten: f.symbol ? [f.symbol] : [] }; }
     const g = nachId.get(karte.gericht), t = topf ? topfVon(topf, k) : null, v = varianteVon(karte, t ? t.gast : gast);
     const gramm = t ? t.gramm : karte.gramm;
     const da = [...v.komponenten.filter((x) => gramm[x.zutat] > 0).map((x) => x.zutat), ...passendFuer(g.id, t ? t.gast : gast).gewuerze];
@@ -548,5 +577,5 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
     return true;
   };
 
-  return { plaetze, gericht: (id) => nachId.get(id), gewuerze: (id, gastId) => passendFuer(id, gastId).gewuerze, stapel, legeVor, schneller, kosten, schlageVor, rechneMengen, uebersicht, zutaten, unterschied, beschreibe, kocheVor, legeBox, saeubere, topfStand, topfGeht, werteSlot, ausgleich, teile, makroDetail, makrosVon, bilanzTag, bilanzWoche, kombinationen, quellen: (l, id) => naehrstoffe.quellen(l, id), reich: (id) => naehrstoffe.reich(id, profil, gerichte) };
+  return { plaetze, gericht: (id) => nachId.get(id), gewuerze: (id, gastId) => passendFuer(id, gastId).gewuerze, stapel, legeVor, schneller, kosten, schlageVor, rechneMengen, uebersicht, luecke, snackDazu, portion, skaliere, zutaten, unterschied, beschreibe, kocheVor, legeBox, saeubere, topfStand, topfGeht, werteSlot, ausgleich, teile, makroDetail, makrosVon, bilanzTag, bilanzWoche, kombinationen, erklaere: (x) => naehrstoffe.erklaere(x), quellen: (l, id) => naehrstoffe.quellen(l, id), reich: (id) => naehrstoffe.reich(id, profil, gerichte) };
 }

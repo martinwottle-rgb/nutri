@@ -1279,6 +1279,232 @@
    "packung": 250,
    "tags": []
   },
+  "tortellini": {
+   "name": "Tortellini mit Fleischfüllung",
+   "code": "E603000",
+   "markt": "kuehl",
+   "packung": 400,
+   "tags": [
+    "gluten",
+    "ei",
+    "fleisch",
+    "schwein"
+   ]
+  },
+  "tortelloni": {
+   "name": "Tortelloni Ricotta-Spinat",
+   "code": "E470000",
+   "markt": "kuehl",
+   "packung": 500,
+   "tags": [
+    "gluten",
+    "ei",
+    "milch",
+    "laktose",
+    "spinat"
+   ]
+  },
+  "pilzravioli": {
+   "name": "Pilz-Ravioli",
+   "code": "E470000",
+   "markt": "kuehl",
+   "packung": 400,
+   "tags": [
+    "gluten",
+    "ei",
+    "milch",
+    "laktose",
+    "pilze"
+   ]
+  },
+  "wiener": {
+   "name": "Wiener Würstchen",
+   "code": "W211200",
+   "markt": "fleisch",
+   "packung": 400,
+   "tags": [
+    "fleisch",
+    "schwein",
+    "rind"
+   ],
+   "stueck": 50
+  },
+  "speck": {
+   "name": "Bacon",
+   "code": "W415000",
+   "markt": "fleisch",
+   "packung": 100,
+   "tags": [
+    "fleisch",
+    "schwein"
+   ],
+   "stueck": 12
+  },
+  "creme_fraiche": {
+   "name": "Crème fraîche",
+   "code": "M176800",
+   "markt": "kuehl",
+   "packung": 200,
+   "tags": [
+    "milch",
+    "laktose"
+   ],
+   "laktosefrei": true
+  },
+  "cheddar": {
+   "name": "Cheddar",
+   "code": "M303700",
+   "markt": "kuehl",
+   "packung": 200,
+   "tags": [
+    "milch",
+    "laktose",
+    "tierlab"
+   ]
+  },
+  "joghurt_griechisch": {
+   "name": "Griechischer Joghurt",
+   "code": "M141500",
+   "markt": "kuehl",
+   "packung": 500,
+   "tags": [
+    "milch",
+    "laktose"
+   ],
+   "laktosefrei": true
+  },
+  "eigelb": {
+   "name": "Eigelb",
+   "code": "E112100",
+   "markt": "kuehl",
+   "packung": 200,
+   "tags": [
+    "ei"
+   ],
+   "stueck": 20
+  },
+  "paniermehl": {
+   "name": "Panko-Paniermehl",
+   "code": "B821000",
+   "markt": "trocken",
+   "packung": 200,
+   "tags": [
+    "gluten"
+   ]
+  },
+  "zuckerschoten": {
+   "name": "Zuckerschoten",
+   "code": "G761100",
+   "markt": "gemuese",
+   "packung": 200,
+   "tags": [
+    "huelsenfrucht"
+   ]
+  },
+  "radieschen": {
+   "name": "Radieschen",
+   "code": "G691100",
+   "markt": "gemuese",
+   "packung": 150,
+   "tags": []
+  },
+  "spargel": {
+   "name": "Grüner Spargel",
+   "code": "G450100",
+   "markt": "gemuese",
+   "packung": 500,
+   "tags": []
+  },
+  "steinpilze": {
+   "name": "Steinpilze",
+   "code": "K718100",
+   "markt": "gemuese",
+   "packung": 300,
+   "tags": [
+    "pilze"
+   ]
+  },
+  "baerlauch": {
+   "name": "Bärlauch",
+   "code": "G492100",
+   "markt": "gemuese",
+   "packung": 50,
+   "tags": []
+  },
+  "cornichons": {
+   "name": "Cornichons",
+   "code": "G890902",
+   "markt": "konserve",
+   "packung": 190,
+   "tags": [
+    "senf"
+   ]
+  },
+  "kapern": {
+   "name": "Kapern",
+   "code": "G012902",
+   "markt": "konserve",
+   "packung": 60,
+   "tags": []
+  },
+  "mayonnaise": {
+   "name": "Mayonnaise",
+   "code": "Q991000",
+   "markt": "gewuerz",
+   "packung": 250,
+   "tags": [
+    "ei",
+    "senf"
+   ]
+  },
+  "pinienkerne": {
+   "name": "Pinienkerne",
+   "code": "H320100",
+   "markt": "trocken",
+   "packung": 100,
+   "tags": [
+    "nuesse"
+   ]
+  },
+  "mango_getrocknet": {
+   "name": "Getrocknete Mango",
+   "code": "F516400",
+   "markt": "trocken",
+   "packung": 100,
+   "tags": []
+  },
+  "aprikosen_getrocknet": {
+   "name": "Getrocknete Aprikosen",
+   "code": "F201400",
+   "markt": "trocken",
+   "packung": 200,
+   "tags": []
+  },
+  "rosinen": {
+   "name": "Rosinen",
+   "code": "F840100",
+   "markt": "trocken",
+   "packung": 250,
+   "tags": []
+  },
+  "walnussoel": {
+   "name": "Walnussöl",
+   "code": "Q310000",
+   "markt": "gewuerz",
+   "packung": 250,
+   "tags": [
+    "nuesse"
+   ]
+  },
+  "weisswein": {
+   "name": "Trockener Weißwein",
+   "code": "P210000",
+   "markt": "sonstiges",
+   "packung": 750,
+   "tags": [
+    "alkohol"
+   ]
+  },
   "salz": {
    "name": "Jodsalz",
    "code": "R114000",
@@ -1318,6 +1544,8 @@
   "majoran": [],
   "kuemmel": [],
   "dill": [],
+  "minze": [],
+  "salbei": [],
   "vanille": [],
   "garam_masala": [
    "koriander"

@@ -36,16 +36,19 @@ body.haupt:not(.voll)::after { content: ""; position: fixed; z-index: 20; left: 
 /* Füllt nach unten auf, wenn das Blatt beim Ziehen oder beim Wechsel der Höhe nach oben rückt */
 .blatt::after { content: ""; position: absolute; top: calc(100% - 1px); left: 0; right: 0; height: 100dvh; background: var(--blatt); pointer-events: none; }
 .blatt[open] { display: flex; flex-direction: column; }
-.blatt::backdrop { background: rgba(26, 13, 30, var(--dunkel, 0)); }
+.blatt::backdrop { background: none; }
+.blatt-dunkel { position: fixed; inset: 0; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: rgba(26, 13, 30, 0.45); opacity: 0; pointer-events: none; will-change: opacity; }
 .blatt-kopf { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 24px 20px 12px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .blatt-kopf::before { content: ""; position: absolute; top: 8px; left: 50%; width: 38px; height: 5px; margin-left: -19px; border-radius: 3px; background: var(--linie); }
 .blatt-kopf h2 { font-size: var(--gross); font-weight: 620; letter-spacing: -0.02em; line-height: 1.1; overflow-wrap: break-word; hyphens: auto; }
 /* Wachsen aus dem Angetippten (blatt.js): Das Alte blendet aus, der Inhalt ein, gemeinsame Bilder wandern mit */
 .blatt-geist { position: absolute !important; left: 0; top: 0; z-index: 1; margin: 0 !important; transform-origin: 0 0; pointer-events: none; transition: none !important; }
-.waechst .blatt-kopf, .waechst .blatt-inhalt > :not(.traegt), .waechst .teil-fertig :is(.bm-label, .bm-ziel) { opacity: var(--auf, 0); }
+.blatt.waechst { will-change: transform, clip-path; }
+.waechst :is(.blatt-kopf, .blatt-inhalt > :not(.traegt), .blatt-grund, .blatt-geist) { will-change: opacity; }
+.waechst .teil-fertig { will-change: transform; }
 .waechst:not(.waechst-oben) .blatt-inhalt { overflow: visible; min-height: 0; }
 .waechst .traegt { position: relative; z-index: 2; isolation: isolate; }
-.blatt-grund { position: absolute !important; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: var(--auf, 0); }
+.blatt-grund { position: absolute !important; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
 .teil-fertig .bm-blatt { animation: none; }
 .blatt-alt { position: absolute; left: 0; right: 0; pointer-events: none; }
 .geist { pointer-events: none; }
@@ -53,3 +56,9 @@ body.haupt:not(.voll)::after { content: ""; position: fixed; z-index: 20; left: 
 /* Im Blatt wird gescrollt, nicht gestaucht */
 .blatt-inhalt > * { flex-shrink: 0; }
 body.haupt .auswahl.gleitend .auswahl-opt { font-size: var(--klein); }
+
+/* Neue Version: auf Heute unter der Kopfzeile, sonst über den Reitern */
+.neu { position: fixed; z-index: 29; left: 50%; transform: translateX(-50%); bottom: calc(var(--leiste-unten) + 76px); display: flex; align-items: center; gap: 6px; min-height: 56px; padding: 6px 6px 6px 18px; border-radius: 20px; background: var(--blatt); color: var(--text); font-size: var(--mittel); font-weight: 600; white-space: nowrap; box-shadow: 0 4px 20px rgb(20 8 24 / 0.24); }
+body.voll .neu { bottom: auto; top: calc(env(safe-area-inset-top) + 128px); }
+.neu .neu-ja { margin-left: 10px; background: var(--an); color: var(--an-text); font-weight: 600; }
+.neu-weg { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: inherit; cursor: pointer; }

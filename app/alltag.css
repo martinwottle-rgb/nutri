@@ -23,3 +23,17 @@
 .z-box { display: flex; flex-direction: column; gap: 8px; }
 .z-box:empty { display: none; }
 .z-box:not(:last-child) { margin-bottom: 14px; }
+
+/* Vorkochen */
+.w-vorkochen { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.v-zeile .x-zeile-name { flex: 1; text-align: left; }
+.v-tag { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; transition: opacity 240ms ease; }
+.v-tag .a-chips { justify-content: flex-end; }
+.v-name { font-size: var(--mittel); font-weight: 560; }
+.v-aus { opacity: 0.35; }
+
+/* Nicht gefunden: selbst zusammenstellen oder Foto */
+.a-nicht { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 16px 0; }
+.h-snack, .w-snack { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.w-snack { width: 100%; margin-top: 8px; }
+.a-reihe .w-gericht { flex: 1; min-width: 0; }
