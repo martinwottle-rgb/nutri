@@ -1,0 +1,525 @@
+[
+  {
+    "id": "porridge_banane_erdnussmus",
+    "name": "Porridge mit Banane und Erdnussmus",
+    "mahlzeit": ["fruehstueck"],
+    "kueche": ["amerikanisch"],
+    "zeit": 10,
+    "mealprep": { "tage": 2, "einfrieren": false },
+    "geraete": ["herd"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "haferflocken", "garart": "kochen", "min": 30, "standard": 50, "max": 80, "schritt": 10, "rolle": "beilage" },
+      { "zutat": "banane", "min": 60, "standard": 120, "max": 180, "schritt": 60, "rolle": "obst" },
+      { "zutat": "erdnussmus", "min": 10, "standard": 15, "max": 30, "schritt": 5, "rolle": "fett" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["zimt"],
+    "schritte": [
+      "Haferflocken {milch:mit der Milch}{sojadrink:mit dem Sojadrink} im Topf aufkochen und ausquellen lassen.",
+      "Banane zerdrücken und unterrühren.",
+      "Mit einer Prise Salz und Zimt würzen. Erdnussmus einrühren."
+    ],
+    "varianten": [
+      { "id": "milch", "name": "Mit Milch", "komponenten": [ { "zutat": "milch", "min": 150, "standard": 200, "max": 300, "schritt": 50, "rolle": "eiweiss" } ] },
+      { "id": "soja", "name": "Mit Soja", "komponenten": [ { "zutat": "sojadrink", "min": 150, "standard": 200, "max": 300, "schritt": 50, "rolle": "eiweiss" } ] }
+    ]
+  },
+  {
+    "id": "schoko_haferbrei_kakao",
+    "name": "Schoko-Haferbrei mit Kakao",
+    "mahlzeit": ["fruehstueck"],
+    "kueche": ["amerikanisch"],
+    "zeit": 10,
+    "mealprep": { "tage": 2, "einfrieren": false },
+    "geraete": ["herd"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "haferflocken", "garart": "kochen", "min": 40, "standard": 50, "max": 80, "schritt": 10, "rolle": "beilage" },
+      { "zutat": "banane", "min": 60, "standard": 120, "max": 180, "schritt": 60, "rolle": "obst" },
+      { "zutat": "kakao", "min": 5, "standard": 10, "max": 15, "schritt": 5, "rolle": "topping" },
+      { "zutat": "mandeln", "min": 0, "standard": 10, "max": 30, "schritt": 5, "rolle": "fett", "optional": true },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["vanille"],
+    "schritte": [
+      "Haferflocken {milch:mit der Milch}{sojadrink:mit dem Sojadrink} im Topf aufkochen und ausquellen lassen.",
+      "Kakao unterrühren und die Banane in Scheiben dazugeben.",
+      "Mit einer Prise Salz und etwas Vanille würzen{mandeln: und mit gehackten Mandeln bestreuen}."
+    ],
+    "varianten": [
+      { "id": "milch", "name": "Mit Milch", "komponenten": [ { "zutat": "milch", "min": 150, "standard": 200, "max": 300, "schritt": 50, "rolle": "eiweiss" } ] },
+      { "id": "soja", "name": "Mit Soja", "komponenten": [ { "zutat": "sojadrink", "min": 150, "standard": 200, "max": 300, "schritt": 50, "rolle": "eiweiss" } ] }
+    ]
+  },
+  {
+    "id": "porridge_birne_haselnuesse",
+    "name": "Porridge mit Birne{haselnuesse: und Haselnüssen}",
+    "mahlzeit": ["fruehstueck"],
+    "kueche": ["deutsch"],
+    "zeit": 12,
+    "mealprep": { "tage": 2, "einfrieren": false },
+    "geraete": ["herd"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "haferflocken", "garart": "kochen", "min": 40, "standard": 50, "max": 80, "schritt": 10, "rolle": "beilage" },
+      { "zutat": "birne", "min": 75, "standard": 150, "max": 300, "schritt": 75, "rolle": "obst" },
+      { "zutat": "haselnuesse", "min": 0, "standard": 10, "max": 30, "schritt": 5, "rolle": "fett", "optional": true },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["zimt"],
+    "schritte": [
+      "Birne waschen, entkernen und in kleine Würfel schneiden.",
+      "Haferflocken {milch:mit der Milch}{sojadrink:mit dem Sojadrink} und die Birne im Topf aufkochen und ausquellen lassen.",
+      "Mit Zimt und einer Prise Salz würzen.{haselnuesse: Haselnüsse grob hacken und darüberstreuen.}"
+    ],
+    "varianten": [
+      { "id": "milch", "name": "Mit Milch", "komponenten": [ { "zutat": "milch", "min": 150, "standard": 200, "max": 300, "schritt": 50, "rolle": "eiweiss" } ] },
+      { "id": "soja", "name": "Mit Soja", "komponenten": [ { "zutat": "sojadrink", "min": 150, "standard": 200, "max": 300, "schritt": 50, "rolle": "eiweiss" } ] }
+    ]
+  },
+  {
+    "id": "muesli_apfel_kernen",
+    "name": "Müsli mit Apfel und Sonnenblumenkernen",
+    "mahlzeit": ["fruehstueck"],
+    "kueche": ["deutsch"],
+    "zeit": 5,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": [],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "haferflocken", "min": 30, "standard": 50, "max": 70, "schritt": 10, "rolle": "beilage" },
+      { "zutat": "apfel", "min": 100, "standard": 150, "max": 250, "schritt": 50, "rolle": "obst" },
+      { "zutat": "sonnenblumenkerne", "min": 5, "standard": 10, "max": 25, "schritt": 5, "rolle": "fett" }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Haferflocken in eine Schale geben.",
+      "{joghurt:Joghurt}{sojajoghurt:Sojajoghurt} darüber geben.",
+      "Apfel waschen, entkernen, würfeln und dazugeben.",
+      "Mit den Sonnenblumenkernen bestreuen."
+    ],
+    "varianten": [
+      { "id": "joghurt", "name": "Mit Joghurt", "komponenten": [ { "zutat": "joghurt", "min": 150, "standard": 250, "max": 350, "schritt": 50, "rolle": "eiweiss" } ] },
+      { "id": "soja", "name": "Mit Soja", "komponenten": [ { "zutat": "sojajoghurt", "min": 150, "standard": 250, "max": 350, "schritt": 50, "rolle": "eiweiss" } ] }
+    ]
+  },
+  {
+    "id": "skyr_heidelbeeren_leinsamen",
+    "name": "Skyr mit Heidelbeeren und Leinsamen",
+    "mahlzeit": ["fruehstueck"],
+    "kueche": ["deutsch"],
+    "zeit": 3,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": [],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "skyr", "min": 150, "standard": 250, "max": 350, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "heidelbeeren", "min": 80, "standard": 120, "max": 200, "schritt": 40, "rolle": "obst" },
+      { "zutat": "leinsamen", "min": 5, "standard": 10, "max": 15, "schritt": 5, "rolle": "fett" },
+      { "zutat": "walnuesse", "min": 0, "standard": 10, "max": 30, "schritt": 5, "rolle": "fett", "optional": true }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Skyr in eine Schale geben und glatt rühren.",
+      "Heidelbeeren waschen und darauf verteilen.",
+      "Mit dem Leinsamen bestreuen{walnuesse: und mit grob gehackten Walnüssen garnieren}."
+    ]
+  },
+  {
+    "id": "beeren_smoothie_skyr_hafer",
+    "name": "Beeren-Smoothie mit Skyr und Hafer",
+    "mahlzeit": ["fruehstueck"],
+    "kueche": ["amerikanisch"],
+    "zeit": 5,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": ["mixer"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "beeren", "min": 100, "standard": 150, "max": 250, "schritt": 50, "rolle": "obst" },
+      { "zutat": "skyr", "min": 150, "standard": 200, "max": 300, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "haferflocken", "min": 20, "standard": 30, "max": 50, "schritt": 10, "rolle": "beilage" },
+      { "zutat": "milch", "min": 150, "standard": 200, "max": 300, "schritt": 50, "rolle": "beilage" },
+      { "zutat": "walnuesse", "min": 0, "standard": 10, "max": 30, "schritt": 5, "rolle": "fett", "optional": true }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Milch, Skyr, Beeren und Haferflocken im Mixer fein pürieren.",
+      "In ein Glas füllen{walnuesse: und mit gehackten Walnüssen bestreuen}."
+    ]
+  },
+  {
+    "id": "gruener_smoothie_spinat_banane",
+    "name": "Grüner Smoothie mit Spinat und Banane",
+    "mahlzeit": ["fruehstueck"],
+    "kueche": ["amerikanisch"],
+    "zeit": 5,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": ["mixer"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "spinat", "min": 30, "standard": 50, "max": 80, "schritt": 10, "rolle": "gemuese" },
+      { "zutat": "banane", "min": 60, "standard": 120, "max": 180, "schritt": 60, "rolle": "obst" },
+      { "zutat": "sojadrink", "min": 150, "standard": 250, "max": 350, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "sojajoghurt", "min": 100, "standard": 200, "max": 300, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "walnuesse", "min": 0, "standard": 10, "max": 30, "schritt": 5, "rolle": "fett", "optional": true }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Sojadrink, Sojajoghurt, Spinat und Banane im Mixer fein pürieren.",
+      "In ein Glas füllen{walnuesse: und mit gehackten Walnüssen bestreuen}."
+    ]
+  },
+  {
+    "id": "brot_ei_gurke",
+    "name": "Brot mit Ei und Gurke",
+    "mahlzeit": ["fruehstueck"],
+    "kueche": ["deutsch"],
+    "zeit": 10,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": ["herd"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "ei", "garart": "kochen", "min": 55, "standard": 110, "max": 165, "schritt": 55, "rolle": "eiweiss" },
+      { "zutat": "brot_misch", "min": 45, "standard": 90, "max": 135, "schritt": 45, "rolle": "beilage" },
+      { "zutat": "gurke", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "butter", "min": 0, "standard": 5, "max": 15, "schritt": 5, "rolle": "fett", "optional": true },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["pfeffer"],
+    "schritte": [
+      "Eier in kochendem Wasser garen, je nach Geschmack weich oder hart.",
+      "{butter:Brot dünn mit Butter bestreichen.} Gurke in Scheiben schneiden und auf das Brot legen.",
+      "Eier pellen, halbieren und darauflegen. Mit Pfeffer würzen."
+    ]
+  },
+  {
+    "id": "omelett_spinat_feta",
+    "name": "Omelett mit Spinat{feta: und Feta}",
+    "mahlzeit": ["fruehstueck"],
+    "kueche": ["griechisch"],
+    "zeit": 12,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": ["herd"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "ei", "garart": "pfanne", "min": 55, "standard": 110, "max": 220, "schritt": 55, "rolle": "eiweiss" },
+      { "zutat": "spinat", "garart": "pfanne", "min": 50, "standard": 100, "max": 150, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "feta", "min": 0, "standard": 40, "max": 60, "schritt": 20, "rolle": "topping", "optional": true },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["pfeffer"],
+    "schritte": [
+      "Rapsöl in einer Pfanne erhitzen und den Spinat darin zusammenfallen lassen.",
+      "Eier mit Salz und Pfeffer verquirlen, darübergeben und stocken lassen.",
+      "{feta:Feta darüber bröckeln und das Omelett zusammenklappen.}"
+    ]
+  },
+  {
+    "id": "broetchen_pute_tomate",
+    "name": "Brötchen mit Schinken und Tomate",
+    "mahlzeit": ["fruehstueck"],
+    "kueche": ["deutsch"],
+    "zeit": 5,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": [],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "broetchen", "min": 60, "standard": 120, "max": 180, "schritt": 60, "rolle": "beilage" },
+      { "zutat": "kochschinken", "min": 20, "standard": 60, "max": 100, "schritt": 20, "rolle": "eiweiss" },
+      { "zutat": "tomate", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "butter", "min": 0, "standard": 5, "max": 20, "schritt": 5, "rolle": "fett", "optional": true }
+    ],
+    "gewuerze": ["pfeffer"],
+    "schritte": [
+      "Brötchen aufschneiden{butter: und dünn mit Butter bestreichen}.",
+      "Mit Schinken belegen, Tomaten in Scheiben schneiden und darauflegen. Mit Pfeffer würzen."
+    ]
+  },
+  {
+    "id": "tofu_aufstrich_paprika_roggen",
+    "name": "Tofu-Aufstrich mit Paprika auf Roggenbrot",
+    "mahlzeit": ["fruehstueck"],
+    "kueche": ["orientalisch"],
+    "zeit": 10,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": [],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "tofu", "min": 100, "standard": 150, "max": 250, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "brot_roggen", "min": 50, "standard": 100, "max": 150, "schritt": 50, "rolle": "beilage" },
+      { "zutat": "paprika", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "olivenoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["paprika_edelsuess", "pfeffer"],
+    "schritte": [
+      "Tofu mit einer Gabel fein zerdrücken und mit Olivenöl verrühren.",
+      "Mit Paprikapulver, Salz und Pfeffer würzen.",
+      "Paprika fein würfeln, unterrühren und auf dem Roggenbrot verteilen."
+    ]
+  },
+  {
+    "id": "tortilla_ruehrei_paprika",
+    "name": "Tortilla mit Rührei und Paprika",
+    "mahlzeit": ["fruehstueck"],
+    "kueche": ["mexikanisch"],
+    "zeit": 12,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": ["herd"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "tortilla", "min": 60, "standard": 60, "max": 120, "schritt": 60, "rolle": "beilage" },
+      { "zutat": "ei", "garart": "pfanne", "min": 55, "standard": 110, "max": 165, "schritt": 55, "rolle": "eiweiss" },
+      { "zutat": "paprika", "garart": "pfanne", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "gouda", "min": 0, "standard": 20, "max": 40, "schritt": 20, "rolle": "topping", "optional": true },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["kreuzkuemmel"],
+    "schritte": [
+      "Rapsöl in einer Pfanne erhitzen und die Paprika darin anbraten.",
+      "Eier mit Salz und Kreuzkümmel verquirlen und unter Rühren in der Pfanne stocken lassen.",
+      "Tortilla kurz in der Pfanne erwärmen{gouda: und mit Gouda bestreuen}, dann mit Rührei und Paprika füllen."
+    ]
+  },
+  {
+    "id": "quark_orange_mandeln",
+    "name": "Quark mit Orange{mandeln: und Mandeln}",
+    "mahlzeit": ["fruehstueck"],
+    "kueche": ["deutsch"],
+    "zeit": 5,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": [],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "magerquark", "min": 150, "standard": 300, "max": 400, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "orange", "min": 80, "standard": 160, "max": 240, "schritt": 80, "rolle": "obst" },
+      { "zutat": "mandeln", "min": 0, "standard": 10, "max": 30, "schritt": 5, "rolle": "fett", "optional": true }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Quark in eine Schale geben und glatt rühren.",
+      "Orange schälen, in Stücke schneiden und daraufgeben.",
+      "{mandeln:Mandeln grob hacken und darüberstreuen.}"
+    ]
+  },
+  {
+    "id": "knaeckebrot_huettenkaese_rohkost",
+    "name": "Knäckebrot mit Hüttenkäse und Rohkost",
+    "mahlzeit": ["fruehstueck"],
+    "kueche": ["deutsch"],
+    "zeit": 6,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": [],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "knaeckebrot", "min": 30, "standard": 50, "max": 80, "schritt": 10, "rolle": "beilage" },
+      { "zutat": "huettenkaese", "min": 100, "standard": 150, "max": 250, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "gurke", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "karotte", "min": 80, "standard": 80, "max": 160, "schritt": 80, "rolle": "gemuese" },
+      { "zutat": "butter", "min": 0, "standard": 5, "max": 20, "schritt": 5, "rolle": "fett", "optional": true }
+    ],
+    "gewuerze": ["pfeffer"],
+    "schritte": [
+      "{butter:Knäckebrot dünn mit Butter bestreichen.}",
+      "Hüttenkäse auf das Knäckebrot streichen.",
+      "Gurke in Scheiben und Karotte in Sticks schneiden und dazu reichen.",
+      "Mit Pfeffer würzen."
+    ]
+  },
+  {
+    "id": "joghurt_heidelbeeren",
+    "name": "Joghurt mit Heidelbeeren",
+    "mahlzeit": ["snack"],
+    "kueche": ["deutsch"],
+    "zeit": 2,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": [],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "joghurt", "min": 150, "standard": 200, "max": 300, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "heidelbeeren", "min": 60, "standard": 100, "max": 160, "schritt": 20, "rolle": "obst" }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Joghurt in eine Schale geben.",
+      "Heidelbeeren waschen und darauf verteilen."
+    ]
+  },
+  {
+    "id": "birne_mandeln",
+    "name": "Birne mit Mandeln",
+    "mahlzeit": ["snack"],
+    "kueche": ["deutsch"],
+    "zeit": 3,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": [],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "birne", "min": 75, "standard": 150, "max": 300, "schritt": 75, "rolle": "obst" },
+      { "zutat": "mandeln", "min": 10, "standard": 15, "max": 30, "schritt": 5, "rolle": "fett" }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Birne waschen, vierteln und das Kerngehäuse entfernen.",
+      "Mandeln grob hacken und mit der Birne essen."
+    ]
+  },
+  {
+    "id": "karotten_kraeuterquark",
+    "name": "Karotten mit Kräuterquark",
+    "mahlzeit": ["snack"],
+    "kueche": ["deutsch"],
+    "zeit": 8,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": [],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "karotte", "min": 80, "standard": 160, "max": 240, "schritt": 80, "rolle": "gemuese" },
+      { "zutat": "magerquark", "min": 100, "standard": 150, "max": 250, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "schnittlauch", "min": 0, "standard": 5, "max": 10, "schritt": 5, "rolle": "topping", "optional": true }
+    ],
+    "gewuerze": ["pfeffer", "dill"],
+    "schritte": [
+      "Karotten schälen und in Sticks schneiden.",
+      "Magerquark mit Pfeffer{schnittlauch:, fein geschnittenem Schnittlauch} und Dill glatt rühren.",
+      "Die Karottensticks mit dem Kräuterquark servieren."
+    ]
+  },
+  {
+    "id": "knaeckebrot_huettenkaese_tomate",
+    "name": "Knäckebrot mit Hüttenkäse und Tomate",
+    "mahlzeit": ["snack"],
+    "kueche": ["deutsch"],
+    "zeit": 4,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": [],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "knaeckebrot", "min": 20, "standard": 30, "max": 40, "schritt": 10, "rolle": "beilage" },
+      { "zutat": "huettenkaese", "min": 50, "standard": 100, "max": 200, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "tomate", "min": 50, "standard": 100, "max": 150, "schritt": 50, "rolle": "gemuese" }
+    ],
+    "gewuerze": ["pfeffer"],
+    "schritte": [
+      "Hüttenkäse auf das Knäckebrot streichen.",
+      "Tomaten in Scheiben schneiden und darauflegen. Mit Pfeffer würzen."
+    ]
+  },
+  {
+    "id": "gekochtes_ei_tomaten",
+    "name": "Gekochtes Ei mit Tomaten",
+    "mahlzeit": ["snack"],
+    "kueche": ["deutsch"],
+    "zeit": 12,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": ["herd"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "ei", "garart": "kochen", "min": 55, "standard": 110, "max": 165, "schritt": 55, "rolle": "eiweiss" },
+      { "zutat": "tomate", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" }
+    ],
+    "gewuerze": ["pfeffer"],
+    "schritte": [
+      "Eier in kochendem Wasser etwa 9 Minuten hart kochen und abschrecken.",
+      "Eier pellen, halbieren und mit den Tomatenscheiben anrichten. Mit Pfeffer würzen."
+    ]
+  },
+  {
+    "id": "edamame_salz",
+    "name": "Edamame mit Salz",
+    "mahlzeit": ["snack"],
+    "kueche": ["asiatisch"],
+    "zeit": 8,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": ["herd"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "edamame", "garart": "kochen", "min": 60, "standard": 100, "max": 160, "schritt": 20, "rolle": "eiweiss" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Edamame in kochendem Wasser etwa 5 Minuten garen und abtropfen lassen.",
+      "Mit Salz bestreuen und warm oder kalt essen."
+    ]
+  },
+  {
+    "id": "bananen_milch_kakao",
+    "name": "Bananen-Milch mit Kakao",
+    "mahlzeit": ["snack"],
+    "kueche": ["amerikanisch"],
+    "zeit": 4,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": ["mixer"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "banane", "min": 60, "standard": 120, "max": 180, "schritt": 60, "rolle": "obst" },
+      { "zutat": "milch", "min": 150, "standard": 200, "max": 300, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "kakao", "min": 5, "standard": 10, "max": 15, "schritt": 5, "rolle": "topping" }
+    ],
+    "gewuerze": ["vanille"],
+    "schritte": [
+      "Banane, Milch, Kakao und eine Prise Vanille im Mixer fein pürieren.",
+      "Sofort trinken, bevor sich der Kakao absetzt."
+    ]
+  },
+  {
+    "id": "orange_haselnuesse",
+    "name": "Orange und Haselnüsse",
+    "mahlzeit": ["snack"],
+    "kueche": ["mediterran"],
+    "zeit": 3,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": [],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "orange", "min": 80, "standard": 160, "max": 240, "schritt": 80, "rolle": "obst" },
+      { "zutat": "haselnuesse", "min": 10, "standard": 15, "max": 25, "schritt": 5, "rolle": "fett" }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Orange schälen und in Stücke schneiden.",
+      "Haselnüsse grob hacken und darüberstreuen."
+    ]
+  },
+  {
+    "id": "datteln_mandelmus",
+    "name": "Datteln mit Mandelmus",
+    "mahlzeit": ["snack"],
+    "kueche": ["orientalisch"],
+    "zeit": 3,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": [],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "dattel", "min": 24, "standard": 40, "max": 64, "schritt": 8, "rolle": "obst" },
+      { "zutat": "mandelmus", "min": 5, "standard": 15, "max": 25, "schritt": 5, "rolle": "fett" }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Datteln entkernen und mit dem Mandelmus füllen."
+    ]
+  },
+  {
+    "id": "dunkle_schokolade_erdbeeren",
+    "name": "Dunkle Schokolade mit Erdbeeren",
+    "mahlzeit": ["snack"],
+    "kueche": ["mediterran"],
+    "zeit": 3,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": [],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "bitterschokolade", "min": 10, "standard": 20, "max": 30, "schritt": 5, "rolle": "topping" },
+      { "zutat": "erdbeeren", "min": 100, "standard": 150, "max": 250, "schritt": 50, "rolle": "obst" }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Erdbeeren waschen, putzen und halbieren.",
+      "Schokolade in grobe Stücke brechen und mit den Erdbeeren anrichten."
+    ]
+  }
+]

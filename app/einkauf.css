@@ -1,0 +1,39 @@
+/* Einkauf (SPEC-5, Auftrag A). Eigene Klassen mit Präfix e-. Farben nur über die Variablen aus haupt.css. */
+
+.e-seite { display: flex; flex-direction: column; gap: 14px; }
+.e-seite [hidden] { display: none; }
+.e-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.e-inhalt { display: flex; flex-direction: column; gap: 12px; }
+.e-knoepfe { display: flex; flex-direction: column; gap: 10px; }
+
+/* Karten */
+.e-karte { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 20px; background: var(--karte); }
+.e-karte > h2 { margin: 0 0 4px; font-size: var(--mittel); font-weight: 750; letter-spacing: -0.01em; }
+.e-leer { margin: 40px 0; text-align: center; font-size: var(--mittel); color: var(--leise); }
+
+/* Zeilen: mindestens 44 px hoch */
+.e-zeile, .e-box { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 8px; border: 0; border-radius: 14px; background: transparent; color: var(--text); font-size: var(--mittel); text-align: left; }
+.e-zeile { cursor: pointer; }
+.e-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.e-menge { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
+.e-rechts { flex: none; display: flex; align-items: baseline; gap: 8px; }
+.e-bis { flex: none; font-size: var(--klein); color: var(--leise); }
+.e-bis.e-alt { color: var(--r-rest); font-weight: 700; }
+
+/* Haken: füllt sich in --gelb, Haken in #2a1530 */
+.e-haken { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border: 2px solid var(--leise); border-radius: 50%; color: transparent; font-size: 15px; font-weight: 800; line-height: 1; transition: background-color 350ms var(--aus), border-color 350ms var(--aus), color 350ms var(--aus); }
+.e-zeile[aria-checked="true"] .e-haken { background: var(--gelb); border-color: var(--gelb); color: #2a1530; }
+.e-blass { opacity: 0.55; }
+.e-blass .e-name { text-decoration: line-through; }
+
+/* Eigenes: Zeile mit Haken und Löschen, darunter das Feld Dazu */
+.e-reihe { display: flex; align-items: center; gap: 4px; }
+.e-reihe > .e-zeile { flex: 1; min-width: 0; }
+.e-weg, .e-plus { width: 44px; height: 44px; }
+.e-dazu-zeile { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.e-dazu { flex: 1; min-width: 0; }
+.feld.e-dazu input { max-width: none; text-align: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  .e-haken, .e-zeile { transition: none; }
+}

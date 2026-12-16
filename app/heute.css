@@ -1,0 +1,68 @@
+/* Seite Heute: Kopf mit Ringen, Platzwahl, Wischkarten, ruhige Karte. Eigene Klassen mit Präfix h-. */
+.h-seite { display: flex; flex-direction: column; gap: 18px; }
+.h-kopf { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.h-datum { margin: 0 0 4px; font-size: var(--klein); }
+.h-titel { margin: 0; }
+.h-ringe { display: flex; gap: 10px; padding-top: 2px; }
+.h-ring { display: block; width: 40px; height: 40px; flex: none; }
+.h-bogen { fill: none; stroke-width: 5px; transition: stroke-dashoffset 500ms var(--aus); }
+.h-plan { opacity: 0.3; }
+@media (prefers-reduced-motion: reduce) {
+  .h-bogen { transition: none; }
+}
+
+/* Platzwahl: ab 5 Plätzen waagerecht scrollbar, ohne Umbruch */
+.h-seite { --h-hoch: clamp(280px, calc(100dvh - 450px), 470px); }
+/* Fertige Mahlzeiten: kleiner Haken in der Ecke, damit der Name nicht umbricht */
+.h-leiste .auswahl-text { white-space: nowrap; }
+.h-leiste .h-fertig::after { content: ""; width: 13px; height: 13px; background: currentColor; -webkit-mask: var(--z-haken) center / contain no-repeat; mask: var(--z-haken) center / contain no-repeat; position: absolute; top: 2px; right: 5px; font-size: 13px; line-height: 1; font-weight: 800; color: var(--r-eiweiss); }
+.h-leiste .h-fertig.an::after { color: #5f5e10; }
+.h-leiste { overflow-x: auto; scrollbar-width: none; }
+.h-leiste::-webkit-scrollbar { display: none; }
+.h-leiste .h-viele { width: max-content; }
+.h-leiste .h-viele .auswahl-opt { flex: 0 0 auto; width: auto; min-width: 96px; }
+
+/* Karten */
+.h-offen { display: flex; flex-direction: column; gap: 22px; }
+.h-bereich { position: relative; }
+.h-stapel { position: relative; height: var(--h-hoch); }
+.h-flug { position: absolute; left: 0; right: 0; top: 0; height: var(--h-hoch); pointer-events: none; z-index: 20; }
+.h-karte { position: absolute; inset: 0; display: flex; flex-direction: column; border-radius: 24px; background: var(--karte); color: var(--text); box-shadow: 0 12px 30px rgba(42, 21, 48, 0.28); overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.h-karte.h-oben { touch-action: none; cursor: grab; will-change: transform; }
+.h-karte.h-ruhig { cursor: pointer; }
+.h-karte.h-fliegt { pointer-events: none; }
+
+.h-bild { position: relative; flex: none; height: 48%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 30% 20%, #F4EBDA, #E3D3B8); }
+@media (prefers-color-scheme: dark) {
+  .h-bild { background: radial-gradient(circle at 30% 20%, #5A3A52, #2F1A33); }
+}
+.h-symbole { display: flex; gap: 12px; }
+.h-sym { font-size: 82px; line-height: 1; }
+.h-marke { position: absolute; top: 14px; left: 14px; padding: 4px 10px; border-radius: 999px; background: var(--karte); color: var(--text); font-size: var(--klein); font-weight: 650; }
+
+.h-text { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 20px 18px; }
+.h-name { margin: 0; font-size: var(--gross); font-weight: 750; line-height: 1.12; letter-spacing: -0.02em; }
+.h-zeile { margin: 6px 0 0; font-size: var(--mittel); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-werte { margin-top: auto; }
+
+/* Marken beim Ziehen */
+.h-urteil { position: absolute; top: 16px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: var(--mittel); font-weight: 700; opacity: 0; pointer-events: none; }
+.h-ja { right: 16px; background: var(--oliv); }
+.h-nein { left: 16px; background: var(--viol); }
+.h-hoch { left: 50%; margin-left: -24px; background: var(--aub); }
+
+/* Knöpfe */
+.h-knoepfe { display: flex; align-items: center; justify-content: center; gap: 24px; }
+.h-herz { width: 60px; height: 60px; background: var(--gelb); color: #2a1530; }
+.h-platz { display: block; width: 44px; height: 44px; flex: none; }
+.h-aktionen { display: flex; align-items: center; gap: 12px; }
+.h-aktionen .rund { align-self: center; }
+.h-spalte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+
+/* Leerer Stapel */
+.h-leer { height: var(--h-hoch); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.h-leer-text { margin: 0; font-size: var(--gross); font-weight: 750; }
+.h-leer .knopf { width: auto; min-width: 200px; padding: 0 28px; }
+
+.h-zweier { display: flex; gap: 8px; }
+.h-zweier .knopf { flex: 1; min-width: 0; padding: 0 8px; }

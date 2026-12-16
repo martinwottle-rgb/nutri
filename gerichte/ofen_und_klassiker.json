@@ -1,0 +1,512 @@
+[
+  {
+    "id": "nudelauflauf_brokkoli",
+    "name": "Nudelauflauf mit Brokkoli",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["deutsch"],
+    "zeit": 45,
+    "mealprep": { "tage": 2, "einfrieren": true },
+    "geraete": ["herd", "ofen"],
+    "komponenten": [
+      { "zutat": "nudeln", "garart": "kochen", "min": 60, "standard": 80, "max": 120, "schritt": 10, "rolle": "beilage" },
+      { "zutat": "brokkoli", "garart": "duensten", "min": 150, "standard": 200, "max": 300, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "milch", "min": 100, "standard": 200, "max": 300, "schritt": 50, "rolle": "sosse" },
+      { "zutat": "mehl", "garart": "pfanne", "min": 5, "standard": 10, "max": 15, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "butter", "min": 5, "standard": 10, "max": 20, "schritt": 5, "rolle": "fett" },
+      { "zutat": "gouda", "min": 40, "standard": 50, "max": 80, "schritt": 10, "rolle": "eiweiss" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["muskat", "pfeffer"],
+    "schritte": [
+      "Nudeln in Salzwasser bissfest kochen. Brokkoli in Röschen teilen und in wenig Wasser dünsten.",
+      "Butter schmelzen, Mehl kurz anschwitzen und mit der Milch unter Rühren aufgießen.",
+      "Gouda reiben, in der Soße schmelzen lassen und mit Muskat und Pfeffer würzen.",
+      "Nudeln und Brokkoli untermischen, in eine Form geben und im Ofen goldbraun überbacken."
+    ]
+  },
+  {
+    "id": "kartoffelgratin_pute",
+    "name": "Kartoffelgratin mit Pute",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["deutsch"],
+    "zeit": 60,
+    "mealprep": { "tage": 2, "einfrieren": false },
+    "geraete": ["ofen", "herd"],
+    "komponenten": [
+      { "zutat": "kartoffel", "garart": "ofen", "min": 250, "standard": 300, "max": 400, "schritt": 50, "rolle": "beilage" },
+      { "zutat": "pute", "garart": "pfanne", "min": 100, "standard": 150, "max": 200, "schritt": 25, "rolle": "eiweiss" },
+      { "zutat": "lauch", "garart": "pfanne", "min": 100, "standard": 150, "max": 200, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "milch", "min": 100, "standard": 150, "max": 250, "schritt": 50, "rolle": "sosse" },
+      { "zutat": "gouda", "min": 30, "standard": 40, "max": 80, "schritt": 10, "rolle": "eiweiss" },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["muskat", "thymian", "pfeffer"],
+    "schritte": [
+      "Kartoffeln schälen und in dünne Scheiben hobeln.",
+      "Pute in Würfel schneiden, salzen und in Rapsöl in der Pfanne rundum durchbraten, dann herausnehmen.",
+      "Lauch in Ringe schneiden und in der Pfanne kurz anbraten.",
+      "Kartoffeln, Pute und Lauch schichten, mit der Milch übergießen und mit Muskat, Thymian und Pfeffer würzen.",
+      "Gouda darüberreiben und im Ofen 40 Minuten goldbraun backen."
+    ]
+  },
+  {
+    "id": "kabeljau_ofengemuese",
+    "name": "Kabeljau mit Ofengemüse",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["mediterran"],
+    "zeit": 40,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": ["ofen"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "kabeljau", "garart": "ofen", "min": 120, "standard": 150, "max": 220, "schritt": 10, "rolle": "eiweiss" },
+      { "zutat": "kartoffel", "garart": "ofen", "min": 250, "standard": 350, "max": 450, "schritt": 50, "rolle": "beilage" },
+      { "zutat": "zucchini", "garart": "ofen", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "paprika", "garart": "ofen", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "olivenoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["oregano", "pfeffer"],
+    "schritte": [
+      "Ofen auf 200 Grad vorheizen. Kartoffeln in Scheiben, Zucchini und Paprika in Stücke schneiden.",
+      "Kartoffeln, Zucchini und Paprika mit Olivenöl und Salz mischen und auf einem Blech 25 Minuten im Ofen garen.",
+      "Kabeljau salzen, auf das Gemüse legen und weitere 15 Minuten backen, bis er durchgegart ist.",
+      "Mit Oregano und Pfeffer würzen und heiß servieren."
+    ]
+  },
+  {
+    "id": "feta_ofen_tomaten_brot",
+    "name": "Feta aus dem Ofen mit Tomaten und Brot",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["griechisch"],
+    "zeit": 30,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": ["ofen"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "feta", "min": 60, "standard": 100, "max": 160, "schritt": 20, "rolle": "eiweiss" },
+      { "zutat": "tomate", "garart": "ofen", "min": 200, "standard": 300, "max": 400, "schritt": 100, "rolle": "gemuese" },
+      { "zutat": "paprika", "garart": "ofen", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "brot_misch", "min": 45, "standard": 90, "max": 135, "schritt": 45, "rolle": "beilage" },
+      { "zutat": "olivenoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "knoblauch", "min": 3, "standard": 6, "max": 9, "schritt": 3, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["oregano", "pfeffer"],
+    "schritte": [
+      "Ofen auf 200 Grad vorheizen. Tomaten und Paprika in Stücke schneiden und mit Olivenöl und Knoblauch auf ein Blech geben.",
+      "Feta obenauf setzen und 20 Minuten im Ofen backen, bis das Gemüse weich ist.",
+      "Mit Oregano und Pfeffer würzen und mit dem Brot servieren."
+    ]
+  },
+  {
+    "id": "ofenkartoffel_kraeuterquark",
+    "name": "Ofenkartoffel mit Kräuterquark und Salat",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["deutsch"],
+    "zeit": 70,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": ["ofen|airfryer"],
+    "komponenten": [
+      { "zutat": "kartoffel", "garart": "ofen", "min": 250, "standard": 350, "max": 450, "schritt": 50, "rolle": "beilage" },
+      { "zutat": "magerquark", "min": 150, "standard": 200, "max": 300, "schritt": 50, "rolle": "sosse" },
+      { "zutat": "gurke", "min": 50, "standard": 100, "max": 150, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "romana", "min": 60, "standard": 120, "max": 180, "schritt": 20, "rolle": "gemuese" },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "schnittlauch", "min": 0, "standard": 10, "max": 20, "schritt": 5, "rolle": "topping", "optional": true },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["pfeffer"],
+    "schritte": [
+      "Kartoffeln waschen, mit Rapsöl einreiben und im Ofen oder Airfryer weich backen.",
+      "Quark mit gewürfelter Gurke{schnittlauch: und Schnittlauch} verrühren und mit Salz und Pfeffer abschmecken.",
+      "Romanasalat waschen, in Streifen schneiden und als Salat dazureichen.",
+      "Kartoffeln aufschneiden und mit dem Kräuterquark servieren."
+    ]
+  },
+  {
+    "id": "blumenkohl_blech_kichererbsen",
+    "name": "Blumenkohl vom Blech mit Kichererbsen",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["orientalisch"],
+    "zeit": 35,
+    "mealprep": { "tage": 2, "einfrieren": false },
+    "geraete": ["ofen"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "blumenkohl", "garart": "ofen", "min": 300, "standard": 450, "max": 550, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "kichererbsen", "min": 150, "standard": 300, "max": 350, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "tofu", "garart": "ofen", "min": 0, "standard": 0, "max": 150, "schritt": 50, "rolle": "eiweiss", "optional": true },
+      { "zutat": "olivenoel", "min": 4, "standard": 10, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "knoblauch", "min": 3, "standard": 6, "max": 9, "schritt": 3, "rolle": "wuerze" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["kreuzkuemmel", "paprika_edelsuess"],
+    "schritte": [
+      "Ofen auf 200 Grad vorheizen. Blumenkohl in Röschen teilen und mit Olivenöl, Knoblauch und Salz mischen.",
+      "Blumenkohl und abgetropfte Kichererbsen auf einem Blech verteilen und 25 Minuten im Ofen rösten.",
+      "{tofu:Tofuwürfel dazugeben und mitbacken.}",
+      "Mit Kreuzkümmel und Paprikapulver würzen und heiß servieren."
+    ]
+  },
+  {
+    "id": "ofentofu_suesskartoffel_brokkoli",
+    "name": "Ofentofu mit Süßkartoffel und Brokkoli",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["asiatisch"],
+    "zeit": 45,
+    "mealprep": { "tage": 2, "einfrieren": false },
+    "geraete": ["ofen"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "tofu", "garart": "ofen", "min": 150, "standard": 200, "max": 300, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "suesskartoffel", "garart": "ofen", "min": 200, "standard": 250, "max": 350, "schritt": 50, "rolle": "beilage" },
+      { "zutat": "brokkoli", "garart": "ofen", "min": 150, "standard": 250, "max": 300, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "sojasauce", "min": 10, "standard": 15, "max": 20, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "knoblauch", "min": 3, "standard": 6, "max": 9, "schritt": 3, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["paprika_geraeuchert", "pfeffer"],
+    "schritte": [
+      "Ofen auf 200 Grad vorheizen. Tofu und Süßkartoffeln würfeln, Brokkoli in Röschen teilen.",
+      "Alles mit Rapsöl, Knoblauch und Sojasauce mischen und auf einem Blech verteilen.",
+      "Im Ofen 30 Minuten backen, dabei einmal wenden. Mit geräuchertem Paprikapulver und Pfeffer würzen."
+    ]
+  },
+  {
+    "id": "haehnchen_ofenkarotten_kartoffeln",
+    "name": "Hähnchen mit Ofenkarotten und Kartoffeln",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["mediterran"],
+    "zeit": 50,
+    "mealprep": { "tage": 2, "einfrieren": false },
+    "geraete": ["ofen"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "haehnchen", "garart": "ofen", "min": 100, "standard": 150, "max": 220, "schritt": 10, "rolle": "eiweiss" },
+      { "zutat": "kartoffel", "garart": "ofen", "min": 250, "standard": 350, "max": 450, "schritt": 50, "rolle": "beilage" },
+      { "zutat": "karotte", "garart": "ofen", "min": 100, "standard": 200, "max": 250, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["paprika_edelsuess", "rosmarin", "thymian"],
+    "schritte": [
+      "Ofen auf 200 Grad vorheizen. Kartoffeln in Spalten und Karotten in Stücke schneiden, Hähnchen würfeln.",
+      "Alles mit Rapsöl, Salz und Paprikapulver mischen und auf einem Blech im Ofen backen, bis das Hähnchen durchgegart ist.",
+      "Mit Rosmarin und Thymian bestreuen und heiß servieren."
+    ]
+  },
+  {
+    "id": "aubergine_hack_ueberbacken",
+    "name": "Überbackene Aubergine mit Hack",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["mediterran"],
+    "zeit": 50,
+    "mealprep": { "tage": 2, "einfrieren": true },
+    "geraete": ["ofen", "herd"],
+    "komponenten": [
+      { "zutat": "aubergine", "garart": "ofen", "min": 300, "standard": 300, "max": 600, "schritt": 300, "rolle": "gemuese" },
+      { "zutat": "hack_rind", "garart": "pfanne", "min": 100, "standard": 150, "max": 200, "schritt": 10, "rolle": "eiweiss" },
+      { "zutat": "zwiebel", "garart": "pfanne", "min": 40, "standard": 60, "max": 100, "schritt": 20, "rolle": "gemuese" },
+      { "zutat": "tomaten_passiert", "garart": "kochen", "min": 100, "standard": 150, "max": 200, "schritt": 25, "rolle": "sosse" },
+      { "zutat": "gouda", "min": 30, "standard": 40, "max": 80, "schritt": 10, "rolle": "eiweiss" },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 16, "schritt": 2, "rolle": "fett" },
+      { "zutat": "knoblauch", "min": 3, "standard": 6, "max": 9, "schritt": 3, "rolle": "wuerze" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["oregano", "paprika_edelsuess", "pfeffer"],
+    "schritte": [
+      "Ofen auf 200 Grad vorheizen. Aubergine halbieren, einschneiden, mit Rapsöl und Salz bestreichen und 25 Minuten weich garen.",
+      "Zwiebel und Knoblauch mit dem Hack in der Pfanne krümelig durchbraten.",
+      "Passierte Tomaten zugeben, mit Oregano, Paprikapulver und Pfeffer würzen und einköcheln lassen.",
+      "Hackmasse auf die Auberginen verteilen, Gouda darüberreiben und im Ofen goldbraun überbacken."
+    ]
+  },
+  {
+    "id": "zucchini_hackfuellung",
+    "name": "Zucchini mit Hackfüllung",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["italienisch"],
+    "zeit": 45,
+    "mealprep": { "tage": 2, "einfrieren": false },
+    "geraete": ["ofen"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "zucchini", "garart": "ofen", "min": 200, "standard": 400, "max": 600, "schritt": 200, "rolle": "gemuese" },
+      { "zutat": "hack_gemischt", "garart": "ofen", "min": 120, "standard": 160, "max": 240, "schritt": 40, "rolle": "eiweiss" },
+      { "zutat": "zwiebel", "garart": "ofen", "min": 40, "standard": 60, "max": 100, "schritt": 20, "rolle": "gemuese" },
+      { "zutat": "olivenoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "bergkaese", "min": 0, "standard": 30, "max": 60, "schritt": 10, "rolle": "topping", "optional": true },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["oregano", "thymian", "paprika_edelsuess", "pfeffer"],
+    "schritte": [
+      "Ofen auf 200 Grad vorheizen. Zucchini halbieren, aushöhlen und mit Olivenöl bestreichen.",
+      "Zwiebel und das Fruchtfleisch fein würfeln und mit Hack, Salz, Oregano, Thymian, Paprikapulver und Pfeffer mischen.",
+      "Füllung in die Zucchini geben und auf einem Blech 30 Minuten im Ofen garen, bis das Hack durchgegart ist.",
+      "{bergkaese:Mit Bergkäse bestreuen und kurz überbacken.}"
+    ]
+  },
+  {
+    "id": "rote_bete_salat_feta_walnuesse",
+    "name": "Rote-Bete-Salat mit Feta und Walnüssen",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["mediterran"],
+    "zeit": 15,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": [],
+    "komponenten": [
+      { "zutat": "rote_bete", "min": 100, "standard": 100, "max": 200, "schritt": 20, "rolle": "gemuese" },
+      { "zutat": "feta", "min": 50, "standard": 70, "max": 170, "schritt": 20, "rolle": "eiweiss" },
+      { "zutat": "kichererbsen", "min": 50, "standard": 100, "max": 150, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "rucola", "min": 30, "standard": 60, "max": 100, "schritt": 10, "rolle": "gemuese" },
+      { "zutat": "walnuesse", "min": 15, "standard": 40, "max": 60, "schritt": 5, "rolle": "fett" },
+      { "zutat": "olivenoel", "min": 4, "standard": 6, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "balsamico", "min": 5, "standard": 10, "max": 20, "schritt": 5, "rolle": "sosse" }
+    ],
+    "gewuerze": ["pfeffer"],
+    "schritte": [
+      "Rote Bete in Würfel oder Spalten schneiden und mit Balsamico und Olivenöl mischen.",
+      "Kichererbsen abtropfen lassen und mit dem Rucola untermischen.",
+      "Feta zerbröseln und darauf verteilen.",
+      "Walnüsse grob hacken, darüberstreuen und mit Pfeffer würzen."
+    ]
+  },
+  {
+    "id": "schweinefilet_champignons_nudeln",
+    "name": "Schweinefilet mit Champignons und Nudeln",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["deutsch"],
+    "zeit": 35,
+    "mealprep": { "tage": 2, "einfrieren": false },
+    "geraete": ["herd"],
+    "komponenten": [
+      { "zutat": "schweinefilet", "garart": "pfanne", "min": 120, "standard": 160, "max": 240, "schritt": 20, "rolle": "eiweiss" },
+      { "zutat": "nudeln", "garart": "kochen", "min": 60, "standard": 70, "max": 110, "schritt": 10, "rolle": "beilage" },
+      { "zutat": "champignons", "garart": "pfanne", "min": 100, "standard": 200, "max": 300, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "zwiebel", "garart": "pfanne", "min": 40, "standard": 60, "max": 100, "schritt": 20, "rolle": "gemuese" },
+      { "zutat": "saure_sahne", "min": 40, "standard": 60, "max": 100, "schritt": 20, "rolle": "sosse" },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["thymian", "pfeffer"],
+    "schritte": [
+      "Nudeln in Salzwasser bissfest kochen und abgießen.",
+      "Schweinefilet salzen, mit Pfeffer und Thymian würzen und in Rapsöl rundum durchbraten, bis es durchgegart ist.",
+      "Champignons in Scheiben schneiden, Zwiebeln würfeln und beides in der Pfanne anbraten.",
+      "Filet in Scheiben schneiden, mit der sauren Sahne in die Pfanne geben und mit den Nudeln anrichten."
+    ]
+  },
+  {
+    "id": "haehnchen_curry_vollkornreis",
+    "name": "Hähnchen-Curry mit Vollkornreis",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["indisch"],
+    "zeit": 35,
+    "mealprep": { "tage": 3, "einfrieren": false },
+    "geraete": ["herd"],
+    "komponenten": [
+      { "zutat": "haehnchen", "garart": "pfanne", "min": 100, "standard": 140, "max": 220, "schritt": 20, "rolle": "eiweiss" },
+      { "zutat": "reis_vollkorn", "garart": "kochen", "min": 50, "standard": 70, "max": 110, "schritt": 10, "rolle": "beilage" },
+      { "zutat": "kokosmilch", "garart": "kochen", "min": 40, "standard": 80, "max": 150, "schritt": 10, "rolle": "sosse" },
+      { "zutat": "paprika", "garart": "pfanne", "min": 100, "standard": 150, "max": 200, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "zwiebel", "garart": "pfanne", "min": 40, "standard": 60, "max": 100, "schritt": 20, "rolle": "gemuese" },
+      { "zutat": "knoblauch", "min": 3, "standard": 6, "max": 9, "schritt": 3, "rolle": "wuerze" },
+      { "zutat": "ingwer", "min": 2, "standard": 5, "max": 10, "schritt": 1, "rolle": "wuerze" },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 16, "schritt": 2, "rolle": "fett" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["currypulver", "kreuzkuemmel"],
+    "schritte": [
+      "Vollkornreis in Salzwasser garen, abgießen und warm halten.",
+      "Hähnchen würfeln, salzen und in Rapsöl in der Pfanne rundum durchbraten, dann herausnehmen.",
+      "Zwiebel, Knoblauch, Ingwer und Paprika in die Pfanne geben und anbraten.",
+      "Mit Kreuzkümmel{currypulver: und Currypulver} würzen, Kokosmilch angießen und einköcheln lassen.",
+      "Hähnchen wieder dazugeben, mit Salz abschmecken und mit dem Reis servieren."
+    ]
+  },
+  {
+    "id": "rindfleisch_brokkoli_pfanne",
+    "name": "Rindfleisch-Brokkoli-Pfanne mit Reis",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["asiatisch"],
+    "zeit": 25,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": ["herd"],
+    "komponenten": [
+      { "zutat": "rindersteak", "garart": "pfanne", "min": 120, "standard": 160, "max": 240, "schritt": 40, "rolle": "eiweiss" },
+      { "zutat": "reis", "garart": "kochen", "min": 50, "standard": 70, "max": 110, "schritt": 10, "rolle": "beilage" },
+      { "zutat": "brokkoli", "garart": "duensten", "min": 150, "standard": 200, "max": 300, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "sojasauce", "min": 10, "standard": 15, "max": 20, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "ingwer", "min": 2, "standard": 5, "max": 10, "schritt": 1, "rolle": "wuerze" },
+      { "zutat": "knoblauch", "min": 3, "standard": 6, "max": 9, "schritt": 3, "rolle": "wuerze" },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["pfeffer"],
+    "schritte": [
+      "Reis in Salzwasser garen und abgießen.",
+      "Rindfleisch in Streifen schneiden, salzen und in Rapsöl in der Pfanne scharf durchbraten, bis es durchgegart ist.",
+      "Brokkoli in Röschen teilen, mit Ingwer und Knoblauch kurz anbraten und mit etwas Wasser dünsten.",
+      "Fleisch zurückgeben, mit Sojasauce ablöschen, mit Pfeffer würzen und mit dem Reis servieren."
+    ]
+  },
+  {
+    "id": "gebratener_reis_ei_erbsen",
+    "name": "Gebratener Reis mit Ei und Erbsen",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["asiatisch"],
+    "zeit": 25,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": ["herd"],
+    "komponenten": [
+      { "zutat": "reis", "garart": "kochen", "min": 60, "standard": 80, "max": 120, "schritt": 20, "rolle": "beilage" },
+      { "zutat": "ei", "garart": "pfanne", "min": 55, "standard": 110, "max": 165, "schritt": 55, "rolle": "eiweiss" },
+      { "zutat": "erbsen", "garart": "pfanne", "min": 100, "standard": 200, "max": 250, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "tofu", "garart": "pfanne", "min": 0, "standard": 0, "max": 150, "schritt": 50, "rolle": "eiweiss", "optional": true },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "sojasauce", "min": 10, "standard": 15, "max": 25, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "fruehlingszwiebel", "min": 0, "standard": 15, "max": 30, "schritt": 15, "rolle": "topping", "optional": true }
+    ],
+    "gewuerze": ["pfeffer"],
+    "schritte": [
+      "Reis nach Packungsanweisung garen und auskühlen lassen.",
+      "Eier verquirlen und in Rapsöl in der Pfanne stocken lassen, dann herausnehmen.",
+      "{tofu:Tofuwürfel in der Pfanne knusprig braten, dann herausnehmen.}",
+      "Reis und Erbsen in der Pfanne braten, mit Sojasauce und Pfeffer würzen.",
+      "Eier{tofu: und Tofu} unterheben{fruehlingszwiebel:, mit Frühlingszwiebeln bestreuen}."
+    ]
+  },
+  {
+    "id": "kichererbsen_bulgursalat_petersilie",
+    "name": "Kichererbsen-Bulgursalat mit Petersilie",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["orientalisch"],
+    "zeit": 25,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": ["herd"],
+    "komponenten": [
+      { "zutat": "bulgur", "garart": "kochen", "min": 60, "standard": 80, "max": 120, "schritt": 20, "rolle": "beilage" },
+      { "zutat": "kichererbsen", "min": 150, "standard": 250, "max": 300, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "tofu", "min": 0, "standard": 0, "max": 150, "schritt": 50, "rolle": "eiweiss", "optional": true },
+      { "zutat": "gurke", "min": 50, "standard": 100, "max": 150, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "tomate", "min": 100, "standard": 200, "max": 300, "schritt": 100, "rolle": "gemuese" },
+      { "zutat": "petersilie", "min": 10, "standard": 20, "max": 30, "schritt": 5, "rolle": "gemuese" },
+      { "zutat": "olivenoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "zitronensaft", "min": 5, "standard": 10, "max": 20, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["kreuzkuemmel", "pfeffer"],
+    "schritte": [
+      "Bulgur in Salzwasser garen, abgießen und abkühlen lassen.",
+      "Kichererbsen abtropfen lassen, Gurke und Tomaten würfeln, Petersilie fein hacken.",
+      "Alles mit Zitronensaft, Olivenöl, Salz, Kreuzkümmel und Pfeffer mischen{tofu:, Tofuwürfel unterheben}."
+    ]
+  },
+  {
+    "id": "miso_suppe_tofu_reisnudeln",
+    "name": "Miso-Suppe mit Tofu und Reisnudeln",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["asiatisch"],
+    "zeit": 20,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": ["herd"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "miso", "min": 15, "standard": 20, "max": 30, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "tofu", "min": 100, "standard": 200, "max": 300, "schritt": 100, "rolle": "eiweiss" },
+      { "zutat": "edamame", "garart": "kochen", "min": 50, "standard": 100, "max": 150, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "reisnudeln", "garart": "kochen", "min": 30, "standard": 60, "max": 90, "schritt": 10, "rolle": "beilage" },
+      { "zutat": "karotte", "garart": "kochen", "min": 60, "standard": 80, "max": 120, "schritt": 20, "rolle": "gemuese" },
+      { "zutat": "pak_choi", "garart": "duensten", "min": 100, "standard": 150, "max": 200, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "ingwer", "min": 2, "standard": 5, "max": 10, "schritt": 1, "rolle": "wuerze" },
+      { "zutat": "knoblauch", "min": 3, "standard": 6, "max": 9, "schritt": 3, "rolle": "wuerze" },
+      { "zutat": "sesamoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Ingwer und Knoblauch im Sesamöl im Topf kurz anrösten, mit Wasser aufgießen und die Karotten darin garen.",
+      "Reisnudeln, Tofuwürfel und Edamame zugeben und weitere 3 Minuten garen.",
+      "Pak Choi in Streifen zugeben und kurz mitdünsten.",
+      "Misopaste mit etwas heißer Brühe glatt rühren, in den Topf geben und nicht mehr kochen lassen."
+    ]
+  },
+  {
+    "id": "pasta_getrocknete_tomaten_rucola",
+    "name": "Pasta mit getrockneten Tomaten und Rucola",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["italienisch"],
+    "zeit": 20,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": ["herd"],
+    "komponenten": [
+      { "zutat": "nudeln", "garart": "kochen", "min": 60, "standard": 90, "max": 120, "schritt": 10, "rolle": "beilage" },
+      { "zutat": "tomaten_getrocknet", "min": 40, "standard": 60, "max": 100, "schritt": 20, "rolle": "gemuese" },
+      { "zutat": "rucola", "min": 50, "standard": 100, "max": 150, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "parmesan", "min": 25, "standard": 40, "max": 60, "schritt": 5, "rolle": "eiweiss" },
+      { "zutat": "olivenoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "knoblauch", "min": 3, "standard": 6, "max": 9, "schritt": 3, "rolle": "wuerze" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["pfeffer"],
+    "schritte": [
+      "Nudeln in Salzwasser bissfest kochen und abgießen.",
+      "Knoblauch in Olivenöl kurz anbraten, getrocknete Tomaten mit dem Öl dazugeben.",
+      "Nudeln untermischen, Rucola unterheben und mit Parmesan bestreuen.",
+      "Mit Pfeffer würzen und sofort servieren."
+    ]
+  },
+  {
+    "id": "burger_broetchen_rinderhack",
+    "name": "Burger-Brötchen mit Rinderhack und Salat",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["amerikanisch"],
+    "zeit": 25,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": ["herd"],
+    "komponenten": [
+      { "zutat": "broetchen", "min": 60, "standard": 60, "max": 120, "schritt": 60, "rolle": "beilage" },
+      { "zutat": "hack_rind", "garart": "pfanne", "min": 100, "standard": 150, "max": 220, "schritt": 10, "rolle": "eiweiss" },
+      { "zutat": "romana", "min": 40, "standard": 60, "max": 100, "schritt": 20, "rolle": "gemuese" },
+      { "zutat": "tomate", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "senf", "min": 5, "standard": 10, "max": 20, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "gouda", "min": 0, "standard": 20, "max": 40, "schritt": 20, "rolle": "topping", "optional": true },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 16, "schritt": 2, "rolle": "fett" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["pfeffer", "paprika_edelsuess"],
+    "schritte": [
+      "Hack mit Salz, Pfeffer und Paprikapulver würzen, zu Plätzchen formen und in Rapsöl in der Pfanne durchbraten.",
+      "Brötchen aufschneiden und kurz in der Pfanne anrösten.",
+      "Brötchen mit Senf bestreichen, mit Romanasalat und Tomatenscheiben belegen{gouda: und mit Käse bedecken}.",
+      "Hackplätzchen darauflegen und sofort servieren."
+    ]
+  },
+  {
+    "id": "kartoffeln_ei_senfsosse",
+    "name": "Kartoffeln mit Ei und Senfsoße",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["deutsch"],
+    "zeit": 30,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": ["herd"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "kartoffel", "garart": "kochen", "min": 250, "standard": 350, "max": 450, "schritt": 50, "rolle": "beilage" },
+      { "zutat": "ei", "garart": "kochen", "min": 55, "standard": 110, "max": 165, "schritt": 55, "rolle": "eiweiss" },
+      { "zutat": "magerquark", "min": 150, "standard": 200, "max": 300, "schritt": 50, "rolle": "sosse" },
+      { "zutat": "senf", "min": 5, "standard": 10, "max": 20, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "gurke", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "butter", "min": 5, "standard": 10, "max": 25, "schritt": 5, "rolle": "fett" },
+      { "zutat": "schnittlauch", "min": 0, "standard": 5, "max": 10, "schritt": 5, "rolle": "topping", "optional": true },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["pfeffer"],
+    "schritte": [
+      "Kartoffeln und Eier in Salzwasser im Topf weich kochen, Eier abschrecken und pellen.",
+      "Kartoffeln in Scheiben schneiden und mit flüssiger Butter mischen.",
+      "Magerquark mit Senf, Salz und Pfeffer zur Soße verrühren.",
+      "Gurke würfeln, mit Kartoffeln und halbierten Eiern anrichten und mit der Senfsoße servieren{schnittlauch:, mit Schnittlauch bestreuen}."
+    ]
+  }
+]

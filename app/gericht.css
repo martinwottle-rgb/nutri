@@ -1,0 +1,57 @@
+/* Blatt „Neues Gericht“ und Liste der eigenen Gerichte (SPEC-5, Auftrag C). Eigene Klassen mit Präfix g-. Farben nur über die Variablen aus haupt.css. */
+
+/* Name */
+.g-name input { max-width: none; text-align: left; }
+
+/* Mahlzeit-Kacheln */
+.g-kacheln { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.kachel.g-kachel { min-height: 52px; padding: 10px 8px; font-size: var(--mittel); font-weight: 650; }
+
+/* Überschrift und Zutatenzeilen */
+.g-abschnitt { margin: 8px 0 0; font-size: var(--mittel); font-weight: 750; }
+.g-zutaten { display: flex; flex-direction: column; gap: 10px; }
+.g-zeile { display: grid; grid-template-columns: minmax(0, 1fr) 72px auto; align-items: center; gap: 6px 8px; }
+/* Mit Garart: Name und Kreuz oben, Menge und Garart darunter */
+.g-zeile:has(.g-garart) { grid-template-columns: 72px minmax(0, 1fr) auto; }
+.g-zeile:has(.g-garart) .g-zname { grid-column: 1 / 3; }
+.g-zeile:has(.g-garart) .g-weg { grid-column: 3; grid-row: 1; }
+.g-zeile:has(.g-garart) .g-gramm { grid-column: 1; grid-row: 2; }
+.g-zname { flex: 1 1 120px; min-width: 0; font-size: var(--mittel); font-weight: 600; overflow-wrap: anywhere; }
+.g-gramm { flex: none; width: 72px; min-height: 44px; gap: 2px; padding: 4px 8px 4px 10px; justify-content: flex-end; }
+.g-einheit { font-size: var(--mittel); font-weight: 600; }
+.g-garart { grid-column: 2; grid-row: 2; justify-self: start; min-width: 136px; min-height: 44px; padding: 0 8px; border: 1px solid var(--linie); border-radius: 14px; background: var(--flaeche); color: var(--text); font-family: inherit; font-size: var(--mittel); }
+.g-garart option { background: var(--karte); color: var(--text); }
+
+/* Nährwerte, Zeilen mit Zählern und Schaltern */
+.g-reihe { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.g-reihe-name { font-size: var(--mittel); font-weight: 600; }
+
+/* Zubereitung */
+.g-zub { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 14px; }
+.g-zub textarea { width: 100%; min-height: 120px; resize: vertical; border: 0; outline: none; background: transparent; color: var(--text); font-family: inherit; font-size: var(--mittel); line-height: 1.4; }
+.g-zub textarea::placeholder { color: var(--leise); }
+.g-zub:focus-within { outline: 3px solid var(--fokus); outline-offset: 2px; }
+
+/* Knöpfe am Ende */
+.g-knoepfe { display: flex; flex-direction: column; gap: 10px; }
+
+/* Liste eigener Gerichte */
+.g-liste { display: flex; flex-direction: column; gap: 8px; }
+.g-eintrag { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.g-kcal { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kachel.g-kachel { transition: none; }
+}
+
+/* Name tauscht die Zutat; „Bitte prüfen“ nach dem Einfügen */
+.g-tausch { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font-family: inherit; text-align: left; cursor: pointer; }
+.g-offen { padding: 8px 4px 12px 12px; border-radius: 18px; background: color-mix(in srgb, #F6C324 24%, transparent); }
+.g-roh { grid-column: 1 / 3; font-size: var(--klein); overflow-wrap: anywhere; }
+.g-zeile.g-offen:has(.g-garart) .g-roh { grid-row: 2; }
+.g-zeile.g-offen:has(.g-garart) :is(.g-gramm, .g-garart) { grid-row: 3; }
+.g-zeile.g-offen .g-passt { grid-column: 3; grid-row: 3; }
+.g-passt { background: #F6C324; color: #2A1530; }
+.g-reihe.g-offen .g-reihe-name { flex: 1; }
+.g-text textarea { min-height: 220px; }
+.g-wuerze .a-chip { display: inline-flex; align-items: center; gap: 6px; }

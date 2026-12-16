@@ -1,0 +1,115 @@
+/* App nach dem Onboarding: Farben hell und dunkel, Reiter, Blatt, gemeinsame Klassen. Nur unter body.haupt bzw. .blatt. */
+body.haupt {
+  --text: #2a1530;
+  --leise: #66546b;
+  --karte: #ffffff;
+  --flaeche: rgba(42, 21, 48, 0.07);
+  --linie: rgba(42, 21, 48, 0.12);
+  --glas: rgba(255, 255, 255, 0.62);
+  --glas-rand: rgba(255, 255, 255, 0.85);
+  --blatt: #fffaf0;
+  --knopf: #2a1530;
+  --knopf-text: #ffffff;
+  --r-kcal: #dc9512;
+  --t-kcal: #8f5d00;
+  --r-eiweiss: #5f5e10;
+  --r-rest: #8a4e9c;
+  --fokus: #8a4e9c;
+  color: var(--text);
+  background: #fff8e6;
+}
+body.haupt::before { background: linear-gradient(170deg, #fff8e6 0%, #fce7a8 55%, #f4d9f0 100%); }
+body.haupt::after { display: none; }
+body.haupt #app { padding: 14px 20px calc(110px + env(safe-area-inset-bottom)); }
+
+@media (prefers-color-scheme: dark) {
+  body.haupt {
+    --text: #ffffff;
+    --leise: #d3c2d8;
+    --karte: #3a2240;
+    --flaeche: rgba(255, 255, 255, 0.1);
+    --linie: rgba(255, 255, 255, 0.16);
+    --glas: rgba(70, 40, 80, 0.62);
+    --glas-rand: rgba(255, 255, 255, 0.16);
+    --blatt: #2d1834;
+    --knopf: #f6c324;
+    --knopf-text: #2a1530;
+    --r-kcal: #f6c324;
+    --t-kcal: #f6c324;
+    --r-eiweiss: #b9b84a;
+    --r-rest: #c08ad2;
+    --fokus: #f6c324;
+    background: #2a1530;
+  }
+  body.haupt::before { background: radial-gradient(circle at 80% 10%, #5b2e6a 0%, #2a1530 55%, #1a0d1e 100%); }
+}
+
+body.haupt :focus-visible { outline-color: var(--fokus); }
+
+/* Gemeinsam */
+.gross { font-size: var(--gross); font-weight: 750; letter-spacing: -0.025em; line-height: 1.1; }
+.leise { color: var(--leise); }
+.knopf { min-height: 52px; width: 100%; border: 0; border-radius: 16px; background: var(--knopf); color: var(--knopf-text); font-size: var(--mittel); font-weight: 700; cursor: pointer; transition: transform 160ms var(--feder); }
+.knopf.zweit { background: var(--flaeche); color: var(--text); }
+.knopf:active { transform: scale(0.97); }
+.knopf:disabled { opacity: 0.5; }
+.rund { width: 44px; height: 44px; flex: none; border: 1px solid var(--glas-rand); border-radius: 50%; background: var(--glas); color: var(--text); font-size: 17px; font-weight: 700; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); transition: transform 160ms var(--feder); }
+.rund:active { transform: scale(0.9); }
+.werte4 { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; }
+.werte4 dt { font-size: var(--klein); color: var(--leise); }
+.werte4 dd { font-size: var(--mittel); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Reiter */
+.reiter { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(380px, calc(100% - 24px)); height: 62px; padding: 5px; display: flex; border-radius: 31px; background: var(--glas); border: 1px solid var(--glas-rand); box-shadow: 0 10px 30px -8px rgba(42, 21, 48, 0.35); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); z-index: 30; }
+.reiter button { flex: 1; border: 0; border-radius: 26px; background: transparent; color: var(--leise); font-size: var(--klein); font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; transition: transform 160ms var(--feder), background-color 200ms ease, color 200ms ease; }
+.reiter button:active { transform: scale(0.94); }
+.reiter button[aria-current] { color: var(--text); background: var(--flaeche); }
+.reiter svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Blatt */
+.blatt { position: fixed; inset: auto 0 0; width: 100%; max-width: 430px; max-height: 92dvh; margin: 0 auto; padding: 0; border: 0; border-radius: 28px 28px 0 0; background: var(--blatt); color: var(--text); box-shadow: 0 -10px 40px rgba(42, 21, 48, 0.3); overflow: visible; transform-origin: 0 0; }
+/* Füllt nach unten auf, wenn das Blatt beim Ziehen oder beim Wechsel der Höhe nach oben rückt */
+.blatt::after { content: ""; position: absolute; top: calc(100% - 1px); left: 0; right: 0; height: 100dvh; background: var(--blatt); pointer-events: none; }
+.blatt[open] { display: flex; flex-direction: column; }
+.blatt::backdrop { background: rgba(26, 13, 30, var(--dunkel, 0)); }
+.blatt-kopf { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 20px 10px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.blatt-kopf::before { content: ""; position: absolute; top: 8px; left: 50%; width: 38px; height: 5px; margin-left: -19px; border-radius: 3px; background: var(--linie); }
+.blatt-kopf h2 { font-size: var(--gross); font-weight: 750; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
+.blatt-zu { background: var(--flaeche); border: 0; }
+/* Wachsen aus dem Angetippten (blatt.js): Das Alte blendet aus, der Inhalt ein, gemeinsame Bilder wandern mit */
+.blatt-geist { position: absolute !important; left: 0; top: 0; z-index: 1; margin: 0 !important; transform-origin: 0 0; pointer-events: none; transition: none !important; }
+.waechst .blatt-kopf, .waechst .blatt-inhalt > :not(.traegt), .waechst .teil-fertig :is(.bm-label, .bm-ziel) { opacity: var(--auf, 0); }
+.waechst:not(.waechst-oben) .blatt-inhalt { overflow: visible; min-height: 0; }
+.waechst .traegt { position: relative; z-index: 2; isolation: isolate; }
+.blatt-grund { position: absolute !important; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: var(--auf, 0); }
+.teil-fertig .bm-blatt { animation: none; }
+.blatt-alt { position: absolute; left: 0; right: 0; pointer-events: none; }
+.geist { pointer-events: none; }
+.blatt-inhalt { overflow-y: auto; overscroll-behavior: contain; padding: 6px 20px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
+
+/* Bauteile auf hellem oder dunklem Grund */
+body.haupt .auswahl.seg, body.haupt .zaehler, body.haupt .schalter, body.haupt .feld { background: var(--flaeche); border-color: transparent; color: var(--text); box-shadow: none; }
+body.haupt .auswahl.seg .auswahl-opt { color: var(--text); }
+body.haupt .auswahl.seg .auswahl-opt.an { color: #2a1530; }
+body.haupt .auswahl:not(.seg) .auswahl-opt { background: var(--flaeche); border-color: transparent; color: var(--text); }
+body.haupt .auswahl:not(.seg) .auswahl-opt.an { background: var(--gelb); color: #2a1530; }
+body.haupt .feld input { color: var(--text); }
+body.haupt .feld input::placeholder { color: var(--leise); }
+body.haupt .feld:focus-within { outline-color: var(--fokus); }
+body.haupt .kachel { background: var(--flaeche); border-color: transparent; color: var(--text); box-shadow: none; }
+body.haupt .kachel[aria-pressed="true"] { background: var(--gelb); color: #2a1530; }
+body.haupt .schalter-bahn { background: var(--linie); }
+body.haupt .schalter[aria-checked="true"] .schalter-bahn { background: var(--r-kcal); }
+body.haupt .dick { background: #f1e6cc; }
+body.haupt .ob-fehler { background: #8a4e9c; color: #fff; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .reiter, .rund { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--blatt); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .knopf, .rund, .reiter button { transition: none; }
+}
+
+/* Im Blatt wird gescrollt, nicht gestaucht */
+.blatt-inhalt > * { flex-shrink: 0; }
+body.haupt .auswahl.seg .auswahl-opt, .blatt .auswahl.seg .auswahl-opt { font-size: var(--klein); }

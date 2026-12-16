@@ -1,0 +1,13 @@
+/* Sichtbares Nachgeben beim Tippen (druck.js). scale und filter statt transform, damit laufende Bewegungen bleiben. */
+button, [role="button"], .d-link { scale: 1; }
+:is(button, [role="button"], .bm-teil, .d-link) { transition: scale 420ms cubic-bezier(0.3, 1.9, 0.5, 1), filter 260ms ease, transform 160ms var(--feder), background-color 200ms ease, color 200ms ease, opacity 200ms ease; }
+:is(button, [role="button"], .d-link).gedrueckt { scale: 0.95; filter: brightness(0.93) saturate(1.1); transition-duration: 70ms, 70ms, 160ms, 200ms, 200ms, 200ms; transition-timing-function: ease-out; }
+:is(.rund, .a-chip, .w-chip, .b-kachel, .kachel, .zaehler-knopf).gedrueckt { scale: 0.9; }
+:is(.x-zeile, .l-zeile, .b-zeile, .w-tipp, .w-person, .h-karte).gedrueckt { scale: 0.975; }
+/* Blütenblatt: gedreht ist die Gruppe, also gibt das Blatt darin nach. Die Beschriftung um ihre eigene Mitte. */
+.bm-blatt { transition: scale 420ms cubic-bezier(0.3, 1.9, 0.5, 1); }
+.bm-teil.gedrueckt { scale: none; filter: brightness(1.12); transition-duration: 70ms; }
+.bm-teil.gedrueckt .bm-blatt { scale: 0.93; transition-duration: 70ms; }
+.bm-label { transform-box: fill-box; transform-origin: center; }
+@media (prefers-color-scheme: dark) { :is(button, [role="button"], .d-link).gedrueckt { filter: brightness(1.18); } }
+@media (prefers-reduced-motion: reduce) { :is(button, [role="button"], .bm-teil, .d-link), :is(button, [role="button"], .d-link).gedrueckt { scale: 1; transition: none; } .bm-teil.gedrueckt .bm-blatt { scale: 1; transition: none; } }

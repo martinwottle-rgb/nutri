@@ -1,0 +1,35 @@
+/* Rezeptblatt (Präfix r-): Bild, Zutaten, Kochen oder Teller, Schritte, Knopf unten fest. */
+.r-abschnitt { display: flex; flex-direction: column; gap: 10px; }
+.r-abschnitt[hidden] { display: none; }
+
+.r-bild { height: 150px; flex: none; border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; background: radial-gradient(circle at 30% 20%, #F4EBDA, #E3D3B8); }
+.r-sym { font-size: 82px; line-height: 1; }
+@media (prefers-color-scheme: dark) {
+  .r-bild { background: radial-gradient(circle at 30% 20%, #5A3A52, #2F1A33); }
+}
+
+.r-label { font-size: var(--klein); color: var(--leise); }
+.r-zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: var(--mittel); }
+.r-zahl { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.r-reihe { min-width: 0; }
+.r-kacheln { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.r-tab { display: grid; grid-template-columns: 1fr auto auto; column-gap: 16px; row-gap: 8px; align-items: baseline; font-size: var(--mittel); }
+.r-tab.zwei { grid-template-columns: 1fr auto; }
+.r-tab .r-zahl { text-align: right; }
+.r-kopf { font-size: var(--klein); color: var(--leise); text-align: right; }
+.r-gewuerz { margin: 0; font-size: var(--klein); color: var(--leise); }
+
+.r-schritte { margin: 0; padding-left: 24px; gap: 10px; font-size: var(--mittel); line-height: 1.45; }
+
+.r-fuss { position: sticky; bottom: calc(-24px - env(safe-area-inset-bottom)); z-index: 2; margin: 0 -20px calc(-24px - env(safe-area-inset-bottom)); padding: 10px 20px calc(20px + env(safe-area-inset-bottom)); background: var(--blatt); }
+.r-reihe > .r-zeile { min-height: 30px; }
+
+/* Gute Kombinationen */
+.r-paare { display: flex; flex-direction: column; gap: 6px; }
+.r-paare[hidden] { display: none; }
+.r-paar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; border-radius: 14px; background: var(--flaeche); font-size: var(--klein); }
+.r-paar span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.r-auf { flex: none; font-weight: 700; color: var(--r-eiweiss); }
+
+.r-original { display: grid; place-items: center; text-decoration: none; }

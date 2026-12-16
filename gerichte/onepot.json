@@ -1,0 +1,2013 @@
+[
+  {
+    "id": "tomaten_nudeln_haehnchen",
+    "name": "Tomaten-Nudeln mit Hähnchen",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "italienisch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": false
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "haehnchen",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 220,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "nudeln",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 80,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "tomaten_passiert",
+        "garart": "kochen",
+        "min": 150,
+        "standard": 250,
+        "max": 350,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "parmesan",
+        "min": 0,
+        "standard": 15,
+        "max": 25,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "oregano",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Hähnchen würfeln, salzen und im Topf in Olivenöl rundum braten, bis es durchgegart ist.",
+      "Zwiebel würfeln und mit dem Knoblauch kurz mitbraten, dann passierte Tomaten und Oregano zugeben.",
+      "Die rohen Nudeln einrühren, mit Wasser auffüllen, bis sie bedeckt sind, und zugedeckt garen, bis sie weich sind.",
+      "Mit Salz und Pfeffer abschmecken{parmesan: und mit Parmesan bestreuen}."
+    ]
+  },
+  {
+    "id": "nudeln_spinat_frischkaese",
+    "name": "Nudeln mit Spinat und körnigem Frischkäse",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 20,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "nudeln",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 90,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "spinat",
+        "garart": "duensten",
+        "min": 150,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "huettenkaese",
+        "min": 80,
+        "standard": 150,
+        "max": 250,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "schnittlauch",
+        "min": 0,
+        "standard": 5,
+        "max": 10,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "muskat",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Knoblauch in Olivenöl im Topf kurz anschwitzen, dann die rohen Nudeln und so viel Wasser zugeben, dass sie bedeckt sind.",
+      "Zugedeckt bissfest garen, zum Schluss den Spinat zugeben und zusammenfallen lassen.",
+      "Topf vom Herd nehmen, Frischkäse unterrühren, mit Salz, Muskat und Pfeffer würzen{schnittlauch: und mit Schnittlauch bestreuen}."
+    ]
+  },
+  {
+    "id": "linsen_nudeln_tomate",
+    "name": "Linsen-Nudeln mit Tomate",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "italienisch"
+    ],
+    "zeit": 40,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": true
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "nudeln",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 90,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "linsen",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 80,
+        "max": 140,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "tomaten_passiert",
+        "garart": "kochen",
+        "min": 150,
+        "standard": 250,
+        "max": 350,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "karotte",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "basilikum",
+        "min": 0,
+        "standard": 5,
+        "max": 5,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "oregano",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Zwiebel und Karotte in Olivenöl im Topf anschwitzen, Knoblauch kurz mitdünsten.",
+      "Linsen zugeben, gut mit Wasser bedecken und zugedeckt etwa 20 Minuten köcheln lassen.",
+      "Rohe Nudeln, passierte Tomaten und Oregano zugeben, mit Wasser bedecken und garen, bis Linsen und Nudeln weich sind.",
+      "Mit Salz und Pfeffer abschmecken{basilikum: und mit Basilikum bestreuen}."
+    ]
+  },
+  {
+    "id": "chili_nudeln_hack",
+    "name": "Chili-Nudeln mit Hack",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "mexikanisch"
+    ],
+    "zeit": 30,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": true
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "hack_rind",
+        "garart": "pfanne",
+        "min": 60,
+        "standard": 100,
+        "max": 200,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "kidneybohnen",
+        "min": 60,
+        "standard": 80,
+        "max": 160,
+        "schritt": 20,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "paprika",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "tomaten_dose",
+        "min": 100,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "nudeln",
+        "garart": "kochen",
+        "min": 40,
+        "standard": 60,
+        "max": 100,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 6,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "bergkaese",
+        "min": 0,
+        "standard": 0,
+        "max": 40,
+        "schritt": 10,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "kreuzkuemmel",
+      "paprika_edelsuess",
+      "chili"
+    ],
+    "schritte": [
+      "Zwiebel und Paprika in Rapsöl im Topf anbraten, Hack zugeben und krümelig durchbraten.",
+      "Knoblauch mitbraten, mit Kreuzkümmel, Paprikapulver und Chili würzen.",
+      "Tomaten, Kidneybohnen und rohe Nudeln zugeben, mit Wasser bedecken und zugedeckt köcheln lassen, bis die Nudeln weich sind.",
+      "Mit Salz abschmecken{bergkaese: und mit Käse bestreuen}."
+    ]
+  },
+  {
+    "id": "reistopf_haehnchen_erbsen",
+    "name": "Reistopf mit Hähnchen und Erbsen",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "orientalisch"
+    ],
+    "zeit": 30,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "haehnchen",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 140,
+        "max": 200,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "reis",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 80,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "erbsen",
+        "garart": "kochen",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "paprika",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "kurkuma",
+      "paprika_edelsuess",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Hähnchen würfeln und im Topf in Rapsöl rundum durchbraten, bis es durchgegart ist.",
+      "Zwiebel würfeln und Paprika in Streifen zugeben, kurz mitbraten und mit Kurkuma und Paprikapulver würzen.",
+      "Den rohen Reis einrühren, mit Wasser auffüllen, bis er bedeckt ist, und zugedeckt garen, bis er weich ist.",
+      "Erbsen unterrühren, kurz mitgaren und mit Salz und Pfeffer abschmecken."
+    ]
+  },
+  {
+    "id": "paprika_reis_hack",
+    "name": "Paprika-Reis mit Hack",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 30,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "hack_gemischt",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 130,
+        "max": 200,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "reis",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 80,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "paprika",
+        "garart": "pfanne",
+        "min": 150,
+        "standard": 200,
+        "max": 300,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "tomaten_dose",
+        "min": 100,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "saure_sahne",
+        "min": 0,
+        "standard": 30,
+        "max": 50,
+        "schritt": 10,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "paprika_edelsuess",
+      "oregano",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Zwiebel würfeln, in Rapsöl im Topf glasig dünsten, Hack zugeben und krümelig durchbraten.",
+      "Paprika würfeln und mitbraten, mit Paprikapulver und Oregano würzen.",
+      "Tomaten und den rohen Reis zugeben, mit Wasser auffüllen, bis der Reis bedeckt ist, und zugedeckt garen, bis er weich ist.",
+      "Mit Salz und Pfeffer abschmecken{saure_sahne: und mit saurer Sahne servieren}."
+    ]
+  },
+  {
+    "id": "tomatenreis_garnelen",
+    "name": "Tomatenreis mit Garnelen",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "mediterran"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "garnelen",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "reis",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 80,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "tomaten_passiert",
+        "garart": "kochen",
+        "min": 150,
+        "standard": 250,
+        "max": 350,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "oregano",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Zwiebel und Knoblauch in Olivenöl im Topf anschwitzen.",
+      "Den rohen Reis, passierte Tomaten und Oregano zugeben und mit Wasser auffüllen, bis der Reis bedeckt ist.",
+      "Zugedeckt köcheln lassen, bis der Reis gar ist. Die Garnelen in den letzten 5 Minuten mitgaren, bis sie durch sind.",
+      "Mit Salz und Pfeffer abschmecken."
+    ]
+  },
+  {
+    "id": "kokos_reis_tofu",
+    "name": "Kokos-Reis mit Tofu",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "asiatisch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "tofu",
+        "garart": "pfanne",
+        "min": 150,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "reis",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 70,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "kokosmilch",
+        "garart": "kochen",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 20,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "paprika",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 100,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "pak_choi",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 100,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "ingwer",
+        "min": 2,
+        "standard": 5,
+        "max": 10,
+        "schritt": 1,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 6,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "fruehlingszwiebel",
+        "min": 0,
+        "standard": 15,
+        "max": 30,
+        "schritt": 15,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "kurkuma",
+      "chili"
+    ],
+    "schritte": [
+      "Tofu würfeln und im Topf in Rapsöl rundum knusprig braten, dann herausnehmen.",
+      "Paprika und Pak Choi in Streifen zugeben, mit Knoblauch und Ingwer kurz mitdünsten.",
+      "Den rohen Reis, Kokosmilch und so viel Wasser zugeben, dass der Reis bedeckt ist, dann zugedeckt garen, bis er weich ist.",
+      "Tofu wieder zugeben, mit Kurkuma, Chili und Salz abschmecken{fruehlingszwiebel: und mit Frühlingszwiebeln bestreuen}."
+    ]
+  },
+  {
+    "id": "curry_linsensuppe_karotten",
+    "name": "Curry-Linsensuppe mit Karotten",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "indisch"
+    ],
+    "zeit": 30,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": true
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "linsen_rot",
+        "garart": "kochen",
+        "min": 80,
+        "standard": 120,
+        "max": 180,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "karotte",
+        "garart": "kochen",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "currypulver",
+      "kreuzkuemmel"
+    ],
+    "schritte": [
+      "Zwiebel in Olivenöl im Topf glasig dünsten, Karotten würfeln und mitdünsten.",
+      "Linsen, {currypulver:Currypulver und }Kreuzkümmel kurz mitrösten und mit so viel Wasser aufgießen, dass alles bedeckt ist.",
+      "Zugedeckt 25 Minuten köcheln lassen, bis die Linsen zerfallen und die Karotten weich sind.",
+      "Mit Salz abschmecken und heiß servieren."
+    ]
+  },
+  {
+    "id": "kartoffelsuppe_kochschinken",
+    "name": "Kartoffelsuppe mit Kochschinken",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 35,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "kochschinken",
+        "min": 60,
+        "standard": 100,
+        "max": 160,
+        "schritt": 20,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "kartoffel",
+        "garart": "kochen",
+        "min": 250,
+        "standard": 300,
+        "max": 400,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "lauch",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "milch",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "butter",
+        "min": 5,
+        "standard": 10,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "majoran",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Zwiebel und Lauch in Butter im Topf anschwitzen.",
+      "Kartoffelwürfel zugeben, mit Wasser aufgießen, bis alles bedeckt ist, und zugedeckt weich kochen.",
+      "Kochschinken in Streifen zugeben, Milch angießen und kurz erwärmen.",
+      "Mit Majoran, Pfeffer und Salz abschmecken."
+    ]
+  },
+  {
+    "id": "kartoffel_lauch_topf_hack",
+    "name": "Kartoffel-Lauch-Topf mit Hack",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 35,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": false
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "hack_rind",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 130,
+        "max": 200,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "kartoffel",
+        "garart": "kochen",
+        "min": 250,
+        "standard": 300,
+        "max": 400,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "lauch",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "karotte",
+        "garart": "kochen",
+        "min": 80,
+        "standard": 120,
+        "max": 160,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "majoran",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Zwiebel würfeln und mit dem Hack in Rapsöl im Topf krümelig durchbraten.",
+      "Lauch in Ringen zugeben und kurz mitdünsten.",
+      "Kartoffelwürfel und Karottenscheiben zugeben, mit Wasser aufgießen, bis alles bedeckt ist, und zugedeckt weich kochen.",
+      "Mit Majoran, Pfeffer und Salz abschmecken."
+    ]
+  },
+  {
+    "id": "minestrone_weisse_bohnen",
+    "name": "Minestrone mit weißen Bohnen",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "italienisch"
+    ],
+    "zeit": 35,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": false
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "weisse_bohnen",
+        "min": 150,
+        "standard": 250,
+        "max": 350,
+        "schritt": 50,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "nudeln",
+        "garart": "kochen",
+        "min": 40,
+        "standard": 60,
+        "max": 100,
+        "schritt": 20,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "tomaten_passiert",
+        "garart": "kochen",
+        "min": 150,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "zucchini",
+        "garart": "kochen",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "karotte",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 80,
+        "max": 120,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "oregano",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Zwiebel und Knoblauch in Olivenöl im Topf anschwitzen, Karotten würfeln und mitdünsten.",
+      "Zucchini würfeln und mit den passierten Tomaten und den abgetropften Bohnen zugeben.",
+      "Die rohen Nudeln einrühren und mit Wasser auffüllen, bis alles bedeckt ist.",
+      "Zugedeckt köcheln lassen, bis die Nudeln gar sind, dann mit Oregano, Pfeffer und Salz abschmecken."
+    ]
+  },
+  {
+    "id": "haehnchen_gemuese_suppe_nudeln",
+    "name": "Hähnchen-Gemüse-Suppe mit Nudeln",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 35,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": false
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "haehnchen",
+        "garart": "kochen",
+        "min": 100,
+        "standard": 150,
+        "max": 220,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "nudeln",
+        "garart": "kochen",
+        "min": 40,
+        "standard": 70,
+        "max": 100,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "karotte",
+        "garart": "kochen",
+        "min": 80,
+        "standard": 120,
+        "max": 180,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "lauch",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knollensellerie",
+        "garart": "kochen",
+        "min": 50,
+        "standard": 80,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 60,
+        "max": 100,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 2,
+        "standard": 2,
+        "max": 2,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "gemuesebruehe",
+      "majoran",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Zwiebel und Lauch in Rapsöl im Topf anschwitzen, Karotten und Sellerie würfeln und mitdünsten.",
+      "Hähnchen würfeln und mit Wasser{gemuesebruehe: und Gemüsebrühe} aufgießen, bis alles bedeckt ist.",
+      "Zugedeckt köcheln lassen, bis das Hähnchen durchgegart ist, dann die rohen Nudeln einrühren und garen, bis sie weich sind.",
+      "Mit Majoran, Pfeffer und Salz abschmecken."
+    ]
+  },
+  {
+    "id": "kichererbsen_eintopf_spinat",
+    "name": "Kichererbsen-Eintopf mit Spinat",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "orientalisch"
+    ],
+    "zeit": 35,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": true
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "kichererbsen",
+        "min": 150,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "linsen_rot",
+        "garart": "kochen",
+        "min": 30,
+        "standard": 40,
+        "max": 90,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "kartoffel",
+        "garart": "kochen",
+        "min": 150,
+        "standard": 200,
+        "max": 300,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "tomaten_dose",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "spinat",
+        "garart": "duensten",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "kreuzkuemmel",
+      "paprika_geraeuchert"
+    ],
+    "schritte": [
+      "Zwiebel und Knoblauch in Olivenöl im Topf anschwitzen, Kreuzkümmel und geräuchertes Paprikapulver kurz mitrösten.",
+      "Kartoffelwürfel, rote Linsen, abgetropfte Kichererbsen und Tomaten zugeben und mit Wasser aufgießen, bis alles bedeckt ist.",
+      "Zugedeckt 25 Minuten köcheln lassen, bis Kartoffeln und Linsen weich sind.",
+      "Spinat unterrühren, bis er zusammenfällt, und mit Salz abschmecken."
+    ]
+  },
+  {
+    "id": "bulgur_pfanne_feta",
+    "name": "Bulgur-Pfanne mit Feta",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "griechisch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "bulgur",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 70,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "feta",
+        "min": 20,
+        "standard": 60,
+        "max": 120,
+        "schritt": 20,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "kichererbsen",
+        "min": 100,
+        "standard": 125,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "paprika",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zucchini",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 6,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "kreuzkuemmel",
+      "oregano",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Zwiebel, Paprika und Zucchini in Olivenöl in der Pfanne anbraten.",
+      "Den rohen Bulgur und die Kichererbsen zugeben, mit Kreuzkümmel würzen und mit Wasser aufgießen, bis der Bulgur bedeckt ist.",
+      "Zugedeckt köcheln lassen, bis der Bulgur weich ist und das Wasser aufgesogen ist.",
+      "Feta zerbröseln und unterheben, mit Oregano, Pfeffer und Salz abschmecken."
+    ]
+  },
+  {
+    "id": "couscous_pfanne_haehnchen",
+    "name": "Couscous-Pfanne mit Hähnchen",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "orientalisch"
+    ],
+    "zeit": 30,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "haehnchen",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 220,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "couscous",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 80,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "zucchini",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "paprika",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 60,
+        "max": 100,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 10,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "feta",
+        "min": 0,
+        "standard": 30,
+        "max": 50,
+        "schritt": 10,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "kurkuma",
+      "thymian",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Hähnchen würfeln, salzen und in Olivenöl in der Pfanne rundum durchbraten.",
+      "Zwiebel, Paprika und Zucchini in Würfel schneiden, dazugeben und kurz mitbraten.",
+      "Den rohen Couscous mit Kurkuma einrühren, mit Wasser bedecken und zugedeckt köcheln lassen, bis er weich ist.",
+      "Mit Thymian und Pfeffer würzen{feta:, mit Feta bestreuen}."
+    ]
+  },
+  {
+    "id": "quinoa_topf_kidneybohnen",
+    "name": "Quinoa-Topf mit Kidneybohnen",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "mexikanisch"
+    ],
+    "zeit": 30,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "quinoa",
+        "garart": "kochen",
+        "min": 50,
+        "standard": 60,
+        "max": 100,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "kidneybohnen",
+        "min": 100,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "tomaten_dose",
+        "min": 150,
+        "standard": 150,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "mais",
+        "min": 50,
+        "standard": 60,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "avocado",
+        "min": 70,
+        "standard": 70,
+        "max": 140,
+        "schritt": 70,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "limettensaft",
+        "min": 5,
+        "standard": 10,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "kreuzkuemmel",
+      "chili",
+      "oregano"
+    ],
+    "schritte": [
+      "Zwiebel und Knoblauch in Olivenöl im Topf anschwitzen, Kreuzkümmel und Chili kurz mitrösten.",
+      "Die rohe Quinoa, abgetropfte Kidneybohnen, Mais und Tomaten zugeben und mit Wasser aufgießen, bis alles bedeckt ist.",
+      "Zugedeckt köcheln lassen, bis die Quinoa gar ist und das Wasser aufgesogen ist.",
+      "Avocado würfeln, mit Limettensaft mischen, unterheben und mit Oregano und Salz abschmecken."
+    ]
+  },
+  {
+    "id": "suesskartoffel_erdnuss_eintopf",
+    "name": "Süßkartoffel-Erdnuss-Eintopf",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "orientalisch"
+    ],
+    "zeit": 40,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": true
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "suesskartoffel",
+        "garart": "kochen",
+        "min": 150,
+        "standard": 200,
+        "max": 300,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "linsen_rot",
+        "garart": "kochen",
+        "min": 40,
+        "standard": 60,
+        "max": 100,
+        "schritt": 20,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "erdnussmus",
+        "min": 15,
+        "standard": 25,
+        "max": 40,
+        "schritt": 5,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "tomaten_dose",
+        "min": 150,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "karotte",
+        "garart": "kochen",
+        "min": 80,
+        "standard": 120,
+        "max": 160,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "kreuzkuemmel",
+      "kurkuma",
+      "chili"
+    ],
+    "schritte": [
+      "Zwiebel und Knoblauch in Rapsöl im Topf anschwitzen, Karotten würfeln und mitdünsten.",
+      "Süßkartoffeln, rote Linsen und Tomaten zugeben, mit Kreuzkümmel, Kurkuma und Chili würzen und mit Wasser bedecken.",
+      "Zugedeckt 25 Minuten köcheln lassen, bis Süßkartoffeln und Linsen weich sind.",
+      "Erdnussmus einrühren und mit Salz abschmecken."
+    ]
+  },
+  {
+    "id": "fischtopf_kartoffeln_kabeljau",
+    "name": "Fischtopf mit Kartoffeln und Kabeljau",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "mediterran"
+    ],
+    "zeit": 35,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "kabeljau",
+        "garart": "kochen",
+        "min": 120,
+        "standard": 160,
+        "max": 240,
+        "schritt": 20,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "kartoffel",
+        "garart": "kochen",
+        "min": 200,
+        "standard": 300,
+        "max": 400,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "tomaten_passiert",
+        "garart": "kochen",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "karotte",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 100,
+        "max": 160,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 60,
+        "max": 100,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "lorbeer",
+      "dill",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Zwiebel in Olivenöl im Topf anschwitzen, Karotten in Scheiben zugeben und mitdünsten.",
+      "Kartoffelwürfel, passierte Tomaten und Lorbeer zugeben, mit Wasser bedecken und köcheln, bis die Kartoffeln fast gar sind.",
+      "Kabeljauwürfel zugeben und bei kleiner Hitze gar ziehen lassen, bis der Fisch durchgegart ist.",
+      "Lorbeer entfernen, mit Dill, Pfeffer und Salz abschmecken."
+    ]
+  },
+  {
+    "id": "weisskohl_eintopf_rinderhack",
+    "name": "Weißkohl-Eintopf mit Rinderhack",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 40,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": true
+    },
+    "geraete": [
+      "herd"
+    ],
+    "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "hack_rind",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 120,
+        "max": 180,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "kartoffel",
+        "garart": "kochen",
+        "min": 200,
+        "standard": 250,
+        "max": 350,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "weisskohl",
+        "garart": "duensten",
+        "min": 150,
+        "standard": 250,
+        "max": 350,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "kuemmel",
+      "majoran",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Zwiebel würfeln und mit dem Hack in Rapsöl im Topf krümelig durchbraten.",
+      "Weißkohl in feine Streifen schneiden, dazugeben und mit etwas Wasser zugedeckt dünsten.",
+      "Kartoffelwürfel zugeben, mit Wasser aufgießen, bis alles bedeckt ist, und zugedeckt weich kochen.",
+      "Mit Kümmel, Majoran, Pfeffer und Salz abschmecken."
+    ]
+  }
+]

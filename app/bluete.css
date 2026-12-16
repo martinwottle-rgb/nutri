@@ -1,0 +1,19 @@
+/* Blatt „Blüte“ (Präfix bl-): Blume (blume.css), Kombinationen. Farben nur über die Variablen aus haupt.css und stil.css. */
+.bl-wrap { border-radius: 24px; padding: 10px 6px; }
+
+/* Abschnitte */
+.bl-unten { display: flex; flex-direction: column; gap: 14px; }
+.bl-abschnitt { background: var(--karte); border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.bl-ueberschrift { margin: 0; font-size: var(--mittel); font-weight: 700; }
+.bl-marke { font-size: var(--klein); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text); }
+.bl-gut { color: var(--r-eiweiss); }
+.bl-schlecht { color: var(--r-rest); }
+.bl-mahlzeit { margin: 6px 0 0; font-size: var(--klein); font-weight: 700; color: var(--leise); }
+
+/* Kombinationen */
+.bl-kombi { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; }
+.bl-kombitext { font-size: var(--klein); min-width: 0; overflow-wrap: anywhere; }
+
+/* Nur für Vorleser */
+.bl-nurvor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+

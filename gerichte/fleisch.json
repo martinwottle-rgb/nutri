@@ -1,0 +1,1640 @@
+[
+  {
+    "id": "haehnchen_gemuese_reis",
+    "name": "Hähnchen mit Gemüse und Reis",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "asiatisch"
+    ],
+    "zeit": 30,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "haehnchen",
+        "garart": "pfanne",
+        "min": 80,
+        "standard": 140,
+        "max": 240,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "reis",
+        "garart": "kochen",
+        "min": 30,
+        "standard": 70,
+        "max": 130,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "paprika",
+        "garart": "duensten",
+        "min": 100,
+        "standard": 175,
+        "max": 250,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "cashews",
+        "min": 0,
+        "standard": 0,
+        "max": 25,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "varianten": [
+      {
+        "id": "tomate",
+        "name": "Tomatensoße",
+        "komponenten": [
+          {
+            "zutat": "tomaten_passiert",
+            "garart": "kochen",
+            "min": 80,
+            "standard": 120,
+            "max": 200,
+            "schritt": 20,
+            "rolle": "sosse"
+          }
+        ]
+      },
+      {
+        "id": "kokos",
+        "name": "Kokos-Curry",
+        "komponenten": [
+          {
+            "zutat": "kokosmilch",
+            "garart": "kochen",
+            "min": 30,
+            "standard": 60,
+            "max": 100,
+            "schritt": 10,
+            "rolle": "sosse"
+          }
+        ]
+      },
+      {
+        "id": "joghurt",
+        "name": "Joghurtsoße",
+        "komponenten": [
+          {
+            "zutat": "joghurt",
+            "min": 60,
+            "standard": 100,
+            "max": 150,
+            "schritt": 10,
+            "rolle": "sosse"
+          },
+          {
+            "zutat": "knoblauch",
+            "min": 3,
+            "standard": 6,
+            "max": 9,
+            "schritt": 3,
+            "rolle": "gemuese"
+          }
+        ]
+      }
+    ],
+    "gewuerze": [
+      "paprika_edelsuess",
+      "currypulver",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Reis in Salzwasser kochen, abgießen und warm halten.",
+      "Hähnchen würfeln, salzen und in Rapsöl in der Pfanne rundum goldbraun durchbraten.",
+      "Paprika in Streifen schneiden, zugeben und zugedeckt bissfest dünsten.{knoblauch: Knoblauch fein hacken.}",
+      "{tomaten_passiert:Passierte Tomaten kurz köcheln lassen.}{kokosmilch:Kokosmilch kurz köcheln lassen.}{joghurt:Joghurt mit dem Knoblauch verrühren und kalt unterheben.}",
+      "Mit Paprikapulver{currypulver:, Currypulver} und Pfeffer würzen{cashews:, mit Cashews bestreuen} und zum Reis servieren."
+    ]
+  },
+  {
+    "id": "chili_con_carne",
+    "name": "Chili con Carne",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "mexikanisch"
+    ],
+    "zeit": 35,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": true
+    }, "geraete": ["herd"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "hack_rind",
+        "garart": "pfanne",
+        "min": 90,
+        "standard": 110,
+        "max": 180,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "kidneybohnen",
+        "min": 60,
+        "standard": 120,
+        "max": 180,
+        "schritt": 20,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "paprika",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "tomaten_dose",
+        "min": 100,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 16,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "bergkaese",
+        "min": 0,
+        "standard": 20,
+        "max": 40,
+        "schritt": 10,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "kreuzkuemmel",
+      "paprika_edelsuess",
+      "chili",
+      "oregano"
+    ],
+    "schritte": [
+      "Zwiebeln würfeln, in Öl glasig braten und den Knoblauch kurz mitbraten.",
+      "Hack zugeben und krümelig durchbraten, Paprika würfeln und mitbraten.",
+      "Tomaten und Kidneybohnen zugeben, mit Kreuzkümmel, Paprikapulver, Chili und Oregano würzen und köcheln lassen.",
+      "Mit Salz abschmecken und vor dem Servieren{bergkaese: mit Käse bestreuen}."
+    ]
+  },
+  {
+    "id": "spaghetti_bolognese",
+    "name": "Spaghetti Bolognese",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "italienisch"
+    ],
+    "zeit": 35,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": true
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "hack_rind",
+        "garart": "pfanne",
+        "min": 80,
+        "standard": 110,
+        "max": 160,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 60,
+        "max": 100,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "karotte",
+        "garart": "duensten",
+        "min": 40,
+        "standard": 60,
+        "max": 100,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "tomaten_passiert",
+        "garart": "kochen",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 16,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "parmesan",
+        "min": 0,
+        "standard": 10,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "varianten": [
+      {
+        "id": "weiss",
+        "name": "Spaghetti",
+        "komponenten": [
+          {
+            "zutat": "nudeln",
+            "garart": "kochen",
+            "min": 60,
+            "standard": 75,
+            "max": 120,
+            "schritt": 15,
+            "rolle": "beilage"
+          }
+        ]
+      },
+      {
+        "id": "vollkorn",
+        "name": "Vollkornspaghetti",
+        "komponenten": [
+          {
+            "zutat": "nudeln_vollkorn",
+            "garart": "kochen",
+            "min": 60,
+            "standard": 75,
+            "max": 120,
+            "schritt": 15,
+            "rolle": "beilage"
+          }
+        ]
+      }
+    ],
+    "gewuerze": [
+      "oregano",
+      "lorbeer",
+      "pfeffer"
+    ],
+    "schritte": [
+      "{nudeln:Nudeln in Salzwasser bissfest kochen und abgießen.}{nudeln_vollkorn:Vollkornnudeln in Salzwasser bissfest kochen und abgießen.}",
+      "Zwiebel würfeln und mit dem Hack in Öl krümelig durchbraten, Knoblauch mitbraten.",
+      "Karotten fein würfeln, mitdünsten und mit den passierten Tomaten einköcheln lassen.",
+      "Mit Oregano, Lorbeer und Pfeffer würzen, kurz köcheln lassen und mit Salz abschmecken.",
+      "Die Soße anrichten{parmesan: und mit Parmesan bestreuen}."
+    ]
+  },
+  {
+    "id": "haehnchen_suesskartoffel_blech",
+    "name": "Hähnchen und Süßkartoffel vom Blech",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "mediterran"
+    ],
+    "zeit": 45,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": false
+    }, "geraete": ["ofen|airfryer"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "haehnchen",
+        "garart": "ofen",
+        "min": 100,
+        "standard": 150,
+        "max": 220,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "suesskartoffel",
+        "garart": "ofen",
+        "min": 150,
+        "standard": 300,
+        "max": 400,
+        "schritt": 25,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "paprika",
+        "garart": "ofen",
+        "min": 100,
+        "standard": 175,
+        "max": 250,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "ofen",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 10,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "paprika_edelsuess",
+      "rosmarin",
+      "thymian"
+    ],
+    "schritte": [
+      "Süßkartoffeln, Paprika und Zwiebeln in Stücke schneiden und mit Rapsöl, Salz und Rosmarin mischen.",
+      "Hähnchenbrust in Stücke schneiden, mit Knoblauch und Paprikapulver würzen und dazugeben.",
+      "Alles auf dem Blech im Ofen oder im Airfryer backen, bis das Hähnchen durchgegart und die Süßkartoffeln weich sind.",
+      "Zum Schluss mit Thymian bestreuen und heiß servieren."
+    ]
+  },
+  {
+    "id": "rindergulasch_kartoffeln",
+    "name": "Rindergulasch mit Kartoffeln",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 90,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "rindergulasch",
+        "garart": "schmoren",
+        "min": 100,
+        "standard": 160,
+        "max": 240,
+        "schritt": 20,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "kartoffel",
+        "garart": "kochen",
+        "min": 150,
+        "standard": 250,
+        "max": 350,
+        "schritt": 25,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "karotte",
+        "garart": "schmoren",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "tomatenmark",
+        "min": 10,
+        "standard": 20,
+        "max": 30,
+        "schritt": 10,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 10,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "saure_sahne",
+        "min": 0,
+        "standard": 30,
+        "max": 50,
+        "schritt": 10,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "paprika_edelsuess",
+      "kuemmel",
+      "lorbeer",
+      "majoran",
+      "thymian"
+    ],
+    "schritte": [
+      "Gulasch salzen und in Öl in der Pfanne scharf anbraten.",
+      "Zwiebeln würfeln, dazugeben und mitbraten, dann das Tomatenmark kurz mitrösten.",
+      "Paprikapulver unterrühren, kurz anrösten und mit Wasser aufgießen.",
+      "Karotten in Scheiben und Gewürze zugeben und zugedeckt weich schmoren.",
+      "Kartoffeln in Salzwasser kochen, abgießen und mit dem Gulasch servieren.{saure_sahne: Saure Sahne darauf geben.}"
+    ]
+  },
+  {
+    "id": "putengeschnetzeltes_champignons",
+    "name": "Putengeschnetzeltes mit Champignons",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 30,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "pute",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 220,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "champignons",
+        "garart": "pfanne",
+        "min": 80,
+        "standard": 150,
+        "max": 220,
+        "schritt": 10,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 60,
+        "max": 100,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "nudeln",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 70,
+        "max": 110,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 16,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "saure_sahne",
+        "min": 40,
+        "standard": 60,
+        "max": 100,
+        "schritt": 20,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "paprika_edelsuess",
+      "thymian",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Nudeln in Salzwasser kochen und abgießen.",
+      "Pute in Streifen schneiden, salzen und in Rapsöl in der Pfanne durchbraten, dann beiseitestellen.",
+      "Champignons in Scheiben und Zwiebeln würfeln und in der Pfanne anbraten.",
+      "Pute zurück in die Pfanne geben, saure Sahne unterrühren, mit Paprikapulver, Thymian und Pfeffer würzen und zu den Nudeln reichen."
+    ]
+  },
+  {
+    "id": "schweinefilet_bohnen_kartoffeln",
+    "name": "Schweinefilet mit Bohnen und Kartoffeln",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 40,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "schweinefilet",
+        "garart": "pfanne",
+        "min": 120,
+        "standard": 180,
+        "max": 260,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "kartoffel",
+        "garart": "kochen",
+        "min": 200,
+        "standard": 300,
+        "max": 400,
+        "schritt": 25,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "gruene_bohnen",
+        "garart": "duensten",
+        "min": 100,
+        "standard": 175,
+        "max": 225,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "saure_sahne",
+        "min": 30,
+        "standard": 50,
+        "max": 80,
+        "schritt": 10,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "pfeffer",
+      "thymian",
+      "rosmarin"
+    ],
+    "schritte": [
+      "Kartoffeln in Salzwasser kochen, abgießen und ausdampfen lassen.",
+      "Grüne Bohnen in wenig Wasser dünsten, bis sie bissfest sind.",
+      "Schweinefilet salzen, mit Pfeffer, Thymian und Rosmarin würzen und in Rapsöl rundum durchbraten, bis es durchgegart ist.",
+      "Bratensatz mit saurer Sahne verrühren, Filet in Scheiben schneiden und mit Bohnen und Kartoffeln anrichten."
+    ]
+  },
+  {
+    "id": "haehnchen_wraps",
+    "name": "Hähnchen-Wraps",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "mexikanisch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": ["herd"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "haehnchen",
+        "garart": "pfanne",
+        "min": 80,
+        "standard": 120,
+        "max": 180,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "tortilla",
+        "min": 60,
+        "standard": 120,
+        "max": 180,
+        "schritt": 60,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "paprika",
+        "min": 80,
+        "standard": 120,
+        "max": 180,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "gurke",
+        "min": 40,
+        "standard": 60,
+        "max": 100,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "romana",
+        "min": 20,
+        "standard": 40,
+        "max": 60,
+        "schritt": 10,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "huettenkaese",
+        "min": 20,
+        "standard": 40,
+        "max": 80,
+        "schritt": 10,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "avocado",
+        "min": 0,
+        "standard": 0,
+        "max": 140,
+        "schritt": 70,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 16,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "paprika_edelsuess",
+      "kreuzkuemmel",
+      "chili",
+      "koriander_frisch"
+    ],
+    "schritte": [
+      "Hähnchen in Streifen schneiden, salzen und in Rapsöl in der Pfanne durchbraten. Mit Paprikapulver würzen.",
+      "Paprika und Gurke in Streifen schneiden, Romanasalat waschen und in Stücke zupfen.",
+      "Tortillas kurz in der Pfanne anwärmen und mit Frischkäse bestreichen.",
+      "Hähnchen, Gemüse und Salat verteilen, mit Kreuzkümmel, Chili{koriander_frisch: und Koriander} würzen{avocado:, mit Avocado in Scheiben belegen} und aufrollen."
+    ]
+  },
+  {
+    "id": "teriyaki_haehnchen_reis",
+    "name": "Teriyaki-Hähnchen mit Reis",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "asiatisch"
+    ],
+    "zeit": 30,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "haehnchen",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 220,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "reis",
+        "garart": "kochen",
+        "min": 40,
+        "standard": 70,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "brokkoli",
+        "garart": "duensten",
+        "min": 150,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "sojasauce",
+        "min": 10,
+        "standard": 15,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "honig",
+        "min": 5,
+        "standard": 10,
+        "max": 15,
+        "schritt": 5,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "ingwer",
+        "min": 2,
+        "standard": 5,
+        "max": 10,
+        "schritt": 1,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 16,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "sesam",
+        "min": 0,
+        "standard": 5,
+        "max": 10,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "pfeffer"
+    ],
+    "schritte": [
+      "Reis in Salzwasser kochen und abgießen.",
+      "Hähnchen würfeln, salzen und mit Rapsöl in der Pfanne rundum goldbraun durchbraten.",
+      "Brokkoli in Röschen teilen und in wenig Wasser dünsten.",
+      "Sojasoße, Honig und geriebenen Ingwer verrühren, zum Hähnchen geben und einkochen lassen.",
+      "Mit Pfeffer würzen{sesam:, mit Sesam bestreuen} und mit Reis und Brokkoli anrichten."
+    ]
+  },
+  {
+    "id": "frikadellen_pueree_karotten",
+    "name": "Frikadellen mit Püree und Karotten",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 50,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "hack_gemischt",
+        "garart": "pfanne",
+        "min": 80,
+        "standard": 120,
+        "max": 200,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "ei",
+        "garart": "pfanne",
+        "min": 55,
+        "standard": 55,
+        "max": 55,
+        "schritt": 55,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "haferflocken",
+        "garart": "pfanne",
+        "min": 0,
+        "standard": 15,
+        "max": 30,
+        "schritt": 5,
+        "rolle": "beilage",
+        "optional": true
+      },
+      {
+        "zutat": "zwiebel",
+        "min": 30,
+        "standard": 50,
+        "max": 80,
+        "schritt": 10,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "kartoffel",
+        "garart": "kochen",
+        "min": 100,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "milch",
+        "min": 30,
+        "standard": 50,
+        "max": 100,
+        "schritt": 10,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "butter",
+        "min": 5,
+        "standard": 10,
+        "max": 15,
+        "schritt": 5,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "karotte",
+        "garart": "duensten",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 6,
+        "max": 12,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "pfeffer",
+      "majoran",
+      "muskat"
+    ],
+    "schritte": [
+      "Zwiebel fein reiben, mit Hack und Ei{haferflocken: , Haferflocken zum Binden}, Salz und Pfeffer gut verkneten und Frikadellen formen.",
+      "Frikadellen in Rapsöl von beiden Seiten braten, bis sie durchgegart sind.",
+      "Kartoffeln in Salzwasser kochen, abgießen und mit warmer Milch und Butter zu Püree stampfen.",
+      "Karotten in Scheiben dünsten und mit Muskat, Majoran und Pfeffer abschmecken."
+    ]
+  },
+  {
+    "id": "hack_weisskohl_pfanne",
+    "name": "Hack-Weißkohl-Pfanne",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 35,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "hack_rind",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 140,
+        "max": 200,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "kartoffel",
+        "garart": "kochen",
+        "min": 150,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "weisskohl",
+        "garart": "duensten",
+        "min": 150,
+        "standard": 250,
+        "max": 350,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 16,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "kuemmel",
+      "majoran",
+      "pfeffer",
+      "paprika_edelsuess"
+    ],
+    "schritte": [
+      "Kartoffeln in Salzwasser kochen, abgießen und in Scheiben schneiden.",
+      "Zwiebeln würfeln und mit dem Hack in Rapsöl krümelig durchbraten.",
+      "Weißkohl in feine Streifen schneiden, dazugeben und zugedeckt weich dünsten.",
+      "Kartoffeln unterheben und mit Salz, Kümmel, Majoran, Paprikapulver und Pfeffer abschmecken."
+    ]
+  },
+  {
+    "id": "haehnchen_couscous_ofengemuese",
+    "name": "Hähnchen mit Couscous und Ofengemüse",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "orientalisch"
+    ],
+    "zeit": 45,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    }, "geraete": ["ofen|airfryer", "herd|wasserkocher"],
+    "komponenten": [
+      {
+        "zutat": "haehnchen",
+        "garart": "ofen",
+        "min": 100,
+        "standard": 150,
+        "max": 220,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "couscous",
+        "garart": "kochen",
+        "min": 40,
+        "standard": 70,
+        "max": 110,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "zucchini",
+        "garart": "ofen",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "paprika",
+        "garart": "ofen",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "ofen",
+        "min": 40,
+        "standard": 60,
+        "max": 100,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 10,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "feta",
+        "min": 0,
+        "standard": 30,
+        "max": 50,
+        "schritt": 10,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "oregano",
+      "thymian",
+      "paprika_edelsuess",
+      "kurkuma"
+    ],
+    "schritte": [
+      "Gemüse in Stücke schneiden, mit Olivenöl, Salz und Oregano mischen und im Ofen oder Airfryer backen.",
+      "Hähnchen würfeln, mit Paprikapulver würzen, dazugeben und im Ofen durchgaren.",
+      "Couscous mit Kurkuma mischen, mit kochendem Wasser übergießen und zugedeckt quellen lassen.",
+      "Alles mit Thymian würzen, mit dem Couscous anrichten{feta: und mit Feta bestreuen}."
+    ]
+  },
+  {
+    "id": "steak_ofenkartoffeln_kraeuterquark",
+    "name": "Steak mit Ofenkartoffeln und Kräuterquark",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 60,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": ["ofen|airfryer", "herd"],
+    "komponenten": [
+      {
+        "zutat": "rindersteak",
+        "garart": "pfanne",
+        "min": 120,
+        "standard": 180,
+        "max": 240,
+        "schritt": 20,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "kartoffel",
+        "garart": "ofen",
+        "min": 200,
+        "standard": 300,
+        "max": 400,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "magerquark",
+        "min": 60,
+        "standard": 100,
+        "max": 150,
+        "schritt": 10,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "gurke",
+        "min": 60,
+        "standard": 100,
+        "max": 150,
+        "schritt": 10,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "romana",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 16,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "schnittlauch",
+        "min": 0,
+        "standard": 10,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "pfeffer",
+      "paprika_edelsuess"
+    ],
+    "schritte": [
+      "Kartoffeln waschen, mit Rapsöl einreiben und im Ofen oder Airfryer weich backen.",
+      "Steak salzen, mit Pfeffer und Paprikapulver würzen und in heißem Rapsöl von beiden Seiten braten, bis es durchgegart ist.",
+      "Quark mit fein gewürfelter Gurke{schnittlauch: und Schnittlauch} verrühren und salzen.",
+      "Romanasalat waschen, zupfen und als Beilage zum Steak servieren."
+    ]
+  },
+  {
+    "id": "rindfleisch_reisnudeln_pakchoi",
+    "name": "Rindfleisch mit Reisnudeln und Pak Choi",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "asiatisch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "rindersteak",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 140,
+        "max": 200,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "reisnudeln",
+        "garart": "kochen",
+        "min": 40,
+        "standard": 70,
+        "max": 110,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "pak_choi",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "karotte",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 60,
+        "max": 100,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "ingwer",
+        "min": 2,
+        "standard": 5,
+        "max": 10,
+        "schritt": 1,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "sojasauce",
+        "min": 10,
+        "standard": 15,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 16,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "erdnuesse",
+        "min": 0,
+        "standard": 10,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Reisnudeln in kochendem Wasser garen und abgießen.",
+      "Rindfleisch in Streifen schneiden, salzen und in Rapsöl in der Pfanne scharf durchbraten.",
+      "Karotten, Ingwer und Knoblauch kurz mitbraten, dann Pak Choi dazugeben und zusammenfallen lassen.",
+      "Sojasoße angießen, Nudeln unterheben{erdnuesse: und mit Erdnüssen bestreuen}."
+    ]
+  },
+  {
+    "id": "linseneintopf_pute",
+    "name": "Linseneintopf mit Pute",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 50,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": true
+    }, "geraete": ["herd"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "pute",
+        "garart": "pfanne",
+        "min": 80,
+        "standard": 120,
+        "max": 180,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "linsen",
+        "garart": "kochen",
+        "min": 40,
+        "standard": 70,
+        "max": 110,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "karotte",
+        "garart": "kochen",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "lauch",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "kartoffel",
+        "garart": "kochen",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 25,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 16,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "petersilie",
+        "min": 0,
+        "standard": 5,
+        "max": 10,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 2,
+        "standard": 2,
+        "max": 2,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "gemuesebruehe",
+      "lorbeer",
+      "majoran",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Pute in Würfel schneiden und in Rapsöl im Topf rundum durchbraten.",
+      "Lauch in Ringe schneiden, zur Pute geben und kurz mit anbraten.",
+      "Mit Wasser{gemuesebruehe: und Gemüsebrühe} aufgießen, Linsen, Kartoffelwürfel und Karotten zugeben und zugedeckt weich kochen.",
+      "Mit Lorbeer, Majoran und Pfeffer würzen, mit wenig Salz abschmecken{petersilie: und mit Petersilie bestreuen}."
+    ]
+  },
+  {
+    "id": "gnocchi_pfanne_haehnchen_spinat",
+    "name": "Gnocchi-Pfanne mit Hähnchen und Spinat",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "italienisch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "haehnchen",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 220,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "gnocchi",
+        "garart": "kochen",
+        "min": 120,
+        "standard": 180,
+        "max": 260,
+        "schritt": 20,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "spinat",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "tomate",
+        "min": 60,
+        "standard": 100,
+        "max": 150,
+        "schritt": 10,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 16,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "parmesan",
+        "min": 0,
+        "standard": 15,
+        "max": 25,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "oregano",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Gnocchi in Salzwasser garen, bis sie oben schwimmen, dann abgießen.",
+      "Hähnchen in Würfel schneiden, salzen und mit Rapsöl in der Pfanne durchbraten.",
+      "Knoblauch kurz mitbraten, Spinat zugeben und zusammenfallen lassen, Tomaten halbieren und dazugeben.",
+      "Gnocchi zugeben, mit Oregano und Pfeffer würzen{parmesan: und mit Parmesan bestreuen}."
+    ]
+  }
+]

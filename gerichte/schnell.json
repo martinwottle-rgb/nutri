@@ -1,0 +1,527 @@
+[
+  {
+    "id": "thunfisch_wrap_mais",
+    "name": "Thunfisch-Wrap mit Mais",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["mediterran"],
+    "zeit": 8,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": [],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "tortilla", "min": 60, "standard": 120, "max": 180, "schritt": 60, "rolle": "beilage" },
+      { "zutat": "thunfisch", "min": 75, "standard": 100, "max": 150, "schritt": 25, "rolle": "eiweiss" },
+      { "zutat": "mais", "min": 50, "standard": 80, "max": 120, "schritt": 10, "rolle": "gemuese" },
+      { "zutat": "tomate", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "romana", "min": 50, "standard": 75, "max": 100, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "joghurt", "min": 30, "standard": 50, "max": 100, "schritt": 10, "rolle": "sosse" },
+      { "zutat": "olivenoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" }
+    ],
+    "gewuerze": ["pfeffer"],
+    "schritte": [
+      "Thunfisch gut abtropfen lassen und mit dem Joghurt und dem abgetropften Mais mischen.",
+      "Tomaten würfeln und den Romanasalat in feine Streifen schneiden, dazugeben.",
+      "Mit Olivenöl und Pfeffer abschmecken, auf die Tortillas verteilen und einrollen."
+    ]
+  },
+  {
+    "id": "hummus_wrap_gemuese",
+    "name": "Hummus-Wrap mit Gemüse",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["orientalisch"],
+    "zeit": 8,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": [],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "tortilla", "min": 60, "standard": 120, "max": 180, "schritt": 60, "rolle": "beilage" },
+      { "zutat": "hummus", "min": 30, "standard": 30, "max": 60, "schritt": 30, "rolle": "sosse" },
+      { "zutat": "kichererbsen", "min": 100, "standard": 150, "max": 300, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "gurke", "min": 100, "standard": 100, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "paprika", "min": 50, "standard": 75, "max": 100, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "rucola", "min": 25, "standard": 50, "max": 75, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "olivenoel", "min": 4, "standard": 4, "max": 20, "schritt": 2, "rolle": "fett" }
+    ],
+    "gewuerze": ["pfeffer"],
+    "schritte": [
+      "Gurke und Paprika in Streifen schneiden, den Rucola waschen.",
+      "Kichererbsen abspülen, abtropfen lassen und mit dem Hummus verrühren, mit Olivenöl und Pfeffer abschmecken.",
+      "Tortillas dünn mit der Masse bestreichen, Gemüse und Rucola darauflegen und einrollen."
+    ]
+  },
+  {
+    "id": "couscous_kichererbsen_gurke",
+    "name": "Couscous mit Kichererbsen und Gurke",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["orientalisch"],
+    "zeit": 10,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": ["herd|wasserkocher"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "couscous", "garart": "kochen", "min": 50, "standard": 80, "max": 110, "schritt": 10, "rolle": "beilage" },
+      { "zutat": "kichererbsen", "min": 100, "standard": 200, "max": 350, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "gurke", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "tomate", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "olivenoel", "min": 4, "standard": 10, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "zitronensaft", "min": 10, "standard": 15, "max": 30, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "petersilie", "min": 0, "standard": 5, "max": 10, "schritt": 5, "rolle": "topping", "optional": true },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["kreuzkuemmel", "pfeffer"],
+    "schritte": [
+      "Couscous mit kochendem Wasser übergießen und zugedeckt quellen lassen.",
+      "Gurke und Tomaten würfeln, Kichererbsen abspülen und abtropfen lassen.",
+      "Olivenöl, Zitronensaft, Kreuzkümmel und Pfeffer verrühren und mit dem Couscous und dem Gemüse mischen.",
+      "Kichererbsen unterheben und mit Salz abschmecken{petersilie:, mit Petersilie bestreuen}."
+    ]
+  },
+  {
+    "id": "couscous_thunfisch_tomate",
+    "name": "Couscous mit Thunfisch und Tomaten",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["mediterran"],
+    "zeit": 10,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": ["herd|wasserkocher"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "couscous", "garart": "kochen", "min": 50, "standard": 80, "max": 110, "schritt": 10, "rolle": "beilage" },
+      { "zutat": "thunfisch", "min": 75, "standard": 100, "max": 150, "schritt": 25, "rolle": "eiweiss" },
+      { "zutat": "tomate", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "paprika", "min": 50, "standard": 75, "max": 100, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "olivenoel", "min": 4, "standard": 10, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "zitronensaft", "min": 10, "standard": 15, "max": 30, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["oregano", "pfeffer"],
+    "schritte": [
+      "Couscous mit kochendem Wasser übergießen und zugedeckt quellen lassen.",
+      "Tomaten und Paprika würfeln, Thunfisch gut abtropfen lassen und mit der Gabel zerpflücken.",
+      "Olivenöl, Zitronensaft und Oregano verrühren und mit dem Couscous und dem Gemüse mischen.",
+      "Thunfisch unterheben und mit Salz und Pfeffer abschmecken."
+    ]
+  },
+  {
+    "id": "linsensalat_raeucherlachs",
+    "name": "Linsensalat mit Räucherlachs",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["mediterran"],
+    "zeit": 10,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": [],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "linsen_dose", "min": 100, "standard": 250, "max": 250, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "raeucherlachs", "min": 50, "standard": 50, "max": 150, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "tomate", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "gurke", "min": 50, "standard": 100, "max": 150, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "rucola", "min": 25, "standard": 50, "max": 75, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "olivenoel", "min": 4, "standard": 10, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "balsamico", "min": 5, "standard": 10, "max": 15, "schritt": 5, "rolle": "sosse" }
+    ],
+    "gewuerze": ["pfeffer", "thymian"],
+    "schritte": [
+      "Linsen in einem Sieb abspülen und gut abtropfen lassen.",
+      "Tomaten und Gurke würfeln, Rucola waschen und grob zerkleinern.",
+      "Olivenöl, Balsamico, Thymian und Pfeffer verrühren und das Gemüse mit den Linsen darin mischen.",
+      "Räucherlachs in Streifen zupfen und obenauf verteilen."
+    ]
+  },
+  {
+    "id": "weisse_bohnen_salat_feta",
+    "name": "Weiße-Bohnen-Salat mit Feta",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["mediterran"],
+    "zeit": 10,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": [],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "weisse_bohnen", "min": 100, "standard": 200, "max": 250, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "feta", "min": 50, "standard": 100, "max": 200, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "gurke", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "tomate", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "olivenoel", "min": 4, "standard": 10, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "weinessig", "min": 5, "standard": 10, "max": 15, "schritt": 5, "rolle": "sosse" }
+    ],
+    "gewuerze": ["oregano", "pfeffer"],
+    "schritte": [
+      "Weiße Bohnen abspülen und gut abtropfen lassen.",
+      "Gurke und Tomaten würfeln und mit den Bohnen mischen.",
+      "Olivenöl, Weinessig, Oregano und Pfeffer verrühren und unterheben.",
+      "Feta würfeln und obenauf verteilen."
+    ]
+  },
+  {
+    "id": "tofu_gemuese_wrap",
+    "name": "Tofu-Gemüse-Wrap",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["asiatisch"],
+    "zeit": 15,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": ["herd"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "tortilla", "min": 60, "standard": 120, "max": 180, "schritt": 60, "rolle": "beilage" },
+      { "zutat": "tofu", "garart": "pfanne", "min": 100, "standard": 150, "max": 250, "schritt": 25, "rolle": "eiweiss" },
+      { "zutat": "paprika", "garart": "pfanne", "min": 75, "standard": 150, "max": 225, "schritt": 75, "rolle": "gemuese" },
+      { "zutat": "zucchini", "garart": "pfanne", "min": 100, "standard": 150, "max": 250, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "sojasauce", "min": 10, "standard": 15, "max": 20, "schritt": 5, "rolle": "sosse" }
+    ],
+    "gewuerze": ["paprika_geraeuchert", "pfeffer"],
+    "schritte": [
+      "Tofu würfeln und in heißem Rapsöl rundum knusprig braten, dann herausnehmen.",
+      "Paprika und Zucchini in Streifen in die Pfanne geben und 5 Minuten braten.",
+      "Tofu zurück in die Pfanne geben, mit Sojasauce ablöschen und mit geräuchertem Paprika und Pfeffer würzen.",
+      "Tortillas mit dem Gemüse füllen und einrollen."
+    ]
+  },
+  {
+    "id": "kraeuterruehrei_brot_salat",
+    "name": "Kräuterrührei mit Brot und Salat",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["deutsch"],
+    "zeit": 10,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": ["herd"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "ei", "garart": "pfanne", "min": 110, "standard": 165, "max": 220, "schritt": 55, "rolle": "eiweiss" },
+      { "zutat": "brot_misch", "min": 45, "standard": 90, "max": 135, "schritt": 45, "rolle": "beilage" },
+      { "zutat": "milch", "min": 25, "standard": 50, "max": 100, "schritt": 25, "rolle": "sosse" },
+      { "zutat": "romana", "min": 50, "standard": 75, "max": 100, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "tomate", "min": 50, "standard": 100, "max": 150, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "butter", "min": 5, "standard": 10, "max": 20, "schritt": 5, "rolle": "fett" },
+      { "zutat": "schnittlauch", "min": 0, "standard": 5, "max": 10, "schritt": 5, "rolle": "topping", "optional": true },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["pfeffer"],
+    "schritte": [
+      "Eier mit Milch verquirlen, mit Salz und Pfeffer würzen{schnittlauch: und Schnittlauch unterrühren}.",
+      "Butter in der Pfanne zerlassen, die Eimasse hineingeben und bei mittlerer Hitze cremig stocken lassen.",
+      "Brot in Scheiben schneiden, Romana und Tomaten in Stücke schneiden.",
+      "Rührei mit Brot, Salat und Tomaten anrichten."
+    ]
+  },
+  {
+    "id": "reisnudelsalat_garnelen",
+    "name": "Reisnudelsalat mit Garnelen",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["asiatisch"],
+    "zeit": 15,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": ["herd", "herd|wasserkocher"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "reisnudeln", "garart": "kochen", "min": 50, "standard": 70, "max": 110, "schritt": 20, "rolle": "beilage" },
+      { "zutat": "garnelen", "garart": "pfanne", "min": 100, "standard": 150, "max": 250, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "paprika", "min": 75, "standard": 150, "max": 225, "schritt": 75, "rolle": "gemuese" },
+      { "zutat": "karotte", "min": 40, "standard": 80, "max": 120, "schritt": 20, "rolle": "gemuese" },
+      { "zutat": "gurke", "min": 50, "standard": 100, "max": 150, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "knoblauch", "garart": "pfanne", "min": 3, "standard": 6, "max": 9, "schritt": 3, "rolle": "wuerze" },
+      { "zutat": "ingwer", "min": 3, "standard": 5, "max": 10, "schritt": 1, "rolle": "wuerze" },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "limettensaft", "min": 5, "standard": 10, "max": 20, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "sojasauce", "min": 10, "standard": 15, "max": 25, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "erdnuesse", "min": 0, "standard": 10, "max": 20, "schritt": 5, "rolle": "topping", "optional": true }
+    ],
+    "gewuerze": ["chili", "pfeffer"],
+    "schritte": [
+      "Reisnudeln mit kochendem Wasser übergießen, nach Packungsangabe quellen lassen und abgießen.",
+      "Rapsöl in der Pfanne erhitzen, Ingwer und Knoblauch kurz anbraten, dann die Garnelen 3 Minuten braten, bis sie durchgegart sind.",
+      "Paprika, Karotte und Gurke in dünne Streifen schneiden und mit den Reisnudeln mischen.",
+      "Limettensaft und Sojasauce mit Chili und Pfeffer verrühren und mit den Garnelen unter die Nudeln mischen{erdnuesse: und mit Erdnüssen bestreuen}."
+    ]
+  },
+  {
+    "id": "reisnudeln_tofu_erdnuss",
+    "name": "Reisnudeln mit Tofu und Erdnuss",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["asiatisch"],
+    "zeit": 18,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": ["herd", "herd|wasserkocher"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "reisnudeln", "garart": "kochen", "min": 40, "standard": 60, "max": 100, "schritt": 20, "rolle": "beilage" },
+      { "zutat": "tofu", "garart": "pfanne", "min": 100, "standard": 150, "max": 250, "schritt": 25, "rolle": "eiweiss" },
+      { "zutat": "erdnussmus", "min": 15, "standard": 25, "max": 45, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "pak_choi", "garart": "pfanne", "min": 100, "standard": 150, "max": 250, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "karotte", "garart": "pfanne", "min": 40, "standard": 80, "max": 120, "schritt": 20, "rolle": "gemuese" },
+      { "zutat": "knoblauch", "garart": "pfanne", "min": 3, "standard": 6, "max": 9, "schritt": 3, "rolle": "wuerze" },
+      { "zutat": "ingwer", "min": 3, "standard": 5, "max": 10, "schritt": 1, "rolle": "wuerze" },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "sojasauce", "min": 10, "standard": 15, "max": 20, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "fruehlingszwiebel", "min": 0, "standard": 15, "max": 30, "schritt": 15, "rolle": "topping", "optional": true },
+      { "zutat": "sesam", "min": 0, "standard": 5, "max": 10, "schritt": 5, "rolle": "topping", "optional": true }
+    ],
+    "gewuerze": ["chili"],
+    "schritte": [
+      "Reisnudeln mit kochendem Wasser übergießen, nach Packungsangabe quellen lassen und abgießen.",
+      "Tofu würfeln und in heißem Rapsöl rundum knusprig braten, dann herausnehmen.",
+      "Ingwer und Knoblauch kurz anbraten, Karotten in Scheiben und Pak Choi zugeben und 4 Minuten braten.",
+      "Erdnussmus mit Sojasauce und etwas Wasser verrühren, zusammen mit Tofu und Reisnudeln in die Pfanne geben und mit Chili würzen.",
+      "Heiß servieren{fruehlingszwiebel:, mit Frühlingszwiebeln bestreuen}{sesam: und mit Sesam bestreuen}."
+    ]
+  },
+  {
+    "id": "asia_hack_reisnudeln",
+    "name": "Asia-Hack-Pfanne mit Reisnudeln",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["asiatisch"],
+    "zeit": 18,
+    "mealprep": { "tage": 2, "einfrieren": false },
+    "geraete": ["herd", "herd|wasserkocher"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "hack_rind", "garart": "pfanne", "min": 100, "standard": 125, "max": 200, "schritt": 25, "rolle": "eiweiss" },
+      { "zutat": "reisnudeln", "garart": "kochen", "min": 40, "standard": 60, "max": 100, "schritt": 20, "rolle": "beilage" },
+      { "zutat": "paprika", "garart": "pfanne", "min": 75, "standard": 150, "max": 225, "schritt": 75, "rolle": "gemuese" },
+      { "zutat": "zwiebel", "garart": "pfanne", "min": 40, "standard": 80, "max": 120, "schritt": 40, "rolle": "gemuese" },
+      { "zutat": "pak_choi", "garart": "pfanne", "min": 100, "standard": 150, "max": 250, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "knoblauch", "garart": "pfanne", "min": 3, "standard": 6, "max": 9, "schritt": 3, "rolle": "wuerze" },
+      { "zutat": "ingwer", "min": 3, "standard": 5, "max": 10, "schritt": 1, "rolle": "wuerze" },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "sojasauce", "min": 10, "standard": 15, "max": 25, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "erdnuesse", "min": 0, "standard": 10, "max": 20, "schritt": 5, "rolle": "topping", "optional": true }
+    ],
+    "gewuerze": ["chili"],
+    "schritte": [
+      "Reisnudeln mit kochendem Wasser übergießen, nach Packungsangabe quellen lassen und abgießen.",
+      "Rapsöl in der Pfanne erhitzen, das Hackfleisch darin krümelig braten, bis es durchgegart ist.",
+      "Zwiebel, Knoblauch und Ingwer mitbraten, dann Paprika und Pak Choi in Streifen zugeben und 4 Minuten braten.",
+      "Sojasauce und Chili zugeben, Reisnudeln untermischen{erdnuesse: und mit Erdnüssen bestreuen}."
+    ]
+  },
+  {
+    "id": "putenstreifen_paprika_couscous",
+    "name": "Putenstreifen mit Paprika und Couscous",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["orientalisch"],
+    "zeit": 15,
+    "mealprep": { "tage": 2, "einfrieren": false },
+    "geraete": ["herd", "herd|wasserkocher"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "pute", "garart": "pfanne", "min": 100, "standard": 150, "max": 250, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "couscous", "garart": "kochen", "min": 50, "standard": 80, "max": 110, "schritt": 10, "rolle": "beilage" },
+      { "zutat": "paprika", "garart": "pfanne", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "zwiebel", "garart": "pfanne", "min": 40, "standard": 80, "max": 120, "schritt": 40, "rolle": "gemuese" },
+      { "zutat": "joghurt", "min": 50, "standard": 100, "max": 150, "schritt": 50, "rolle": "sosse" },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["paprika_edelsuess", "pfeffer"],
+    "schritte": [
+      "Couscous mit kochendem Wasser übergießen und zugedeckt quellen lassen.",
+      "Zwiebel in Rapsöl in der Pfanne anbraten, Paprika in Streifen zugeben und 5 Minuten braten.",
+      "Putenstreifen dazugeben, mit Paprikapulver und Pfeffer würzen und durchbraten, bis das Fleisch durchgegart ist.",
+      "Couscous untermischen, mit Salz abschmecken und den Joghurt dazu servieren."
+    ]
+  },
+  {
+    "id": "garnelen_knoblauch_brot",
+    "name": "Garnelen-Knoblauch-Pfanne mit Brot",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["mediterran"],
+    "zeit": 10,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": ["herd"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "garnelen", "garart": "pfanne", "min": 100, "standard": 200, "max": 250, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "brot_misch", "min": 45, "standard": 90, "max": 135, "schritt": 45, "rolle": "beilage" },
+      { "zutat": "zucchini", "garart": "pfanne", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "knoblauch", "garart": "pfanne", "min": 6, "standard": 9, "max": 12, "schritt": 3, "rolle": "wuerze" },
+      { "zutat": "olivenoel", "min": 4, "standard": 12, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "zitronensaft", "min": 5, "standard": 10, "max": 15, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "petersilie", "min": 0, "standard": 5, "max": 10, "schritt": 5, "rolle": "topping", "optional": true },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["chili", "pfeffer"],
+    "schritte": [
+      "Zucchini in Scheiben schneiden und in Olivenöl in der Pfanne goldbraun braten.",
+      "Knoblauch in dünnen Scheiben dazugeben, Garnelen zugeben und 3 Minuten braten, bis sie durchgegart sind.",
+      "Mit Salz, Zitronensaft, Chili und Pfeffer abschmecken.",
+      "Brot in Scheiben dazu servieren{petersilie: und Petersilie darüberstreuen}."
+    ]
+  },
+  {
+    "id": "tomaten_mozzarella_brot",
+    "name": "Tomaten-Mozzarella-Brot mit Salat",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["italienisch"],
+    "zeit": 15,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": ["ofen|airfryer"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "brot_misch", "min": 45, "standard": 90, "max": 135, "schritt": 45, "rolle": "beilage" },
+      { "zutat": "mozzarella_light", "min": 125, "standard": 125, "max": 250, "schritt": 125, "rolle": "eiweiss" },
+      { "zutat": "tomate", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "romana", "min": 50, "standard": 75, "max": 100, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "olivenoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "balsamico", "min": 5, "standard": 10, "max": 15, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "basilikum", "min": 0, "standard": 5, "max": 5, "schritt": 5, "rolle": "topping", "optional": true },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["oregano", "pfeffer"],
+    "schritte": [
+      "Brot auf ein Blech legen, mit Tomatenscheiben und Mozzarella belegen.",
+      "Mit Olivenöl beträufeln, mit Oregano und Pfeffer würzen und im Ofen oder Airfryer überbacken, bis der Käse schmilzt.",
+      "Romana in Streifen schneiden, mit Balsamico und Salz anmachen{basilikum: und Basilikum darüberzupfen} und dazu servieren."
+    ]
+  },
+  {
+    "id": "quesadilla_bohnen_mais",
+    "name": "Quesadilla mit Bohnen und Mais",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["mexikanisch"],
+    "zeit": 15,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": ["herd"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "tortilla", "min": 60, "standard": 120, "max": 180, "schritt": 60, "rolle": "beilage" },
+      { "zutat": "kidneybohnen", "min": 100, "standard": 100, "max": 200, "schritt": 25, "rolle": "eiweiss" },
+      { "zutat": "gouda", "min": 30, "standard": 30, "max": 80, "schritt": 10, "rolle": "eiweiss" },
+      { "zutat": "mais", "min": 50, "standard": 50, "max": 120, "schritt": 10, "rolle": "gemuese" },
+      { "zutat": "paprika", "garart": "pfanne", "min": 50, "standard": 100, "max": 150, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "rapsoel", "min": 4, "standard": 4, "max": 20, "schritt": 2, "rolle": "fett" }
+    ],
+    "gewuerze": ["kreuzkuemmel", "chili", "paprika_geraeuchert"],
+    "schritte": [
+      "Kidneybohnen abspülen und abtropfen lassen, Paprika in kleine Würfel schneiden und den Gouda reiben.",
+      "Paprika in Rapsöl in der Pfanne anbraten, Bohnen und Mais zugeben und mit Kreuzkümmel, Chili und geräuchertem Paprika würzen.",
+      "Eine Tortilla in die Pfanne legen, die Füllung und den Gouda daraufgeben und die zweite Tortilla auflegen.",
+      "Von beiden Seiten goldbraun braten, bis der Käse geschmolzen ist, und in Stücke schneiden."
+    ]
+  },
+  {
+    "id": "spiegelei_spinat_brot",
+    "name": "Spiegelei auf Spinat mit Brot",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["deutsch"],
+    "zeit": 10,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": ["herd"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "ei", "garart": "pfanne", "min": 110, "standard": 110, "max": 220, "schritt": 55, "rolle": "eiweiss" },
+      { "zutat": "spinat", "garart": "pfanne", "min": 100, "standard": 250, "max": 300, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "brot_misch", "min": 45, "standard": 90, "max": 135, "schritt": 45, "rolle": "beilage" },
+      { "zutat": "knoblauch", "garart": "pfanne", "min": 3, "standard": 6, "max": 9, "schritt": 3, "rolle": "wuerze" },
+      { "zutat": "olivenoel", "min": 4, "standard": 12, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["muskat", "pfeffer"],
+    "schritte": [
+      "Olivenöl in der Pfanne erhitzen, Knoblauch kurz anbraten.",
+      "Spinat zugeben und zusammenfallen lassen, mit Muskat, Salz und Pfeffer würzen.",
+      "Eier in Mulden auf den Spinat schlagen und bei mittlerer Hitze stocken lassen, bis das Eiweiß fest ist.",
+      "Dazu das Brot servieren."
+    ]
+  },
+  {
+    "id": "broetchen_steakstreifen_rucola",
+    "name": "Brötchen mit Steakstreifen und Rucola",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["deutsch"],
+    "zeit": 10,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": ["herd"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "broetchen", "min": 60, "standard": 120, "max": 180, "schritt": 60, "rolle": "beilage" },
+      { "zutat": "rindersteak", "garart": "pfanne", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "tomate", "min": 50, "standard": 100, "max": 150, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "rucola", "min": 25, "standard": 75, "max": 100, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "rapsoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" }
+    ],
+    "gewuerze": ["paprika_edelsuess", "pfeffer"],
+    "schritte": [
+      "Rindersteak in dünne Streifen schneiden, mit Paprikapulver und Pfeffer würzen.",
+      "Rapsöl in der Pfanne erhitzen und die Steakstreifen darin durchbraten, bis sie durchgegart sind.",
+      "Tomaten in Scheiben schneiden und Rucola waschen.",
+      "Brötchen aufschneiden, mit Rucola und Tomaten belegen und die Steakstreifen daraufgeben."
+    ]
+  },
+  {
+    "id": "kichererbsensalat_avocado",
+    "name": "Kichererbsensalat mit Avocado",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["orientalisch"],
+    "zeit": 12,
+    "mealprep": { "tage": 0, "einfrieren": false },
+    "geraete": ["herd"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "kichererbsen", "min": 100, "standard": 200, "max": 300, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "edamame", "garart": "kochen", "min": 50, "standard": 100, "max": 200, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "avocado", "min": 70, "standard": 70, "max": 140, "schritt": 70, "rolle": "fett" },
+      { "zutat": "gurke", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "tomate", "min": 100, "standard": 150, "max": 200, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "olivenoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "zitronensaft", "min": 10, "standard": 15, "max": 30, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["kreuzkuemmel", "pfeffer"],
+    "schritte": [
+      "Edamame nach Packungsangabe kochen, abschrecken und abkühlen lassen.",
+      "Kichererbsen abspülen und abtropfen lassen, Gurke und Tomaten würfeln.",
+      "Avocado würfeln und mit Olivenöl, Zitronensaft, Kreuzkümmel und Pfeffer anmachen.",
+      "Edamame, Kichererbsen, Gurke und Tomaten dazugeben, vorsichtig mischen und mit Salz abschmecken."
+    ]
+  },
+  {
+    "id": "gnocchi_spinat_feta",
+    "name": "Gnocchi mit Spinat und Feta",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["italienisch"],
+    "zeit": 12,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": ["herd"],
+    "komponenten": [
+      { "zutat": "gnocchi", "garart": "kochen", "min": 100, "standard": 175, "max": 250, "schritt": 25, "rolle": "beilage" },
+      { "zutat": "spinat", "garart": "pfanne", "min": 100, "standard": 200, "max": 300, "schritt": 25, "rolle": "gemuese" },
+      { "zutat": "knoblauch", "garart": "pfanne", "min": 3, "standard": 6, "max": 9, "schritt": 3, "rolle": "wuerze" },
+      { "zutat": "feta", "min": 50, "standard": 50, "max": 150, "schritt": 50, "rolle": "eiweiss" },
+      { "zutat": "ei", "garart": "pfanne", "min": 110, "standard": 110, "max": 220, "schritt": 55, "rolle": "eiweiss" },
+      { "zutat": "olivenoel", "min": 4, "standard": 8, "max": 20, "schritt": 2, "rolle": "fett" }
+    ],
+    "gewuerze": ["muskat", "pfeffer"],
+    "schritte": [
+      "Gnocchi in Salzwasser garen, bis sie oben schwimmen, dann abgießen.",
+      "Knoblauch in Olivenöl in der Pfanne anbraten, Spinat zugeben und zusammenfallen lassen.",
+      "Gnocchi untermischen, die Eier hineinschlagen und stocken lassen, mit Muskat und Pfeffer würzen.",
+      "Feta zerbröseln und darüberstreuen."
+    ]
+  },
+  {
+    "id": "lachs_zucchini_couscous",
+    "name": "Lachs mit Zucchini und Couscous",
+    "mahlzeit": ["mittag", "abend"],
+    "kueche": ["deutsch"],
+    "zeit": 15,
+    "mealprep": { "tage": 1, "einfrieren": false },
+    "geraete": ["herd", "herd|wasserkocher"],
+    "onepot": true,
+    "komponenten": [
+      { "zutat": "lachs", "garart": "pfanne", "min": 125, "standard": 125, "max": 250, "schritt": 125, "rolle": "eiweiss" },
+      { "zutat": "couscous", "garart": "kochen", "min": 50, "standard": 90, "max": 110, "schritt": 10, "rolle": "beilage" },
+      { "zutat": "zucchini", "garart": "pfanne", "min": 100, "standard": 200, "max": 250, "schritt": 50, "rolle": "gemuese" },
+      { "zutat": "olivenoel", "min": 4, "standard": 10, "max": 20, "schritt": 2, "rolle": "fett" },
+      { "zutat": "zitronensaft", "min": 5, "standard": 10, "max": 15, "schritt": 5, "rolle": "sosse" },
+      { "zutat": "salz", "min": 1, "standard": 1, "max": 1, "schritt": 1, "rolle": "wuerze" }
+    ],
+    "gewuerze": ["dill", "pfeffer"],
+    "schritte": [
+      "Couscous mit kochendem Wasser übergießen und zugedeckt quellen lassen.",
+      "Zucchini in Scheiben schneiden und in Olivenöl in der Pfanne goldbraun braten.",
+      "Lachs salzen, mit Pfeffer würzen und zur Zucchini in die Pfanne legen, je 4 Minuten braten, bis er durchgegart ist.",
+      "Couscous mit Zitronensaft und Dill mischen und mit Lachs und Zucchini anrichten."
+    ]
+  }
+]

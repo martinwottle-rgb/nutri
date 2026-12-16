@@ -1,0 +1,1204 @@
+[
+  {
+    "id": "haferporridge_skyr_beeren",
+    "name": "Haferporridge mit Beeren",
+    "mahlzeit": [
+      "fruehstueck"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 10,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    }, "geraete": ["herd|mikrowelle"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "haferflocken",
+        "garart": "kochen",
+        "min": 30,
+        "standard": 50,
+        "max": 80,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "beeren",
+        "min": 80,
+        "standard": 120,
+        "max": 200,
+        "schritt": 20,
+        "rolle": "obst"
+      },
+      {
+        "zutat": "walnuesse",
+        "min": 0,
+        "standard": 10,
+        "max": 30,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "zimt"
+    ],
+    "schritte": [
+      "Haferflocken {milch:mit der Milch}{sojadrink:mit dem Sojadrink} im Topf oder in der Mikrowelle aufkochen und ausquellen lassen.",
+      "Mit einer Prise Salz und Zimt würzen und vom Herd nehmen.",
+      "{skyr:Skyr unterrühren.}{sojajoghurt:Sojajoghurt unterrühren.} Mit den Beeren{walnuesse: und den Walnüssen} anrichten."
+    ],
+    "varianten": [
+      {
+        "id": "skyr",
+        "name": "Mit Skyr",
+        "komponenten": [
+          {
+            "zutat": "milch",
+            "min": 150,
+            "standard": 200,
+            "max": 300,
+            "schritt": 50,
+            "rolle": "beilage"
+          },
+          {
+            "zutat": "skyr",
+            "min": 100,
+            "standard": 150,
+            "max": 250,
+            "schritt": 50,
+            "rolle": "eiweiss"
+          }
+        ]
+      },
+      {
+        "id": "soja",
+        "name": "Mit Soja",
+        "komponenten": [
+          {
+            "zutat": "sojadrink",
+            "min": 150,
+            "standard": 200,
+            "max": 300,
+            "schritt": 50,
+            "rolle": "eiweiss"
+          },
+          {
+            "zutat": "sojajoghurt",
+            "min": 100,
+            "standard": 150,
+            "max": 250,
+            "schritt": 50,
+            "rolle": "eiweiss"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "overnight_oats",
+    "name": "Overnight Oats",
+    "mahlzeit": [
+      "fruehstueck"
+    ],
+    "kueche": [
+      "amerikanisch"
+    ],
+    "zeit": 5,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    }, "geraete": [], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "haferflocken",
+        "min": 40,
+        "standard": 50,
+        "max": 80,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "beeren",
+        "min": 80,
+        "standard": 120,
+        "max": 200,
+        "schritt": 20,
+        "rolle": "obst"
+      },
+      {
+        "zutat": "walnuesse",
+        "min": 0,
+        "standard": 10,
+        "max": 30,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "vanille"
+    ],
+    "schritte": [
+      "Haferflocken {milch:mit Milch}{sojadrink:mit Sojadrink}{skyr:, Skyr}{sojajoghurt:, Sojajoghurt} und Vanille in einem verschlossenen Glas verrühren.",
+      "Über Nacht im Kühlschrank quellen lassen.",
+      "Die aufgetauten Beeren darauf verteilen{walnuesse: und mit den Walnüssen bestreuen}."
+    ],
+    "warten": 480,
+    "varianten": [
+      {
+        "id": "skyr",
+        "name": "Mit Skyr",
+        "komponenten": [
+          {
+            "zutat": "milch",
+            "min": 100,
+            "standard": 150,
+            "max": 250,
+            "schritt": 50,
+            "rolle": "beilage"
+          },
+          {
+            "zutat": "skyr",
+            "min": 100,
+            "standard": 150,
+            "max": 250,
+            "schritt": 50,
+            "rolle": "eiweiss"
+          }
+        ]
+      },
+      {
+        "id": "soja",
+        "name": "Mit Soja",
+        "komponenten": [
+          {
+            "zutat": "sojadrink",
+            "min": 100,
+            "standard": 150,
+            "max": 250,
+            "schritt": 50,
+            "rolle": "eiweiss"
+          },
+          {
+            "zutat": "sojajoghurt",
+            "min": 100,
+            "standard": 150,
+            "max": 250,
+            "schritt": 50,
+            "rolle": "eiweiss"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "skyr_bowl_haferflocken",
+    "name": "Skyr-Bowl mit Haferflocken und Obst",
+    "mahlzeit": [
+      "fruehstueck"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 5,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": [], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "skyr",
+        "min": 150,
+        "standard": 250,
+        "max": 350,
+        "schritt": 50,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "haferflocken",
+        "min": 20,
+        "standard": 30,
+        "max": 60,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "apfel",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 50,
+        "rolle": "obst"
+      },
+      {
+        "zutat": "mandeln",
+        "min": 0,
+        "standard": 10,
+        "max": 30,
+        "schritt": 5,
+        "rolle": "fett",
+        "optional": true
+      }
+    ],
+    "gewuerze": [
+      "zimt"
+    ],
+    "schritte": [
+      "Skyr in eine Schale geben.",
+      "Haferflocken unterrühren und den Apfel grob raspeln oder würfeln und dazugeben.",
+      "Mit etwas Zimt{mandeln: und den Mandeln} bestreuen."
+    ]
+  },
+  {
+    "id": "quark_obst_nuesse",
+    "name": "Quark mit Erdbeeren{walnuesse: und Nüssen}",
+    "mahlzeit": [
+      "fruehstueck"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 5,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": [], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "magerquark",
+        "min": 150,
+        "standard": 250,
+        "max": 350,
+        "schritt": 50,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "erdbeeren",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 50,
+        "rolle": "obst"
+      },
+      {
+        "zutat": "walnuesse",
+        "min": 0,
+        "standard": 20,
+        "max": 35,
+        "schritt": 5,
+        "rolle": "fett",
+        "optional": true
+      }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Quark in eine Schale geben und glatt rühren.",
+      "Erdbeeren waschen, putzen und in Stücke schneiden, darauf verteilen.",
+      "{walnuesse:Walnüsse grob hacken und darüber streuen.}"
+    ]
+  },
+  {
+    "id": "ruehrei_brot_tomaten",
+    "name": "Rührei mit Brot und Tomaten",
+    "mahlzeit": [
+      "fruehstueck"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 10,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": ["herd"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "ei",
+        "garart": "pfanne",
+        "min": 55,
+        "standard": 110,
+        "max": 165,
+        "schritt": 55,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "brot_misch",
+        "min": 45,
+        "standard": 90,
+        "max": 180,
+        "schritt": 45,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "tomate",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "pfeffer"
+    ],
+    "schritte": [
+      "Rapsöl in der Pfanne erhitzen und die verquirlten Eier mit Salz und Pfeffer hineingeben.",
+      "Unter Rühren stocken lassen, bis das Rührei fest, aber noch saftig ist.",
+      "Tomaten in Scheiben schneiden und mit dem Brot dazu reichen."
+    ]
+  },
+  {
+    "id": "bananen_hafer_pancakes",
+    "name": "Bananen-Hafer-Pancakes",
+    "mahlzeit": [
+      "fruehstueck"
+    ],
+    "kueche": [
+      "amerikanisch"
+    ],
+    "zeit": 20,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": true
+    }, "geraete": ["herd"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "ei",
+        "garart": "pfanne",
+        "min": 55,
+        "standard": 55,
+        "max": 110,
+        "schritt": 55,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "haferflocken",
+        "min": 40,
+        "standard": 50,
+        "max": 80,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "banane",
+        "min": 60,
+        "standard": 120,
+        "max": 180,
+        "schritt": 60,
+        "rolle": "obst"
+      },
+      {
+        "zutat": "milch",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      }
+    ],
+    "gewuerze": [
+      "zimt"
+    ],
+    "schritte": [
+      "Banane zerdrücken und mit Haferflocken, Milch, Ei und Zimt zu einem glatten Teig verrühren.",
+      "Rapsöl in einer Pfanne erhitzen und kleine Pancakes darin von beiden Seiten goldbraun backen.",
+      "Warm servieren."
+    ]
+  },
+  {
+    "id": "shakshuka_brot",
+    "name": "Shakshuka mit Brot",
+    "mahlzeit": [
+      "fruehstueck"
+    ],
+    "kueche": [
+      "orientalisch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": ["herd"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "ei",
+        "garart": "schmoren",
+        "min": 55,
+        "standard": 110,
+        "max": 165,
+        "schritt": 55,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "tomaten_dose",
+        "garart": "schmoren",
+        "min": 100,
+        "standard": 200,
+        "max": 300,
+        "schritt": 50,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "paprika",
+        "garart": "schmoren",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 0,
+        "standard": 40,
+        "max": 60,
+        "schritt": 20,
+        "rolle": "gemuese",
+        "optional": true
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 6,
+        "max": 16,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "feta",
+        "min": 0,
+        "standard": 20,
+        "max": 50,
+        "schritt": 10,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "brot_misch",
+        "min": 45,
+        "standard": 90,
+        "max": 135,
+        "schritt": 45,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "kreuzkuemmel",
+      "paprika_edelsuess"
+    ],
+    "schritte": [
+      "Rapsöl in einer Pfanne erhitzen.{zwiebel: Zwiebel darin anschwitzen.} Paprika und Tomaten dazugeben und etwa 10 Minuten einköcheln lassen.",
+      "Mit Kreuzkümmel, Paprikapulver und Salz abschmecken, die Eier hineinschlagen und zugedeckt stocken lassen.",
+      "{feta:Feta darüber bröckeln.} Mit dem Brot servieren."
+    ]
+  },
+  {
+    "id": "avocadobrot_ei",
+    "name": "Avocadobrot mit Ei",
+    "mahlzeit": [
+      "fruehstueck"
+    ],
+    "kueche": [
+      "amerikanisch"
+    ],
+    "zeit": 12,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": ["herd"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "ei",
+        "garart": "kochen",
+        "min": 55,
+        "standard": 110,
+        "max": 165,
+        "schritt": 55,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "brot_misch",
+        "min": 45,
+        "standard": 90,
+        "max": 180,
+        "schritt": 45,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "avocado",
+        "min": 70,
+        "standard": 70,
+        "max": 140,
+        "schritt": 70,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "gurke",
+        "min": 0,
+        "standard": 100,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "pfeffer"
+    ],
+    "schritte": [
+      "Eier in kochendem Wasser garen, je nach Geschmack weich oder hart.",
+      "Brot mit der zerdrückten Avocado bestreichen und mit Salz und Pfeffer würzen.",
+      "{gurke:Gurkenscheiben darauf verteilen.} Die Eier halbiert darauflegen."
+    ]
+  },
+  {
+    "id": "brot_frischkaese_gurke",
+    "name": "Brot mit Frischkäse und Gurke",
+    "mahlzeit": [
+      "fruehstueck"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 8,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": [], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "brot_roggen",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "huettenkaese",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 50,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "butter",
+        "min": 0,
+        "standard": 5,
+        "max": 15,
+        "schritt": 5,
+        "rolle": "fett",
+        "optional": true
+      },
+      {
+        "zutat": "gurke",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "schnittlauch",
+        "min": 0,
+        "standard": 5,
+        "max": 10,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      }
+    ],
+    "gewuerze": [
+      "pfeffer"
+    ],
+    "schritte": [
+      "{butter:Brot dünn mit Butter bestreichen.} Frischkäse auf das Brot streichen.",
+      "Gurke in dünne Scheiben schneiden und auflegen.",
+      "Mit Pfeffer würzen{schnittlauch: und mit Schnittlauch bestreuen}."
+    ]
+  },
+  {
+    "id": "hummusbrot_gemuese",
+    "name": "Hummusbrot mit Gemüse",
+    "mahlzeit": [
+      "fruehstueck"
+    ],
+    "kueche": [
+      "orientalisch"
+    ],
+    "zeit": 12,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": ["herd"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "brot_misch",
+        "min": 45,
+        "standard": 90,
+        "max": 135,
+        "schritt": 45,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "hummus",
+        "min": 40,
+        "standard": 60,
+        "max": 120,
+        "schritt": 20,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "edamame",
+        "garart": "kochen",
+        "min": 40,
+        "standard": 60,
+        "max": 120,
+        "schritt": 20,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "paprika",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "gurke",
+        "min": 0,
+        "standard": 100,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese",
+        "optional": true
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "paprika_edelsuess"
+    ],
+    "schritte": [
+      "Edamame in kochendem Wasser garen und abtropfen lassen.",
+      "Brot mit Hummus bestreichen und mit Edamame und Paprika belegen.{gurke: Gurkenscheiben darauf verteilen.}",
+      "Mit Olivenöl beträufeln und mit Salz und Paprikapulver würzen."
+    ]
+  },
+  {
+    "id": "chia_pudding_soja",
+    "name": "Chia-Pudding mit Sojadrink",
+    "mahlzeit": [
+      "fruehstueck"
+    ],
+    "kueche": [
+      "amerikanisch"
+    ],
+    "zeit": 10,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": false
+    }, "geraete": ["mixer"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "chia",
+        "min": 15,
+        "standard": 20,
+        "max": 30,
+        "schritt": 5,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "sojadrink",
+        "min": 150,
+        "standard": 200,
+        "max": 300,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "tofu",
+        "min": 50,
+        "standard": 100,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "beeren",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "obst"
+      },
+      {
+        "zutat": "walnuesse",
+        "min": 0,
+        "standard": 10,
+        "max": 30,
+        "schritt": 5,
+        "rolle": "fett",
+        "optional": true
+      }
+    ],
+    "gewuerze": [
+      "vanille"
+    ],
+    "schritte": [
+      "Sojadrink, Tofu und Vanille im Mixer fein pürieren, Chia unterrühren.",
+      "Mindestens zwei Stunden im Kühlschrank quellen lassen, bis die Masse andickt.",
+      "Mit den Beeren{walnuesse: und den Walnüssen} anrichten."
+    ],
+    "warten": 120
+  },
+  {
+    "id": "hirsebrei_apfel_zimt",
+    "name": "Hirsebrei mit Apfel und Zimt",
+    "mahlzeit": [
+      "fruehstueck"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    }, "geraete": ["herd"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "hirse",
+        "garart": "kochen",
+        "min": 40,
+        "standard": 60,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "apfel",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 50,
+        "rolle": "obst"
+      },
+      {
+        "zutat": "mandeln",
+        "min": 0,
+        "standard": 10,
+        "max": 30,
+        "schritt": 5,
+        "rolle": "fett",
+        "optional": true
+      }
+    ],
+    "gewuerze": [
+      "zimt"
+    ],
+    "schritte": [
+      "Hirse {milch:mit der Milch}{sojadrink:mit dem Sojadrink} aufkochen und bei kleiner Hitze ausquellen lassen, bis sie weich ist.",
+      "Apfel in kleine Würfel schneiden und unterrühren.",
+      "Mit Zimt bestreuen{mandeln: und mit den Mandeln anrichten}."
+    ],
+    "varianten": [
+      {
+        "id": "milch",
+        "name": "Mit Milch",
+        "komponenten": [
+          {
+            "zutat": "milch",
+            "min": 150,
+            "standard": 250,
+            "max": 400,
+            "schritt": 50,
+            "rolle": "eiweiss"
+          }
+        ]
+      },
+      {
+        "id": "soja",
+        "name": "Mit Soja",
+        "komponenten": [
+          {
+            "zutat": "sojadrink",
+            "min": 150,
+            "standard": 250,
+            "max": 400,
+            "schritt": 50,
+            "rolle": "eiweiss"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lachsbrot_quark",
+    "name": "Lachsbrot mit Quark",
+    "mahlzeit": [
+      "fruehstueck"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 8,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": [], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "brot_roggen",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "raeucherlachs",
+        "min": 25,
+        "standard": 50,
+        "max": 100,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "magerquark",
+        "min": 100,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "butter",
+        "min": 0,
+        "standard": 5,
+        "max": 15,
+        "schritt": 5,
+        "rolle": "fett",
+        "optional": true
+      },
+      {
+        "zutat": "gurke",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "schnittlauch",
+        "min": 0,
+        "standard": 5,
+        "max": 10,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      }
+    ],
+    "gewuerze": [
+      "pfeffer"
+    ],
+    "schritte": [
+      "Quark mit Pfeffer glatt rühren.",
+      "{butter:Brot buttern.} Quark auf das Brot streichen und mit Räucherlachs und Gurkenscheiben belegen.",
+      "{schnittlauch:Mit Schnittlauch bestreuen.}"
+    ]
+  },
+  {
+    "id": "kaese_schinken_broetchen",
+    "name": "Käse-Schinken-Brötchen mit Rohkost",
+    "mahlzeit": [
+      "fruehstueck"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 10,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": [], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "broetchen",
+        "min": 60,
+        "standard": 60,
+        "max": 120,
+        "schritt": 60,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "kochschinken",
+        "min": 20,
+        "standard": 40,
+        "max": 80,
+        "schritt": 20,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "gouda",
+        "min": 20,
+        "standard": 40,
+        "max": 60,
+        "schritt": 20,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "paprika",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "karotte",
+        "min": 80,
+        "standard": 80,
+        "max": 160,
+        "schritt": 80,
+        "rolle": "gemuese"
+      }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Brötchen aufschneiden und mit Schinken und Gouda belegen.",
+      "Paprika und Karotten in Sticks schneiden und dazu reichen."
+    ]
+  },
+  {
+    "id": "ruehrtofu_brot",
+    "name": "Rührtofu mit Brot",
+    "mahlzeit": [
+      "fruehstueck"
+    ],
+    "kueche": [
+      "indisch"
+    ],
+    "zeit": 15,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": ["herd"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "tofu",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 50,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "brot_misch",
+        "min": 45,
+        "standard": 90,
+        "max": 180,
+        "schritt": 45,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "spinat",
+        "garart": "pfanne",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "kurkuma"
+    ],
+    "schritte": [
+      "Rapsöl erhitzen, den Tofu zerbröseln und mit Kurkuma und Salz anbraten.",
+      "Spinat zugeben und zusammenfallen lassen.",
+      "Mit dem Brot servieren."
+    ]
+  },
+  {
+    "id": "joghurt_nuss_hafer_knusper",
+    "name": "{joghurt:Joghurt}{sojajoghurt:Sojajoghurt} mit Nuss-Hafer-Knusper",
+    "mahlzeit": [
+      "fruehstueck"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": ["ofen"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "haferflocken",
+        "garart": "ofen",
+        "min": 20,
+        "standard": 30,
+        "max": 50,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "walnuesse",
+        "min": 10,
+        "standard": 20,
+        "max": 40,
+        "schritt": 10,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "honig",
+        "min": 0,
+        "standard": 10,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "beeren",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "obst"
+      }
+    ],
+    "gewuerze": [
+      "zimt"
+    ],
+    "schritte": [
+      "Haferflocken und Walnüsse mit etwas Zimt{honig: und Honig} vermischen und bei 180 Grad etwa 12 Minuten im Ofen backen.",
+      "Knusper abkühlen lassen und {joghurt:mit dem Joghurt}{sojajoghurt:mit dem Sojajoghurt} und den Beeren anrichten.",
+      "Den Knusper kurz vor dem Essen darüber geben."
+    ],
+    "varianten": [
+      {
+        "id": "joghurt",
+        "name": "Mit Joghurt",
+        "komponenten": [
+          {
+            "zutat": "joghurt",
+            "min": 150,
+            "standard": 250,
+            "max": 400,
+            "schritt": 50,
+            "rolle": "eiweiss"
+          }
+        ]
+      },
+      {
+        "id": "soja",
+        "name": "Mit Soja",
+        "komponenten": [
+          {
+            "zutat": "sojajoghurt",
+            "min": 150,
+            "standard": 300,
+            "max": 400,
+            "schritt": 50,
+            "rolle": "eiweiss"
+          }
+        ]
+      }
+    ]
+  }
+]

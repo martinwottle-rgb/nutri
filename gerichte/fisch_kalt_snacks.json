@@ -1,0 +1,1366 @@
+[
+  {
+    "id": "fisch_ofenlachs_brokkoli",
+    "name": "Ofenlachs mit Brokkoli und Kartoffeln",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 40,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": ["ofen"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "lachs",
+        "garart": "ofen",
+        "min": 125,
+        "standard": 125,
+        "max": 250,
+        "schritt": 125,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "kartoffel",
+        "garart": "ofen",
+        "min": 200,
+        "standard": 350,
+        "max": 500,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "brokkoli",
+        "garart": "ofen",
+        "min": 100,
+        "standard": 200,
+        "max": 300,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "pfeffer",
+      "dill"
+    ],
+    "schritte": [
+      "Ofen auf 200 Grad vorheizen. Kartoffeln in Spalten schneiden und mit Öl und Salz aufs Blech geben.",
+      "Kartoffeln 15 Minuten vorgaren. Brokkoli in Röschen mit Öl bestreichen, Lachs mit Pfeffer und Dill würzen, beides dazulegen.",
+      "Alles weitere 15 Minuten garen, bis der Lachs durchgegart und die Kartoffeln goldbraun sind."
+    ]
+  },
+  {
+    "id": "fisch_seelachs_tomate",
+    "name": "Seelachs in Tomatensoße mit Reis",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "italienisch"
+    ],
+    "zeit": 35,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "seelachs",
+        "garart": "duensten",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "reis",
+        "garart": "kochen",
+        "min": 50,
+        "standard": 80,
+        "max": 130,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "tomaten_passiert",
+        "garart": "kochen",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "duensten",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "garart": "duensten",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "basilikum",
+        "min": 0,
+        "standard": 2,
+        "max": 5,
+        "schritt": 1,
+        "rolle": "topping",
+        "optional": true
+      }
+    ],
+    "gewuerze": [
+      "oregano",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Reis in Salzwasser garen. Zwiebel und Knoblauch in Olivenöl glasig dünsten.",
+      "Passierte Tomaten mit Oregano und Pfeffer dazugeben und 10 Minuten köcheln lassen.",
+      "Seelachs in Stücke schneiden, in die Soße legen und zugedeckt etwa 8 Minuten durchgaren.",
+      "Mit dem Reis anrichten{basilikum: und mit Basilikum bestreuen}."
+    ]
+  },
+  {
+    "id": "fisch_thunfischnudeln",
+    "name": "Thunfischnudeln",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "italienisch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "nudeln",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 90,
+        "max": 120,
+        "schritt": 15,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "thunfisch",
+        "min": 75,
+        "standard": 100,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "tomaten_passiert",
+        "garart": "kochen",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "zucchini",
+        "garart": "kochen",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "duensten",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "oliven",
+        "min": 0,
+        "standard": 20,
+        "max": 40,
+        "schritt": 10,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "oregano",
+      "chili"
+    ],
+    "schritte": [
+      "Nudeln in Salzwasser al dente kochen. Zwiebel in Olivenöl glasig dünsten.",
+      "Zucchini würfeln und mit passierten Tomaten, Oregano und Chili 10 Minuten köcheln lassen.",
+      "Thunfisch abtropfen lassen und unter die Soße heben.{oliven: Oliven dazugeben.} Alles mit den Nudeln vermengen."
+    ]
+  },
+  {
+    "id": "fisch_garnelen_reisnudeln",
+    "name": "Garnelen mit Reisnudeln",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "asiatisch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "garnelen",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 50,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "reisnudeln",
+        "garart": "kochen",
+        "min": 50,
+        "standard": 70,
+        "max": 110,
+        "schritt": 20,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "paprika",
+        "garart": "pfanne",
+        "min": 75,
+        "standard": 150,
+        "max": 225,
+        "schritt": 75,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "pak_choi",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "ingwer",
+        "min": 5,
+        "standard": 10,
+        "max": 15,
+        "schritt": 5,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "knoblauch",
+        "garart": "pfanne",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "sojasauce",
+        "min": 10,
+        "standard": 15,
+        "max": 25,
+        "schritt": 5,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "erdnuesse",
+        "min": 0,
+        "standard": 10,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      }
+    ],
+    "gewuerze": [
+      "chili",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Reisnudeln nach Packungsangabe weich garen und abgießen.",
+      "Rapsöl in der Pfanne erhitzen, Ingwer und Knoblauch kurz anbraten. Paprika und Pak Choi zugeben und 4 Minuten braten.",
+      "Garnelen dazugeben und 3 Minuten braten, bis sie durchgegart sind. Mit Sojasauce, Chili und Pfeffer abschmecken.",
+      "Reisnudeln unterheben{erdnuesse: und mit Erdnüssen bestreuen}."
+    ]
+  },
+  {
+    "id": "fisch_forelle_kartoffeln_gurke",
+    "name": "Forelle mit Kartoffeln und Gurkensalat",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 35,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "forelle",
+        "garart": "pfanne",
+        "min": 125,
+        "standard": 125,
+        "max": 250,
+        "schritt": 125,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "kartoffel",
+        "garart": "kochen",
+        "min": 200,
+        "standard": 350,
+        "max": 500,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "gurke",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "joghurt",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 10,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "dill",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Kartoffeln in Salzwasser gar kochen, abgießen und ausdampfen lassen.",
+      "Gurke in dünne Scheiben hobeln und mit Joghurt, Salz und Dill mischen. Eine Viertelstunde ziehen lassen.",
+      "Rapsöl in der Pfanne erhitzen, Forelle mit Pfeffer würzen, mit der Haut nach unten braten, wenden und durchgaren.",
+      "Forelle mit Kartoffeln und Gurkensalat anrichten."
+    ]
+  },
+  {
+    "id": "fisch_lachs_bowl_edamame",
+    "name": "Lachs-Bowl mit Edamame",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "asiatisch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "lachs",
+        "garart": "pfanne",
+        "min": 125,
+        "standard": 125,
+        "max": 250,
+        "schritt": 125,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "reis",
+        "garart": "kochen",
+        "min": 50,
+        "standard": 70,
+        "max": 110,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "edamame",
+        "garart": "kochen",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "karotte",
+        "min": 40,
+        "standard": 60,
+        "max": 80,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "gurke",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "sesamoel",
+        "min": 2,
+        "standard": 5,
+        "max": 10,
+        "schritt": 1,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "sojasauce",
+        "min": 10,
+        "standard": 15,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "sesam",
+        "min": 0,
+        "standard": 5,
+        "max": 10,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "fruehlingszwiebel",
+        "min": 0,
+        "standard": 15,
+        "max": 30,
+        "schritt": 15,
+        "rolle": "topping",
+        "optional": true
+      }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Reis nach Packungsangabe garen. Edamame nach Packungsangabe kochen und abschrecken.",
+      "Lachs in Sesamöl von beiden Seiten je 4 Minuten braten, bis er durchgegart ist. Mit Sojasauce glasieren.",
+      "Gurke und Karotte in dünne Streifen schneiden. Lachs in Stücke teilen.",
+      "Reis, Edamame, Gemüse und Lachs in Schalen anrichten.{sesam: Mit Sesam bestreuen.}{fruehlingszwiebel: Frühlingszwiebelringe darüber geben.}"
+    ]
+  },
+  {
+    "id": "abend_griechischer_salat_brot",
+    "name": "Griechischer Salat mit Brot",
+    "mahlzeit": [
+      "abend"
+    ],
+    "kueche": [
+      "griechisch"
+    ],
+    "zeit": 15,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": [], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "brot_misch",
+        "min": 45,
+        "standard": 90,
+        "max": 135,
+        "schritt": 45,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "feta",
+        "min": 50,
+        "standard": 100,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "tomate",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "gurke",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "paprika",
+        "min": 50,
+        "standard": 75,
+        "max": 100,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "min": 0,
+        "standard": 20,
+        "max": 40,
+        "schritt": 10,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "oliven",
+        "min": 0,
+        "standard": 10,
+        "max": 40,
+        "schritt": 10,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 10,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "weinessig",
+        "min": 5,
+        "standard": 10,
+        "max": 15,
+        "schritt": 5,
+        "rolle": "sosse"
+      }
+    ],
+    "gewuerze": [
+      "oregano",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Brot in Scheiben schneiden und dazu servieren.",
+      "Tomaten, Gurke und Paprika in grobe Stücke schneiden.{zwiebel: Zwiebel in feine Ringe schneiden.}",
+      "Olivenöl, Weinessig, Oregano und Pfeffer verrühren und das Gemüse damit mischen.",
+      "Feta würfeln und auf dem Salat verteilen.{oliven: Oliven dazugeben.}"
+    ]
+  },
+  {
+    "id": "abend_brotzeit_rohkost",
+    "name": "Brotzeit mit Rohkost",
+    "mahlzeit": [
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 15,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": [], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "brot_roggen",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "butter",
+        "min": 5,
+        "standard": 10,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "kochschinken",
+        "min": 20,
+        "standard": 40,
+        "max": 80,
+        "schritt": 20,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "gouda",
+        "min": 20,
+        "standard": 40,
+        "max": 60,
+        "schritt": 20,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "karotte",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "gurke",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "paprika",
+        "min": 50,
+        "standard": 75,
+        "max": 100,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "schnittlauch",
+        "min": 0,
+        "standard": 5,
+        "max": 10,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Brot in Scheiben schneiden und mit Butter bestreichen.",
+      "Kochschinken und Gouda auf das Brot legen.",
+      "Karotte, Gurke und Paprika in Stifte schneiden und dazu servieren.{schnittlauch: Mit Schnittlauch bestreuen.}"
+    ]
+  },
+  {
+    "id": "abend_linsensalat_feta",
+    "name": "Linsensalat mit Feta",
+    "mahlzeit": [
+      "abend"
+    ],
+    "kueche": [
+      "mediterran"
+    ],
+    "zeit": 15,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": [], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "linsen_dose",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "feta",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "rucola",
+        "min": 50,
+        "standard": 75,
+        "max": 100,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "tomate",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "min": 0,
+        "standard": 20,
+        "max": 40,
+        "schritt": 10,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 10,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "balsamico",
+        "min": 5,
+        "standard": 10,
+        "max": 15,
+        "schritt": 5,
+        "rolle": "sosse"
+      }
+    ],
+    "gewuerze": [
+      "pfeffer",
+      "thymian"
+    ],
+    "schritte": [
+      "Linsen in einem Sieb abspülen und gut abtropfen lassen.",
+      "Tomaten würfeln, Rucola waschen und grob zerkleinern.{zwiebel: Zwiebel in feine Ringe schneiden.}",
+      "Olivenöl, Balsamico, Pfeffer und Thymian verrühren und das Gemüse mit den Linsen darin mischen.",
+      "Feta in Würfel schneiden und obenauf verteilen."
+    ]
+  },
+  {
+    "id": "abend_bohnensalat_thunfisch",
+    "name": "Bohnensalat mit Thunfisch",
+    "mahlzeit": [
+      "abend"
+    ],
+    "kueche": [
+      "mediterran"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": ["herd"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "thunfisch",
+        "min": 75,
+        "standard": 100,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "weisse_bohnen",
+        "min": 100,
+        "standard": 200,
+        "max": 250,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "gruene_bohnen",
+        "garart": "kochen",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "gurke",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 10,
+        "max": 30,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "weinessig",
+        "min": 5,
+        "standard": 10,
+        "max": 15,
+        "schritt": 5,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "senf",
+        "min": 2,
+        "standard": 5,
+        "max": 10,
+        "schritt": 1,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "zwiebel",
+        "min": 0,
+        "standard": 20,
+        "max": 40,
+        "schritt": 10,
+        "rolle": "topping",
+        "optional": true
+      }
+    ],
+    "gewuerze": [
+      "pfeffer",
+      "oregano"
+    ],
+    "schritte": [
+      "Grüne Bohnen in kochendem Wasser garen, kalt abschrecken und abtropfen lassen.",
+      "Weiße Bohnen abspülen, abtropfen lassen und mit den grünen Bohnen mischen.",
+      "Olivenöl, Weinessig, Senf, Oregano und Pfeffer verrühren, Gurke würfeln und unterheben.",
+      "Thunfisch gut abtropfen und zerzupfen.{zwiebel: Gewürfelte Zwiebel darüber verteilen.}"
+    ]
+  },
+  {
+    "id": "abend_salat_haehnchen_parmesan",
+    "name": "Salat mit Hähnchen{parmesan: und Parmesan}",
+    "mahlzeit": [
+      "abend"
+    ],
+    "kueche": [
+      "italienisch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": ["herd"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "haehnchen",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 200,
+        "max": 250,
+        "schritt": 50,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "romana",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "tomate",
+        "min": 50,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "avocado",
+        "min": 70,
+        "standard": 140,
+        "max": 210,
+        "schritt": 70,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 12,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "balsamico",
+        "min": 5,
+        "standard": 10,
+        "max": 15,
+        "schritt": 5,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "parmesan",
+        "min": 0,
+        "standard": 30,
+        "max": 40,
+        "schritt": 10,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "pfeffer",
+      "paprika_edelsuess"
+    ],
+    "schritte": [
+      "Hähnchenbrust in Streifen schneiden und mit Salz, Pfeffer und Paprika würzen.",
+      "Olivenöl in der Pfanne erhitzen und das Hähnchen darin rundum braten, bis es durchgegart ist.",
+      "Romanasalat und Tomaten in Stücke schneiden, mit Balsamico und etwas Olivenöl anmachen.",
+      "Avocado würfeln und mit dem Hähnchen auf dem Salat anrichten.{parmesan: Mit Parmesan bestreuen.}"
+    ]
+  },
+  {
+    "id": "abend_couscoussalat_feta",
+    "name": "Couscoussalat mit Feta",
+    "mahlzeit": [
+      "abend"
+    ],
+    "kueche": [
+      "mediterran"
+    ],
+    "zeit": 20,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": ["herd|wasserkocher"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "couscous",
+        "garart": "kochen",
+        "min": 50,
+        "standard": 70,
+        "max": 110,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "kichererbsen",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "feta",
+        "min": 50,
+        "standard": 50,
+        "max": 125,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "gurke",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "tomate",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 10,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "zitronensaft",
+        "min": 10,
+        "standard": 20,
+        "max": 30,
+        "schritt": 10,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "petersilie",
+        "min": 0,
+        "standard": 5,
+        "max": 10,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      }
+    ],
+    "gewuerze": [
+      "kreuzkuemmel",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Couscous mit kochendem Wasser übergießen und zugedeckt quellen lassen.",
+      "Gurke und Tomaten würfeln, Kichererbsen abspülen und abtropfen lassen.",
+      "Olivenöl, Zitronensaft, Kreuzkümmel und Pfeffer verrühren, Couscous und Gemüse damit mischen.",
+      "Feta würfeln und mit den Kichererbsen unterheben.{petersilie: Mit Petersilie bestreuen.}"
+    ]
+  },
+  {
+    "id": "snack_quark_beeren",
+    "name": "Quark mit Beeren",
+    "mahlzeit": [
+      "snack"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 5,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": [], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "magerquark",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "beeren",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "obst"
+      }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Beeren etwa 10 Minuten antauen lassen.",
+      "Quark in eine Schale geben und die Beeren darauf verteilen."
+    ]
+  },
+  {
+    "id": "snack_apfel_erdnussmus",
+    "name": "Apfel mit Erdnussmus",
+    "mahlzeit": [
+      "snack"
+    ],
+    "kueche": [
+      "amerikanisch"
+    ],
+    "zeit": 3,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": [], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "apfel",
+        "min": 75,
+        "standard": 150,
+        "max": 300,
+        "schritt": 75,
+        "rolle": "obst"
+      },
+      {
+        "zutat": "erdnussmus",
+        "min": 10,
+        "standard": 15,
+        "max": 25,
+        "schritt": 5,
+        "rolle": "fett"
+      }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Apfel waschen, Kerngehäuse entfernen und in Spalten schneiden.",
+      "Erdnussmus auf die Apfelspalten streichen."
+    ]
+  },
+  {
+    "id": "snack_obst_nuesse",
+    "name": "Banane mit Walnüssen",
+    "mahlzeit": [
+      "snack"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 3,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": [], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "banane",
+        "min": 60,
+        "standard": 120,
+        "max": 240,
+        "schritt": 60,
+        "rolle": "obst"
+      },
+      {
+        "zutat": "walnuesse",
+        "min": 10,
+        "standard": 20,
+        "max": 30,
+        "schritt": 5,
+        "rolle": "fett"
+      }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Banane schälen und in Scheiben schneiden.",
+      "Walnüsse grob hacken und zur Banane geben."
+    ]
+  },
+  {
+    "id": "snack_skyr_honig_nuesse",
+    "name": "Skyr mit Honig{mandeln: und Mandeln}",
+    "mahlzeit": [
+      "snack"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 3,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": [], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "skyr",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "honig",
+        "min": 5,
+        "standard": 10,
+        "max": 15,
+        "schritt": 5,
+        "rolle": "topping"
+      },
+      {
+        "zutat": "mandeln",
+        "min": 0,
+        "standard": 10,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "fett",
+        "optional": true
+      }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Skyr in eine Schale geben.",
+      "Mit Honig beträufeln.{mandeln: Gehackte Mandeln darüberstreuen.}"
+    ]
+  },
+  {
+    "id": "snack_gemuesesticks_hummus",
+    "name": "Gemüsesticks mit Hummus",
+    "mahlzeit": [
+      "snack"
+    ],
+    "kueche": [
+      "orientalisch"
+    ],
+    "zeit": 10,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": [], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "karotte",
+        "min": 100,
+        "standard": 100,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "gurke",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "paprika",
+        "min": 75,
+        "standard": 75,
+        "max": 225,
+        "schritt": 75,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "hummus",
+        "min": 30,
+        "standard": 60,
+        "max": 90,
+        "schritt": 30,
+        "rolle": "sosse"
+      }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Karotten, Gurke und Paprika waschen und in Sticks schneiden.",
+      "Hummus in eine Schale geben und das Gemüse daneben anrichten."
+    ]
+  },
+  {
+    "id": "snack_reiswaffeln_frischkaese",
+    "name": "Reiswaffeln mit körnigem Frischkäse",
+    "mahlzeit": [
+      "snack"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 3,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": [], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "reiswaffel",
+        "min": 16,
+        "standard": 24,
+        "max": 48,
+        "schritt": 8,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "huettenkaese",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 50,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "schnittlauch",
+        "min": 0,
+        "standard": 5,
+        "max": 10,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      }
+    ],
+    "gewuerze": [],
+    "schritte": [
+      "Reiswaffeln auf einen Teller legen.",
+      "Körnigen Frischkäse daraufstreichen.{schnittlauch: Mit Schnittlauch bestreuen.}"
+    ]
+  }
+]

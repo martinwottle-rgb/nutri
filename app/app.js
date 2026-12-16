@@ -1,0 +1,80 @@
+// Start der App: Profil vorhanden → App mit Reitern, sonst Onboarding.
+// Ein unvollständiger Entwurf (profilEntwurf) wird als Onboarding fortgesetzt.
+import './druck.js';
+import { starteHaupt } from './haupt.js';
+import { starteOnboarding } from './onboarding/ablauf.js';
+import { berechneZiele, neuesProfil } from './profil.js';
+import { lies, loesche, schreibe } from './speicher.js';
+
+const wurzel = document.getElementById('app');
+
+function el(tag, klasse, text) {
+  const e = document.createElement(tag);
+  if (klasse) e.className = klasse;
+  if (text != null) e.append(text);
+  return e;
+}
+
+async function heute(profil) {
+  wurzel.replaceChildren();
+  await starteHaupt({ wurzel, profil, beiProfil: (gewicht) => aendern(profil, gewicht).catch(fehlerAnzeige) });
+}
+
+function fehlerAnzeige(fehler) {
+  console.error(fehler);
+  wurzel.replaceChildren(el('p', 'ob-fehler', 'Etwas ist schiefgelaufen. Lade die Seite bitte neu.'));
+}
+
+/** Startet das Onboarding mit dem Entwurf. Das alte Profil bleibt bis „Los geht’s“ gültig. */
+function onboarding(entwurf, alt = null) {
+  starteOnboarding({
+    wurzel,
+    neu: !alt,
+    // Das alte Profil gilt weiter
+    beiAbbruch: alt ? () => loesche('profilEntwurf').then(() => heute(alt)).catch(fehlerAnzeige) : null,
+    profil: { ...neuesProfil(), ...entwurf },
+    onFertig: async (p) => {
+      p.schritt = 0;
+      p.ziele = berechneZiele(p);
+      p.angelegt = new Date().toISOString();
+      await schreibe('profil', p);
+      await loesche('profilEntwurf');
+      await heute(p);
+    },
+  });
+}
+
+/** „Profil ändern“: Entwurf aus dem gespeicherten Profil ab Seite 1. */
+async function aendern(profil, gewicht) {
+  const entwurf = { ...profil, schritt: 0, ...(gewicht ? { gewicht: Math.round(gewicht * 10) / 10 } : {}) };
+  await schreibe('profilEntwurf', entwurf);
+  onboarding(entwurf, profil);
+}
+
+/**
+ * Offline-Betrieb. Wartet beim Start eine neue Fassung, wird sie zuerst übernommen und die Seite einmal neu geladen.
+ * Auf dem Entwicklungsserver (Port 8590) bleibt alles frisch. @returns {Promise<boolean>} true: Seite lädt gleich neu
+ */
+async function offline() {
+  if (!('serviceWorker' in navigator) || location.port === '8590') return false;
+  const sw = navigator.serviceWorker, melde = () => sw.register(new URL('../sw.js', import.meta.url)).then((r) => document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); }));
+  const r = await sw.getRegistration();
+  if (r?.waiting) {
+    const neu = new Promise((ok) => sw.addEventListener('controllerchange', () => ok(true), { once: true }));
+    r.waiting.postMessage('jetzt');
+    if (await Promise.race([neu, new Promise((ok) => setTimeout(() => ok(false), 2000))])) { location.reload(); return true; }
+  }
+  melde().catch((f) => console.warn('Kein Offline-Betrieb', f));
+  return false;
+}
+
+async function start() {
+  if (await offline().catch(() => false)) return;
+  navigator.storage?.persist?.().catch(() => {}); // Bitte an den Browser, die Daten nicht von sich aus zu löschen
+  const entwurf = await lies('profilEntwurf'), profil = await lies('profil');
+  if (entwurf) return onboarding(entwurf, profil);
+  if (profil) return heute(profil);
+  return onboarding(neuesProfil());
+}
+
+start().catch(fehlerAnzeige);

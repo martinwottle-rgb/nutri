@@ -1,0 +1,1812 @@
+[
+  {
+    "id": "kuerbis_linsen_curry",
+    "name": "Kürbis-Linsen-Curry mit Reis",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "indisch"
+    ],
+    "zeit": 35,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": true
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "kuerbis",
+        "garart": "duensten",
+        "min": 150,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "linsen_rot",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 90,
+        "max": 130,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "reis",
+        "garart": "kochen",
+        "min": 40,
+        "standard": 60,
+        "max": 100,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "petersilie",
+        "min": 0,
+        "standard": 5,
+        "max": 10,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "tofu",
+        "garart": "pfanne",
+        "min": 0,
+        "standard": 0,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "eiweiss",
+        "optional": true
+      }
+    ],
+    "varianten": [
+      {
+        "id": "kokos",
+        "name": "Mit Kokosmilch",
+        "komponenten": [
+          {
+            "zutat": "kokosmilch",
+            "garart": "kochen",
+            "min": 30,
+            "standard": 60,
+            "max": 100,
+            "schritt": 10,
+            "rolle": "sosse"
+          }
+        ]
+      },
+      {
+        "id": "tomate",
+        "name": "Mit passierten Tomaten",
+        "komponenten": [
+          {
+            "zutat": "tomaten_passiert",
+            "garart": "kochen",
+            "min": 80,
+            "standard": 120,
+            "max": 200,
+            "schritt": 20,
+            "rolle": "sosse"
+          }
+        ]
+      }
+    ],
+    "gewuerze": [
+      "currypulver",
+      "kreuzkuemmel"
+    ],
+    "schritte": [
+      "Reis nach Packungsanweisung garen.",
+      "Zwiebel und Knoblauch in Öl anschwitzen, {currypulver:Currypulver und }Kreuzkümmel kurz mitrösten.",
+      "Kürbiswürfel und Linsen dazugeben, mit {kokosmilch:Kokosmilch}{tomaten_passiert:passierten Tomaten} und Wasser aufgießen.",
+      "Zugedeckt 20 Minuten köcheln lassen, bis Kürbis und Linsen weich sind. Mit Salz abschmecken.{tofu: Tofuwürfel knusprig braten und zugeben.}",
+      "Mit Reis anrichten{petersilie: und mit Petersilie bestreuen}."
+    ]
+  },
+  {
+    "id": "linsenbolognese",
+    "name": "Linsenbolognese",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "italienisch"
+    ],
+    "zeit": 40,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": true
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "linsen",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 90,
+        "max": 150,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "nudeln",
+        "garart": "kochen",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "tomaten_passiert",
+        "garart": "kochen",
+        "min": 150,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "karotte",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "basilikum",
+        "min": 0,
+        "standard": 5,
+        "max": 5,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "sojaschnetzel",
+        "garart": "pfanne",
+        "min": 0,
+        "standard": 0,
+        "max": 50,
+        "schritt": 10,
+        "rolle": "eiweiss",
+        "optional": true
+      }
+    ],
+    "gewuerze": [
+      "oregano",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Nudeln in reichlich Salzwasser al dente kochen.",
+      "Zwiebel und Karotte in Olivenöl anschwitzen, Knoblauch kurz mitdünsten.{sojaschnetzel: Sojaschnetzel mit anrösten.}",
+      "Linsen, passierte Tomaten und Oregano zugeben, mit Wasser auffüllen und 30 Minuten köcheln lassen.",
+      "Mit Salz und Pfeffer abschmecken.",
+      "Mit den Nudeln mischen und {basilikum:mit Basilikum }servieren."
+    ]
+  },
+  {
+    "id": "kichererbsen_spinat_curry",
+    "name": "Kichererbsen-Spinat-Curry mit Reis",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "indisch"
+    ],
+    "zeit": 30,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "kichererbsen",
+        "min": 100,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "spinat",
+        "garart": "duensten",
+        "min": 100,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "tomaten_dose",
+        "garart": "kochen",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "reis",
+        "garart": "kochen",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "tofu",
+        "garart": "pfanne",
+        "min": 0,
+        "standard": 0,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "eiweiss",
+        "optional": true
+      }
+    ],
+    "gewuerze": [
+      "currypulver",
+      "kreuzkuemmel"
+    ],
+    "schritte": [
+      "Reis nach Packungsanweisung garen.",
+      "Zwiebel und Knoblauch in Öl anbraten, {currypulver:Currypulver und }Kreuzkümmel kurz mitrösten.",
+      "Abgetropfte Kichererbsen und Tomaten zugeben und 10 Minuten köcheln lassen.",
+      "{tofu:Tofuwürfel knusprig braten und zugeben.} Spinat unterrühren, bis er zusammenfällt. Mit Salz abschmecken und mit Reis servieren."
+    ]
+  },
+  {
+    "id": "ofengemuese_feta",
+    "name": "Ofengemüse{feta: mit Feta}{tofu: mit Tofu}",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "griechisch"
+    ],
+    "zeit": 45,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    }, "geraete": ["ofen"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "zucchini",
+        "garart": "ofen",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "paprika",
+        "garart": "ofen",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "aubergine",
+        "garart": "ofen",
+        "min": 100,
+        "standard": 200,
+        "max": 300,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "ofen",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "kichererbsen",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "varianten": [
+      {
+        "id": "feta",
+        "name": "Mit Feta",
+        "komponenten": [
+          {
+            "zutat": "feta",
+            "min": 40,
+            "standard": 80,
+            "max": 130,
+            "schritt": 10,
+            "rolle": "eiweiss"
+          }
+        ]
+      },
+      {
+        "id": "tofu",
+        "name": "Mit Tofu",
+        "komponenten": [
+          {
+            "zutat": "tofu",
+            "garart": "ofen",
+            "min": 100,
+            "standard": 150,
+            "max": 200,
+            "schritt": 25,
+            "rolle": "eiweiss"
+          }
+        ]
+      }
+    ],
+    "gewuerze": [
+      "oregano",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Ofen auf 200 Grad vorheizen.",
+      "Zucchini, Paprika, Aubergine und Zwiebel würfeln, mit Öl und Knoblauch mischen und salzen.",
+      "Auf einem Blech 25 Minuten garen, dann die Kichererbsen dazugeben.",
+      "{feta:Feta zerbröseln und obenauf verteilen.}{tofu:Tofu würfeln und obenauf verteilen.} Alles 10 Minuten überbacken.",
+      "Mit Oregano und Pfeffer würzen und heiß servieren."
+    ]
+  },
+  {
+    "id": "tofu_gemuese_pfanne",
+    "name": "Tofu-Gemüse-Pfanne mit Reis",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "asiatisch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "tofu",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "edamame",
+        "garart": "kochen",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "reis",
+        "garart": "kochen",
+        "min": 40,
+        "standard": 60,
+        "max": 100,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "paprika",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "brokkoli",
+        "garart": "duensten",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "sojasauce",
+        "min": 10,
+        "standard": 15,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "pfeffer"
+    ],
+    "schritte": [
+      "Reis und Edamame nach Packungsanweisung garen.",
+      "Tofu würfeln und in heißem Öl rundum knusprig braten, dann herausnehmen.",
+      "Zwiebel, Knoblauch, Paprika und Brokkoli in der Pfanne anbraten und mit etwas Wasser mitdünsten.",
+      "Tofu und Edamame zurück in die Pfanne geben, mit Sojasauce ablöschen und kurz mitgaren. Mit Salz abschmecken.",
+      "Mit Pfeffer würzen und mit dem Reis servieren."
+    ]
+  },
+  {
+    "id": "linseneintopf",
+    "name": "Linseneintopf",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 50,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": true
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "linsen",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 90,
+        "max": 150,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "kartoffel",
+        "garart": "kochen",
+        "min": 150,
+        "standard": 250,
+        "max": 350,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "karotte",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 120,
+        "max": 180,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knollensellerie",
+        "garart": "kochen",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "petersilie",
+        "min": 0,
+        "standard": 5,
+        "max": 10,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 2,
+        "standard": 2,
+        "max": 2,
+        "schritt": 1,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "tofu",
+        "garart": "pfanne",
+        "min": 0,
+        "standard": 0,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "eiweiss",
+        "optional": true
+      }
+    ],
+    "gewuerze": [
+      "gemuesebruehe",
+      "lorbeer",
+      "majoran"
+    ],
+    "schritte": [
+      "Zwiebel im Öl anschwitzen, Karotten und Sellerie würfeln und dazugeben.",
+      "Linsen, Kartoffelwürfel und Lorbeer mit Wasser{gemuesebruehe: und Gemüsebrühe} aufgießen und 30 Minuten köcheln lassen.",
+      "Mit Majoran und Salz abschmecken und den Lorbeer entfernen.{tofu: Tofuwürfel knusprig braten und zugeben.}",
+      "{petersilie:Mit Petersilie bestreuen und }heiß servieren."
+    ]
+  },
+  {
+    "id": "chili_sin_carne",
+    "name": "Chili sin Carne",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "mexikanisch"
+    ],
+    "zeit": 35,
+    "mealprep": {
+      "tage": 3,
+      "einfrieren": true
+    }, "geraete": ["herd"], "onepot": true,
+    "komponenten": [
+      {
+        "zutat": "kidneybohnen",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "tomaten_passiert",
+        "garart": "kochen",
+        "min": 150,
+        "standard": 250,
+        "max": 350,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "paprika",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "mais",
+        "min": 50,
+        "standard": 80,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "chili",
+      "kreuzkuemmel",
+      "paprika_geraeuchert"
+    ],
+    "schritte": [
+      "Zwiebel und Paprika in Öl anbraten, Knoblauch und Gewürze kurz mitrösten.{sojaschnetzel: Sojaschnetzel mit anrösten.}",
+      "{linsen_rot:Linsen, }passierte Tomaten und abgetropfte Kidneybohnen zugeben, mit Wasser aufgießen und 20 Minuten köcheln lassen.",
+      "Mais unterheben und weitere 5 Minuten köcheln lassen.",
+      "Mit Salz abschmecken."
+    ],
+    "varianten": [
+      {
+        "id": "linsen",
+        "name": "Mit Linsen",
+        "komponenten": [
+          {
+            "zutat": "linsen_rot",
+            "garart": "kochen",
+            "min": 40,
+            "standard": 60,
+            "max": 100,
+            "schritt": 10,
+            "rolle": "eiweiss"
+          }
+        ]
+      },
+      {
+        "id": "soja",
+        "name": "Mit Sojaschnetzeln",
+        "komponenten": [
+          {
+            "zutat": "sojaschnetzel",
+            "garart": "pfanne",
+            "min": 20,
+            "standard": 40,
+            "max": 80,
+            "schritt": 10,
+            "rolle": "eiweiss"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kaesenudeln_brokkoli",
+    "name": "Käsenudeln mit Brokkoli",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "nudeln",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 75,
+        "max": 110,
+        "schritt": 5,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "brokkoli",
+        "garart": "duensten",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "gouda",
+        "min": 40,
+        "standard": 50,
+        "max": 80,
+        "schritt": 10,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "milch",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "mehl",
+        "garart": "pfanne",
+        "min": 5,
+        "standard": 10,
+        "max": 15,
+        "schritt": 5,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "butter",
+        "min": 5,
+        "standard": 10,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "muskat",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Nudeln in Salzwasser bissfest kochen. Brokkoli in Röschen teilen und 5 Minuten mitdünsten.",
+      "Butter schmelzen, Mehl kurz anschwitzen und mit Milch unter Rühren aufgießen.",
+      "Gouda reiben, in der Soße schmelzen lassen und mit Muskat und Pfeffer würzen.",
+      "Nudeln und Brokkoli untermischen und sofort servieren."
+    ]
+  },
+  {
+    "id": "kartoffeln_quark_leinoel",
+    "name": "Kartoffeln{magerquark: mit Quark}{tofu: mit Tofu} und Leinöl",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 30,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "kartoffel",
+        "garart": "kochen",
+        "min": 300,
+        "standard": 400,
+        "max": 500,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "gurke",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "leinoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "schnittlauch",
+        "min": 0,
+        "standard": 5,
+        "max": 10,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "varianten": [
+      {
+        "id": "quark",
+        "name": "Mit Quark",
+        "komponenten": [
+          {
+            "zutat": "magerquark",
+            "min": 150,
+            "standard": 250,
+            "max": 350,
+            "schritt": 25,
+            "rolle": "eiweiss"
+          }
+        ]
+      },
+      {
+        "id": "tofu",
+        "name": "Mit Tofu",
+        "komponenten": [
+          {
+            "zutat": "tofu",
+            "garart": "pfanne",
+            "min": 100,
+            "standard": 200,
+            "max": 300,
+            "schritt": 25,
+            "rolle": "eiweiss"
+          }
+        ]
+      }
+    ],
+    "gewuerze": [
+      "pfeffer"
+    ],
+    "schritte": [
+      "Kartoffeln in der Schale weich kochen, abgießen und in Scheiben schneiden.",
+      "{magerquark:Quark verrühren}{tofu:Tofu würfeln und knusprig anbraten}.",
+      "Gurke würfeln, unterheben und alles mit Leinöl beträufeln. Mit Salz und Pfeffer abschmecken{schnittlauch: und mit Schnittlauch bestreuen}."
+    ]
+  },
+  {
+    "id": "gefuellte_paprika_bulgur",
+    "name": "Gefüllte Paprika mit Bulgur",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "orientalisch"
+    ],
+    "zeit": 60,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    }, "geraete": ["ofen", "herd"],
+    "komponenten": [
+      {
+        "zutat": "paprika",
+        "garart": "ofen",
+        "min": 150,
+        "standard": 300,
+        "max": 450,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "bulgur",
+        "garart": "kochen",
+        "min": 40,
+        "standard": 60,
+        "max": 100,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "linsen_dose",
+        "min": 80,
+        "standard": 120,
+        "max": 180,
+        "schritt": 20,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "tomaten_passiert",
+        "garart": "ofen",
+        "min": 60,
+        "standard": 100,
+        "max": 150,
+        "schritt": 10,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "petersilie",
+        "min": 0,
+        "standard": 5,
+        "max": 10,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "varianten": [
+      {
+        "id": "feta",
+        "name": "Mit Feta",
+        "komponenten": [
+          {
+            "zutat": "feta",
+            "min": 40,
+            "standard": 60,
+            "max": 100,
+            "schritt": 10,
+            "rolle": "eiweiss"
+          }
+        ]
+      },
+      {
+        "id": "tofu",
+        "name": "Mit Tofu",
+        "komponenten": [
+          {
+            "zutat": "tofu",
+            "min": 100,
+            "standard": 150,
+            "max": 200,
+            "schritt": 25,
+            "rolle": "eiweiss"
+          }
+        ]
+      }
+    ],
+    "gewuerze": [
+      "paprika_edelsuess",
+      "kreuzkuemmel",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Bulgur in Salzwasser garen und abgießen.",
+      "Paprika halbieren, entkernen und in eine Form setzen, den Boden mit passierten Tomaten bedecken.",
+      "Zwiebel und Knoblauch in Öl anbraten, mit Bulgur, Linsen und Gewürzen mischen und mit Salz würzen.",
+      "{feta:Feta zerbröseln und unter die Füllung heben.}{tofu:Tofu würfeln und unter die Füllung heben.} Anschließend alles in die Paprika füllen.",
+      "Paprika 30 Minuten im Ofen garen{petersilie: und mit Petersilie bestreuen}."
+    ]
+  },
+  {
+    "id": "champignon_risotto",
+    "name": "Champignon-Risotto",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "italienisch"
+    ],
+    "zeit": 35,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "risottoreis",
+        "garart": "kochen",
+        "min": 50,
+        "standard": 80,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "champignons",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "parmesan",
+        "min": 20,
+        "standard": 40,
+        "max": 60,
+        "schritt": 5,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "salz",
+        "min": 2,
+        "standard": 2,
+        "max": 2,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "gemuesebruehe",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Zwiebel in Olivenöl glasig dünsten, Risottoreis dazugeben und kurz mitrösten.",
+      "Nach und nach heißes Wasser{gemuesebruehe: mit Gemüsebrühe} aufgießen und unter Rühren etwa 20 Minuten garen.",
+      "Champignons in Scheiben in der Pfanne goldbraun braten und unterheben.",
+      "Parmesan fein reiben, unterrühren und mit Salz und Pfeffer abschmecken."
+    ]
+  },
+  {
+    "id": "gnocchi_tomate_mozzarella",
+    "name": "Gnocchi mit Tomate und Mozzarella",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "italienisch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 1,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "gnocchi",
+        "garart": "kochen",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 25,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "mozzarella_light",
+        "min": 125,
+        "standard": 125,
+        "max": 250,
+        "schritt": 125,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "tomaten_passiert",
+        "garart": "kochen",
+        "min": 60,
+        "standard": 120,
+        "max": 200,
+        "schritt": 20,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "basilikum",
+        "min": 0,
+        "standard": 5,
+        "max": 5,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "oregano",
+      "pfeffer"
+    ],
+    "schritte": [
+      "Gnocchi in Salzwasser garen, bis sie oben schwimmen, dann abgießen.",
+      "Zwiebel und Knoblauch in Olivenöl anbraten, passierte Tomaten, Oregano und Salz zugeben und 10 Minuten köcheln lassen.",
+      "Gnocchi in die Soße geben, Mozzarella in Stücke zupfen und daraufsetzen.",
+      "Mit Pfeffer würzen{basilikum: und mit Basilikum bestreuen}."
+    ]
+  },
+  {
+    "id": "kartoffel_gemuese_omelett",
+    "name": "Kartoffel-Gemüse-Omelett",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "deutsch"
+    ],
+    "zeit": 30,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "kartoffel",
+        "garart": "kochen",
+        "min": 150,
+        "standard": 250,
+        "max": 350,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "ei",
+        "garart": "pfanne",
+        "min": 165,
+        "standard": 220,
+        "max": 330,
+        "schritt": 55,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "milch",
+        "min": 25,
+        "standard": 50,
+        "max": 100,
+        "schritt": 25,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "paprika",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zucchini",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "schnittlauch",
+        "min": 0,
+        "standard": 5,
+        "max": 10,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "pfeffer"
+    ],
+    "schritte": [
+      "Kartoffeln in der Schale weich kochen, pellen und in Scheiben schneiden.",
+      "Zwiebel, Paprika und Zucchini in Öl anbraten, Kartoffeln dazugeben und kurz mitbraten.",
+      "Eier mit Milch verquirlen, mit Salz und Pfeffer würzen und über das Gemüse gießen.",
+      "Zugedeckt bei mittlerer Hitze stocken lassen{schnittlauch: und mit Schnittlauch bestreuen}."
+    ]
+  },
+  {
+    "id": "mexikanische_quinoa_bowl",
+    "name": "Mexikanische Quinoa-Bowl",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "mexikanisch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 0,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "quinoa",
+        "garart": "kochen",
+        "min": 50,
+        "standard": 60,
+        "max": 100,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "kidneybohnen",
+        "min": 100,
+        "standard": 175,
+        "max": 250,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "tomate",
+        "min": 100,
+        "standard": 150,
+        "max": 200,
+        "schritt": 50,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "mais",
+        "min": 50,
+        "standard": 80,
+        "max": 120,
+        "schritt": 10,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "avocado",
+        "min": 70,
+        "standard": 70,
+        "max": 140,
+        "schritt": 70,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "limettensaft",
+        "min": 5,
+        "standard": 10,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "kuerbiskerne",
+        "min": 0,
+        "standard": 10,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "tofu",
+        "garart": "pfanne",
+        "min": 0,
+        "standard": 0,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "eiweiss",
+        "optional": true
+      }
+    ],
+    "gewuerze": [
+      "kreuzkuemmel",
+      "chili",
+      "koriander_frisch"
+    ],
+    "schritte": [
+      "Quinoa in Wasser nach Packungsanweisung garen und abkühlen lassen.",
+      "Kidneybohnen abtropfen lassen, Mais und Tomatenwürfel mit der Quinoa mischen.{tofu: Tofuwürfel knusprig braten und zugeben.}",
+      "Avocado würfeln, mit Limettensaft und Olivenöl zugeben und vorsichtig untermischen.",
+      "Mit Kreuzkümmel, Chili{koriander_frisch:, Koriander} und Salz abschmecken{kuerbiskerne: und mit Kürbiskernen bestreuen}."
+    ]
+  },
+  {
+    "id": "erdnussnudeln_tofu",
+    "name": "Erdnussnudeln mit Tofu",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "asiatisch"
+    ],
+    "zeit": 25,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    }, "geraete": ["herd"],
+    "komponenten": [
+      {
+        "zutat": "nudeln",
+        "garart": "kochen",
+        "min": 40,
+        "standard": 60,
+        "max": 100,
+        "schritt": 10,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "tofu",
+        "garart": "pfanne",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "erdnussmus",
+        "min": 15,
+        "standard": 30,
+        "max": 45,
+        "schritt": 5,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "pak_choi",
+        "garart": "duensten",
+        "min": 100,
+        "standard": 150,
+        "max": 250,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "karotte",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 20,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "ingwer",
+        "min": 3,
+        "standard": 5,
+        "max": 10,
+        "schritt": 1,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "sojasauce",
+        "min": 10,
+        "standard": 15,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "rapsoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "fruehlingszwiebel",
+        "min": 0,
+        "standard": 15,
+        "max": 30,
+        "schritt": 15,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "sesam",
+        "min": 0,
+        "standard": 5,
+        "max": 10,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      }
+    ],
+    "gewuerze": [
+      "chili"
+    ],
+    "schritte": [
+      "Nudeln nach Packungsanweisung kochen und abgießen.",
+      "Tofu würfeln und in heißem Öl rundum knusprig braten, dann herausnehmen.",
+      "Karotten in Scheiben, Pak Choi, Knoblauch, Ingwer und Chili in die Pfanne geben und kurz mitdünsten.",
+      "Erdnussmus mit Sojasauce und etwas Wasser verrühren, zugeben, Tofu und Nudeln untermischen und salzen.",
+      "Heiß servieren{fruehlingszwiebel:, mit Frühlingszwiebeln bestreuen}{sesam: und mit Sesam bestreuen}."
+    ]
+  },
+  {
+    "id": "suesskartoffel_kichererbsen_tahin",
+    "name": "Süßkartoffel und Kichererbsen mit Tahin",
+    "mahlzeit": [
+      "mittag",
+      "abend"
+    ],
+    "kueche": [
+      "orientalisch"
+    ],
+    "zeit": 40,
+    "mealprep": {
+      "tage": 2,
+      "einfrieren": false
+    }, "geraete": ["ofen", "herd"],
+    "komponenten": [
+      {
+        "zutat": "suesskartoffel",
+        "garart": "ofen",
+        "min": 150,
+        "standard": 200,
+        "max": 300,
+        "schritt": 50,
+        "rolle": "beilage"
+      },
+      {
+        "zutat": "kichererbsen",
+        "min": 100,
+        "standard": 200,
+        "max": 300,
+        "schritt": 25,
+        "rolle": "eiweiss"
+      },
+      {
+        "zutat": "tahin",
+        "min": 15,
+        "standard": 20,
+        "max": 40,
+        "schritt": 5,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "spinat",
+        "garart": "duensten",
+        "min": 50,
+        "standard": 100,
+        "max": 150,
+        "schritt": 25,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "zwiebel",
+        "garart": "pfanne",
+        "min": 40,
+        "standard": 80,
+        "max": 120,
+        "schritt": 40,
+        "rolle": "gemuese"
+      },
+      {
+        "zutat": "knoblauch",
+        "min": 3,
+        "standard": 6,
+        "max": 9,
+        "schritt": 3,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "zitronensaft",
+        "min": 5,
+        "standard": 10,
+        "max": 20,
+        "schritt": 5,
+        "rolle": "sosse"
+      },
+      {
+        "zutat": "olivenoel",
+        "min": 4,
+        "standard": 8,
+        "max": 20,
+        "schritt": 2,
+        "rolle": "fett"
+      },
+      {
+        "zutat": "petersilie",
+        "min": 0,
+        "standard": 5,
+        "max": 10,
+        "schritt": 5,
+        "rolle": "topping",
+        "optional": true
+      },
+      {
+        "zutat": "salz",
+        "min": 1,
+        "standard": 1,
+        "max": 1,
+        "schritt": 1,
+        "rolle": "wuerze"
+      },
+      {
+        "zutat": "tofu",
+        "garart": "pfanne",
+        "min": 0,
+        "standard": 0,
+        "max": 200,
+        "schritt": 25,
+        "rolle": "eiweiss",
+        "optional": true
+      }
+    ],
+    "gewuerze": [
+      "kreuzkuemmel",
+      "paprika_geraeuchert"
+    ],
+    "schritte": [
+      "Ofen auf 200 Grad vorheizen, Süßkartoffeln würfeln und 25 Minuten backen.",
+      "Zwiebel und Knoblauch in Olivenöl anbraten, Spinat und abgetropfte Kichererbsen dazugeben und mitdünsten.",
+      "Tahin mit Zitronensaft und etwas Wasser glatt rühren.{tofu: Tofuwürfel knusprig braten.}",
+      "Mit Kreuzkümmel, geräuchertem Paprika und Salz würzen, mit Tahin{petersilie: und Petersilie} servieren."
+    ]
+  }
+]

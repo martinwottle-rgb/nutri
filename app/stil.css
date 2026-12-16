@@ -1,0 +1,669 @@
+/* Nutri App: Farben und Klassen. Aussehen nach entwuerfe/seiten.html und entwuerfe/varianten.html. */
+
+@font-face {
+  font-family: "Figtree";
+  src: url("schriften/figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+/* Drei Schriftgrößen für die ganze App: Titel und Hauptzahlen, Text, Beschriftung. Symbole zählen nicht dazu. */
+:root {
+  --gross: 28px;
+  --mittel: 17px;
+  --klein: 14px;
+  --gelb: #f6c324;
+  --bern: #dc9512;
+  --oliv: #5f5e10;
+  --viol: #8a4e9c;
+  --aub: #2a1530;
+  --creme: #fff8e6;
+  --z-herz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20C5 15 3 11.5 3 8.5 3 4 9 3 12 7.5 15 3 21 4 21 8.5c0 3-2 6.5-9 11.5z'/%3E%3C/svg%3E");
+  --z-kreuz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+  --z-haken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  --font: "Figtree", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--mittel);
+  line-height: 1.4;
+  color: #fff;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #5d3470;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Blütenverlauf: steht fest hinter dem Inhalt. Die Töne sind so tief, dass weiße Schrift überall lesbar bleibt. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(circle at 10% 22%, #a5680f 0%, transparent 48%),
+    radial-gradient(circle at 92% 42%, #8a4e9c 0%, transparent 52%),
+    radial-gradient(circle at 30% 98%, #a5680f 0%, transparent 50%), #6a3d7c;
+}
+
+/* Gelber Lichtschein oben rechts, scrollt mit dem Kopf weg */
+body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 190px;
+  height: 170px;
+  z-index: -1;
+  background: radial-gradient(circle 165px at 100% 0%, rgba(246, 195, 36, 0.95) 0%, rgba(246, 195, 36, 0) 100%);
+  pointer-events: none;
+}
+
+/* Inhalt: iPhone-Breite, ab 600 px zentriert und höchstens 430 px breit */
+#app {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 22px 20px 28px;
+}
+
+@media (min-width: 600px) {
+  #app {
+    padding-top: 48px;
+  }
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Rahmen des Onboardings */
+.ob {
+  display: flex;
+  flex-direction: column;
+}
+
+.ob-fortschritt {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+
+.ob-fuell {
+  height: 100%;
+  width: 0;
+  background: #fff;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.ob-titel {
+  font-size: var(--gross);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin-top: 18px;
+  text-shadow: 0 1px 12px rgba(42, 21, 48, 0.3);
+}
+
+.ob-titel:focus {
+  outline: none;
+}
+
+.ob-inhalt {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.ob-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ob-label {
+  font-size: var(--mittel);
+  font-weight: 600;
+}
+
+.ob-hinweis {
+  font-size: var(--klein);
+  line-height: 1.4;
+  background: rgba(42, 21, 48, 0.3);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.ob-fuss {
+  font-size: var(--klein);
+  line-height: 1.4;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+.ob-fehler {
+  font-size: var(--mittel);
+  line-height: 1.4;
+  background: rgba(42, 21, 48, 0.55);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-top: 4px;
+}
+
+.ob-knoepfe {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.ob-weiter {
+  flex: 1;
+  min-height: 52px;
+  background: #fff;
+  color: var(--aub);
+  border: 0;
+  border-radius: 16px;
+  font-size: var(--mittel);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ob-weiter:disabled {
+  opacity: 0.6;
+}
+
+.ob-zurueck {
+  min-width: 96px;
+  min-height: 52px;
+  background: rgba(42, 21, 48, 0.24);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 16px;
+  font-size: var(--mittel);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ob-felder {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ob-zeile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.ob-zeile-name {
+  font-size: var(--mittel);
+  font-weight: 600;
+}
+
+/* Glasfelder zum Eintippen */
+.feld {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  background: rgba(42, 21, 48, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  cursor: text;
+}
+
+.feld:focus-within {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.feld-name {
+  font-size: var(--mittel);
+  font-weight: 600;
+}
+
+.feld input {
+  flex: 1;
+  min-width: 0;
+  max-width: 9rem;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #fff;
+  font-size: var(--mittel);
+  font-weight: 700;
+  text-align: right;
+}
+
+.feld input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Einfachauswahl (bauteile.js auswahl) */
+.auswahl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auswahl.seg {
+  flex-direction: row;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 14px;
+  background: rgba(42, 21, 48, 0.24);
+}
+
+.auswahl-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(42, 21, 48, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  font-size: var(--mittel);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.auswahl.seg .auswahl-opt {
+  flex: 1;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  opacity: 1;
+}
+
+.auswahl-opt.an {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--aub);
+  opacity: 1;
+}
+
+.auswahl.seg .auswahl-opt.an {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--aub);
+  opacity: 1;
+  box-shadow: 0 2px 6px rgba(42, 21, 48, 0.12);
+}
+
+.auswahl-symbol {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.auswahl-text {
+  white-space: pre-line;
+}
+
+/* Ziel: Kacheln mit Symbol */
+.ziel-kacheln {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.ziel-kacheln .auswahl-opt {
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 84px;
+  padding: 9px 6px;
+  font-size: var(--klein);
+  text-align: center;
+}
+
+.ziel-kacheln .auswahl-opt:last-child {
+  grid-column: span 2;
+}
+
+.ziel-kacheln .auswahl-opt.an {
+  background: rgba(246, 195, 36, 0.85);
+  color: var(--aub);
+}
+
+.ziel-kacheln .auswahl-symbol {
+  font-size: 22px;
+}
+
+/* Tempi und Stufen: Name links, eine Angabe rechts */
+.tempo-liste .auswahl-opt {
+  min-height: 52px;
+  font-size: var(--mittel);
+}
+
+.auswahl-rechts {
+  margin-left: auto;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Zähler */
+.zaehler {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px;
+  border-radius: 16px;
+  background: rgba(42, 21, 48, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.zaehler-knopf {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--aub);
+  font-size: var(--gross);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.zaehler-knopf[aria-disabled="true"] {
+  opacity: 0.4;
+}
+
+.zaehler-wert {
+  min-width: 2.5rem;
+  text-align: center;
+  font-size: var(--mittel);
+  font-weight: 700;
+}
+
+/* Schalter */
+.schalter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: rgba(42, 21, 48, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  font-size: var(--mittel);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.schalter-bahn {
+  position: relative;
+  flex: none;
+  width: 51px;
+  height: 31px;
+  border-radius: 16px;
+  background: rgba(42, 21, 48, 0.35);
+  transition: background 0.2s ease;
+}
+
+.schalter-regler {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(42, 21, 48, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.schalter[aria-checked="true"] .schalter-bahn {
+  background: var(--gelb);
+}
+
+.schalter[aria-checked="true"] .schalter-regler {
+  transform: translateX(20px);
+}
+
+/* Dicker Balken: Füllung Gelb nach Bernstein, Text auf gefülltem und leerem Teil lesbar */
+.dick {
+  position: relative;
+  height: 52px;
+  border-radius: 16px;
+  background: rgba(255, 248, 230, 0.72);
+  overflow: hidden;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dick-fuell {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(90deg, #f6c324, #dc9512);
+  border-radius: 0 6px 6px 0;
+  pointer-events: none;
+}
+
+.dick-l {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  color: var(--aub);
+  font-size: var(--mittel);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.dick-wert {
+  font-weight: 700;
+}
+
+.dick:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Kacheln (wie in entwuerfe/varianten.html) */
+.kachel {
+  position: relative;
+  color: #fff;
+  min-height: 44px;
+  border-radius: 16px;
+  padding: 9px 4px 7px;
+  text-align: center;
+  font-size: var(--mittel);
+  background: rgba(42, 21, 48, 0.24);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.12s;
+}
+
+.kachel:active {
+  transform: scale(0.95);
+}
+
+.kachel span {
+  display: block;
+  font-size: var(--klein);
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+.kachel[aria-pressed] {
+  font-family: inherit;
+}
+
+.kachel.mag {
+  background: rgba(246, 195, 36, 0.82);
+  color: var(--aub);
+  border-color: rgba(255, 240, 180, 0.9);
+}
+
+.kachel.weg {
+  background: rgba(42, 21, 48, 0.55);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.kachel.weg span {
+  text-decoration: line-through;
+}
+
+/* Plan und Heute */
+.plan-kcal {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.plan-zahl {
+  font-size: var(--gross);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.plan-einheit {
+  font-size: var(--mittel);
+  font-weight: 600;
+}
+
+.plan-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.plan-zeile {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(42, 21, 48, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-size: var(--mittel);
+}
+
+.plan-name {
+  font-weight: 600;
+}
+
+.plan-wert {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  text-align: right;
+}
+
+.heute .plan-kcal {
+  margin: 18px 0 14px;
+}
+
+.heute .ob-weiter {
+  flex: none;
+  width: 100%;
+  margin-top: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-fuell,
+  .dick-fuell,
+  .schalter-bahn,
+  .schalter-regler,
+  .kachel {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .feld,
+  .kachel,
+  .zaehler,
+  .schalter,
+  .auswahl-opt,
+  .auswahl.seg,
+  .plan-zeile,
+  .dick {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .feld,
+  .kachel,
+  .zaehler,
+  .schalter,
+  .auswahl-opt,
+  .auswahl.seg,
+  .plan-zeile {
+    background: rgba(70, 40, 80, 0.9);
+  }
+
+  .ob-hinweis,
+  .ob-fehler {
+    background: rgba(42, 21, 48, 0.9);
+  }
+
+  .auswahl-opt.an,
+  .auswahl.seg .auswahl-opt.an {
+    background: #fff;
+  }
+}
+
+/* Eigene Symbole: Größe folgt der Schriftgröße (bilder.js) */
+.bild { display: block; flex: none; width: 1em; height: 1em; margin: 0 auto; filter: drop-shadow(0 1px 1.5px rgba(42, 21, 48, 0.25)); }
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--z-kreuz) center / contain no-repeat; mask: var(--z-kreuz) center / contain no-repeat; cursor: pointer; }
+.zeichen { flex: none; width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.28em; }
+/* Auf Violett: cremefarbene Fläche, damit violette Motive sichtbar bleiben */
+body:not(.haupt) .bild { box-sizing: content-box; padding: 6px; border-radius: 50%; background: var(--creme); }
