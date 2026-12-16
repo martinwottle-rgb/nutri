@@ -3,22 +3,24 @@
 .d-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .d-kopf .leise { font-size: var(--klein); }
 .d-reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.d-gross { margin: 0; font-size: var(--gross); font-weight: 750; letter-spacing: -0.02em; line-height: 1.15; }
+.d-gross { margin: 0; font-size: var(--gross); font-weight: 620; letter-spacing: -0.02em; line-height: 1.15; }
 .d-text { margin: 0; font-size: var(--mittel); line-height: 1.4; }
-.d-liste { list-style: none; margin: 0; padding: 4px 8px 4px 16px; border-radius: 20px; background: var(--karte); }
+.d-liste { list-style: none; margin: 0; padding: 0; }
 .d-zeile { display: flex; align-items: center; gap: 12px; min-height: 52px; font-size: var(--mittel); }
 li + li > .wisch { border-top: 1px solid var(--linie); }
 .d-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.d-auf, .d-ab { width: 28px; text-align: center; font-size: 20px; font-weight: 750; }
+.d-auf, .d-ab { width: 28px; text-align: center; font-size: 20px; font-weight: 620; }
 .d-auf { color: var(--r-eiweiss); }
 .d-ab { color: var(--r-rest); }
 .d-weg { width: 44px; height: 44px; font-size: 15px; }
-.d-titel { margin: 8px 0 0; font-size: var(--mittel); font-weight: 750; }
+.d-titel { margin: 8px 0 0; font-size: var(--mittel); font-weight: 620; }
 .d-leer { margin: 24px 0; text-align: center; font-size: var(--mittel); }
-.d-erst { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
-.d-erst .ob-zurueck { padding: 0 20px; }
+.d-erst { display: flex; flex-direction: column; gap: 8px; align-items: center; color: inherit; }
+
 .d-erst[hidden] { display: none; }
 
 .d-quelle { display: flex; flex-direction: column; gap: 2px; }
 .d-quelle p { margin: 0; }
-.d-link { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; color: var(--fokus); font-weight: 650; }
+.d-link { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; color: var(--fokus); font-weight: 600; }
+
+.d-laden { min-height: 44px; padding: 0 16px; border: 0; background: none; color: inherit; font-size: var(--mittel); cursor: pointer; }

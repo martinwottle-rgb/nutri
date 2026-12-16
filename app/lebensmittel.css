@@ -28,24 +28,7 @@
   font-size: var(--mittel);
 }
 
-.l-zeile {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  min-height: 56px;
-  padding: 10px 14px;
-  border: 0;
-  border-radius: 16px;
-  background: var(--flaeche);
-  color: var(--text);
-  font-size: var(--mittel);
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-  transition: transform 160ms var(--feder);
-}
+.l-zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--linie); background: none; color: var(--text); font-size: var(--mittel); text-align: left; cursor: pointer; }
 
 .l-zeile:active {
   transform: scale(0.98);

@@ -1,5 +1,6 @@
 // Blatt „Neues Gericht“ und Liste der eigenen Gerichte (SPEC-5, Auftrag C).
 // Gezeichnet wird nur mit document.createElement und textContent.
+import { teller } from './fotos.js';
 import { zeichen } from './bilder.js';
 import { dickerBalken, schalter, zaehler } from './bauteile.js';
 import { umbau, zeig } from './wachsen.js';
@@ -388,7 +389,7 @@ export function baueGerichteListe(z) {
     const b = baue('button', 'w-person g-eintrag');
     b.type = 'button';
     b.dataset.fokus = `gericht:${g.id}`;
-    b.append(baue('span', 'g-zname', g.name), baue('span', 'g-kcal leise', `${zahl(g.kcal)}${NBSP}kcal`));
+    b.append(teller({ id: g.id, titel: g.name, hauptzutaten: g.haupt }), baue('span', 'g-zname', g.name), baue('span', 'g-kcal leise', `${zahl(g.kcal)}${NBSP}kcal`));
     b.addEventListener('click', () => oeffneGericht(z, g.id));
     return b;
   }));

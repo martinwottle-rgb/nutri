@@ -1,167 +1,27 @@
-// Onboarding Seite 3: „Was isst du gern?“ (SPEC-2).
-// Oben die Regeln als reine, exportierte Funktionen (ohne DOM), unten das Zeichnen.
-import { motiv, zeichen } from '../bilder.js';
-import { auswahl } from '../bauteile.js';
+// Küchen und „Was isst du?“. Oben die Regeln ohne DOM, unten das Zeichnen.
+import { zeichen } from '../bilder.js';
+import { bildEl } from '../fotos.js';
+import { el, klapp } from '../rad.js';
 
 /** Längstes Freitext-Stück in Zeichen. */
 export const MAX_EINTRAG = 40;
+export const MAX_KUECHEN = 3;
+export const FORMEN = [['alles', 'Alles'], ['flexi', 'Flexitarisch'], ['pesce', 'Mit Fisch'], ['vegetarisch', 'Vegetarisch'], ['vegan', 'Vegan']].map(([id, text]) => ({ id, text }));
+const KUECHEN = [['deutsch', 'Deutsch', 'gulasch'], ['italienisch', 'Italienisch', 'nudeln'], ['mediterran', 'Mediterran', 'filet'], ['asiatisch', 'Asiatisch', 'asiafleisch'], ['indisch', 'Indisch', 'huhncurry'], ['mexikanisch', 'Mexikanisch', 'wrap'], ['orientalisch', 'Orientalisch', 'hummus'], ['griechisch', 'Griechisch', 'griechisch'], ['amerikanisch', 'Amerikanisch', 'burger']];
 
-export const HINWEIS_UNVERTRAEGLICH = 'Das hast du unten als Unverträglichkeit eingetragen.';
-
-export const FORMEN = [
-  { id: 'alles', text: 'Alles' },
-  { id: 'flexi', text: 'Flexi' },
-  { id: 'pesce', text: 'Fisch' },
-  { id: 'vegetarisch', text: 'Vegetar.' },
-  { id: 'vegan', text: 'Vegan' },
-];
-
-export const KUECHEN = [
-  { id: 'deutsch', text: 'Deutsch', symbol: 'brezel' },
-  { id: 'italienisch', text: 'Italienisch', symbol: 'pizza' },
-  { id: 'mediterran', text: 'Mediterran', symbol: 'olive' },
-  { id: 'asiatisch', text: 'Asiatisch', symbol: 'reisnudeln' },
-  { id: 'indisch', text: 'Indisch', symbol: 'curry' },
-  { id: 'mexikanisch', text: 'Mexikanisch', symbol: 'taco' },
-  { id: 'orientalisch', text: 'Orientalisch', symbol: 'falafel' },
-  { id: 'griechisch', text: 'Griechisch', symbol: 'salat' },
-  { id: 'amerikanisch', text: 'Amerikanisch', symbol: 'burger' },
-];
-
-export const ZUTATEN = [
-  { id: 'haehnchen', text: 'Hähnchen', symbol: 'gefluegel' },
-  { id: 'rind', text: 'Rind', symbol: 'fleisch' },
-  { id: 'fisch_gern', text: 'Fisch', symbol: 'fisch' },
-  { id: 'eier', text: 'Eier', symbol: 'ei' },
-  { id: 'kaese', text: 'Käse', symbol: 'kaese' },
-  { id: 'huelsenfruechte', text: 'Hülsenfrüchte', symbol: 'bohne' },
-  { id: 'kartoffeln', text: 'Kartoffeln', symbol: 'kartoffel' },
-  { id: 'pasta', text: 'Pasta', symbol: 'nudeln' },
-  { id: 'reis', text: 'Reis', symbol: 'reis' },
-  { id: 'haferflocken', text: 'Haferflocken', symbol: 'hafer' },
-  { id: 'gemuese', text: 'Gemüse', symbol: 'brokkoli' },
-  { id: 'obst', text: 'Obst', symbol: 'apfel' },
-];
-
-export const UNVERTRAEGLICH = [
-  { id: 'laktose', text: 'Laktose', symbol: 'milch' },
-  { id: 'gluten', text: 'Gluten', symbol: 'aehre' },
-  { id: 'nuesse', text: 'Nüsse', symbol: 'nuss' },
-  { id: 'erdnuss', text: 'Erdnuss', symbol: 'erdnuss' },
-  { id: 'ei', text: 'Ei', symbol: 'ei' },
-  { id: 'soja', text: 'Soja', symbol: 'schote' },
-  { id: 'fisch_allergie', text: 'Fisch', symbol: 'fisch' },
-  { id: 'krebstiere', text: 'Krebstiere', symbol: 'garnele' },
-  { id: 'sellerie', text: 'Sellerie', symbol: 'ruebe' },
-];
-
-export const MAG_NICHT = [
-  { id: 'schwein', text: 'Schwein', symbol: 'schinken' },
-  { id: 'rind_nicht', text: 'Rind', symbol: 'fleisch' },
-  { id: 'fisch', text: 'Fisch', symbol: 'fisch' },
-  { id: 'meeresfruechte', text: 'Meeresfrüchte', symbol: 'garnele' },
-  { id: 'innereien', text: 'Innereien', symbol: 'herz' },
-  { id: 'spinat', text: 'Spinat', symbol: 'blatt' },
-  { id: 'pilze', text: 'Pilze', symbol: 'pilz' },
-  { id: 'koriander', text: 'Koriander', symbol: 'kraut' },
-  { id: 'oliven', text: 'Oliven', symbol: 'olive' },
-  { id: 'rosenkohl', text: 'Rosenkohl', symbol: 'brokkoli' },
-  { id: 'rote_bete', text: 'Rote Bete', symbol: 'ruebe' },
-  { id: 'zwiebeln', text: 'Zwiebeln', symbol: 'zwiebel' },
-];
-
-/** Zutaten, die je Ernährungsform ausgeblendet und aus „gern“ entfernt werden. */
-export const FORM_AUSBLENDUNG = {
-  alles: [],
-  flexi: [],
-  pesce: ['haehnchen', 'rind'],
-  vegetarisch: ['haehnchen', 'rind', 'fisch_gern'],
-  vegan: ['haehnchen', 'rind', 'fisch_gern', 'eier', 'kaese'],
-};
-
-/**
- * Streichung (Feld, Id) → Gegenstück in „gern“, das dabei entfernt wird.
- * Gilt nur beim Hinzufügen der Streichung.
- */
-const GEGENSTUECK_STREICHUNG = {
-  nichtMag: { rind_nicht: 'rind', fisch: 'fisch_gern' },
-  nichtVertragen: { fisch_allergie: 'fisch_gern', ei: 'eier' },
-};
-
-/**
- * „Mag ich“ (Id in gern) → Gegenstück in den Streichlisten.
- * `entfernt`: wird aus nichtMag entfernt. `sperrt`: Unverträglichkeit, die das Hinzufügen blockiert.
- */
-const GEGENSTUECK_GERN = {
-  rind: { entfernt: 'rind_nicht' },
-  fisch_gern: { entfernt: 'fisch', sperrt: 'fisch_allergie' },
-  eier: { sperrt: 'ei' },
-};
-
-/**
- * Zutaten-Ids, die bei der Ernährungsform ausgeblendet sind.
- * @param {string} form
- * @returns {string[]}
- */
-export function ausgeblendeteZutaten(form) {
-  return FORM_AUSBLENDUNG[form] ? [...FORM_AUSBLENDUNG[form]] : [];
-}
-
-/**
- * Entfernt aus „gern“ alles, was die Ernährungsform ausschließt. Gibt eine neue Liste zurück.
- * @param {string[]} gern
- * @param {string} form
- * @returns {string[]}
- */
-export function gernNachForm(gern, form) {
-  const aus = ausgeblendeteZutaten(form);
-  return gern.filter((id) => !aus.includes(id));
-}
-
-/**
- * Tipp auf eine Kachel im Abschnitt „gern“ (Küchen und Zutaten).
- * Eine gesetzte Unverträglichkeit blockiert das Hinzufügen; das Entfernen ist immer möglich.
- * @param {{gern: string[], nichtMag: string[], nichtVertragen: string[]}} zustand
- * @param {string} id
- * @returns {{gern: string[], nichtMag: string[], nichtVertragen: string[], hinweis: string|null}}
- */
-export function tippeGern(zustand, id) {
-  const { gern, nichtMag, nichtVertragen } = zustand;
-  if (gern.includes(id)) {
-    return { gern: gern.filter((x) => x !== id), nichtMag, nichtVertragen, hinweis: null };
-  }
-  const regel = GEGENSTUECK_GERN[id] || {};
-  if (regel.sperrt && nichtVertragen.includes(regel.sperrt)) {
-    return { gern, nichtMag, nichtVertragen, hinweis: HINWEIS_UNVERTRAEGLICH };
-  }
-  return {
-    gern: [...gern, id],
-    nichtMag: regel.entfernt ? nichtMag.filter((x) => x !== regel.entfernt) : nichtMag,
-    nichtVertragen,
-    hinweis: null,
-  };
-}
-
-/**
- * Tipp auf eine Streich-Kachel („nichtMag“ oder „nichtVertragen“). Tippen schaltet um.
- * Beim Hinzufügen fliegt das Gegenstück aus „gern“.
- * @param {{gern: string[], nichtMag: string[], nichtVertragen: string[]}} zustand
- * @param {'nichtMag'|'nichtVertragen'} feld
- * @param {string} id
- * @returns {{gern: string[], nichtMag: string[], nichtVertragen: string[]}}
- */
-export function tippeStreichung(zustand, feld, id) {
-  const neu = { gern: zustand.gern, nichtMag: zustand.nichtMag, nichtVertragen: zustand.nichtVertragen };
-  const liste = zustand[feld];
-  if (liste.includes(id)) {
-    neu[feld] = liste.filter((x) => x !== id);
-    return neu;
-  }
-  neu[feld] = [...liste, id];
-  const gegen = GEGENSTUECK_STREICHUNG[feld][id];
-  if (gegen) neu.gern = zustand.gern.filter((x) => x !== gegen);
-  return neu;
-}
+// Ausschlüsse: Name, Felder im Profil. Ein Name kann mehrere Einträge setzen, dann fällt beides weg.
+const V = 'nichtVertragen', M = 'nichtMag';
+const OHNE = [['Laktose', [[V, 'laktose']]], ['Gluten', [[V, 'gluten']]], ['Nüsse', [[V, 'nuesse']]], ['Ei', [[V, 'ei']]], ['Soja', [[V, 'soja']]], ['Fisch', [[V, 'fisch_allergie'], [M, 'fisch']]], ['Meeresfrüchte', [[V, 'krebstiere'], [M, 'meeresfruechte']]], ['Schwein', [[M, 'schwein']]], ['Pilze', [[M, 'pilze']]], ['Koriander', [[M, 'koriander']]], ['Oliven', [[M, 'oliven']]]];
+// Erkennt die Eingabe unter „Andere“ und erscheint dann als eigener Chip
+const WEITERE = [['Erdnüsse', [[V, 'erdnuss']]], ['Sellerie', [[V, 'sellerie']]], ['Milch', [[V, 'milch']]], ['Sesam', [[V, 'sesam']]], ['Senf', [[V, 'senf']]], ['Honig', [[M, 'honig']]], ['Rind', [[M, 'rind_nicht']]], ['Geflügel', [[M, 'gefluegel']]], ['Innereien', [[M, 'innereien']]], ['Spinat', [[M, 'spinat']]], ['Rosenkohl', [[M, 'rosenkohl']]], ['Rote Bete', [[M, 'rote_bete']]], ['Zwiebeln', [[M, 'zwiebeln']]]];
+const AUCH = { weizen: 'Gluten', nuss: 'Nüsse', eier: 'Ei', huhnerei: 'Ei', garnelen: 'Meeresfrüchte', krebstiere: 'Meeresfrüchte', krabben: 'Meeresfrüchte', muscheln: 'Meeresfrüchte', champignons: 'Pilze', pilz: 'Pilze', olive: 'Oliven', schweinefleisch: 'Schwein', rindfleisch: 'Rind', erdnuss: 'Erdnüsse', zwiebel: 'Zwiebeln', milcheiweiss: 'Milch', kuhmilch: 'Milch', milchprodukte: 'Milch', sojabohnen: 'Soja', lactose: 'Laktose' };
+const flach = (s) => s.toLocaleLowerCase('de-DE').normalize('NFD').replace(/\p{M}/gu, '').replace(/ß/g, 'ss').trim();
+const ALLE = [...OHNE, ...WEITERE];
+/** Eingetippter Name → bekannter Ausschluss [Name, Felder] oder null */
+export const bekannt = (text) => { const t = flach(text), n = (Object.hasOwn(AUCH, t) ? AUCH[t] : null) ?? ALLE.find(([x]) => flach(x) === t)?.[0]; return n ? ALLE.find(([x]) => x === n) : null; };
+const gesetzt = (p, [, felder]) => felder.some(([f, id]) => (p[f] || []).includes(id));
+/** Setzt oder löst einen Ausschluss mit allen seinen Einträgen */
+export function setzeOhne(p, felder, an) { for (const [f, id] of felder) p[f] = an ? [...new Set([...(p[f] || []), id])] : (p[f] || []).filter((x) => x !== id); }
 
 /**
  * Zerlegt Freitext: Trennung an Kommas, Leerraum kürzen, je Eintrag höchstens MAX_EINTRAG Zeichen, leere Teile fallen weg.
@@ -203,162 +63,57 @@ export function entferneFreitext(nichtFrei, eintrag) {
   return nichtFrei.filter((x) => x !== eintrag);
 }
 
-/**
- * Fehler dieser Seite: keiner.
- * @returns {null}
- */
-export function vorliebenFehler() {
-  return null;
+function chip(text, an, klick) { const b = el('button', 'a-chip', text); b.type = 'button'; b.setAttribute('aria-pressed', String(an)); b.addEventListener('click', () => klick(b)); return b; }
+
+/** Ernährungsform als Chips, genau eine. */
+export function baueFormen(p, geaendert) {
+  const box = el('div', 'a-chips'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Ernährungsform');
+  for (const f of FORMEN) box.append(chip(f.text, p.form === f.id, (b) => { p.form = f.id; for (const x of box.children) x.setAttribute('aria-pressed', String(x === b)); geaendert(); }));
+  return box;
 }
 
-function el(tag, klasse, text) {
-  const e = document.createElement(tag);
-  if (klasse) e.className = klasse;
-  if (text != null) e.append(text);
-  return e;
+/** Ausschlüsse als Chips. „Andere“ klappt darunter ein Feld zum Eintippen auf, jeder Eintrag wird ein Chip. */
+export function baueOhne(p, geaendert) {
+  p.nichtFrei ??= [];
+  const box = el('div', 'a-chips'), feld = el('input'), dazu = el('button', 'rund', zeichen('plus')), form = el('form', 'feld ob-andere', feld, dazu), fach = klapp(form), da = new Map();
+  Object.assign(feld, { type: 'text', autocomplete: 'off', maxLength: 120, enterKeyHint: 'done', placeholder: 'z. B. Rosenkohl' }); feld.setAttribute('aria-label', 'Andere Zutat'); dazu.type = 'submit'; dazu.setAttribute('aria-label', 'Hinzufügen');
+  const andere = chip('Andere', false, () => { const auf = !fach.classList.contains('auf'); fach.zeig(auf); andere.setAttribute('aria-expanded', String(auf)); if (auf) { feld.focus({ preventScroll: true }); setTimeout(() => fach.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 300); } else feld.blur(); });
+  andere.removeAttribute('aria-pressed'); andere.setAttribute('aria-expanded', 'false');
+  const zeichne = () => {
+    const liste = [...OHNE.map((e) => ({ name: e[0], an: gesetzt(p, e), setze: (an) => setzeOhne(p, e[1], an) })), ...WEITERE.filter((e) => gesetzt(p, e)).map((e) => ({ name: e[0], an: true, setze: () => setzeOhne(p, e[1], false) })), ...p.nichtFrei.map((x) => ({ name: x, an: true, setze: () => { p.nichtFrei = entferneFreitext(p.nichtFrei, x); } }))];
+    const alt = da.size > 0, bleibt = new Set(liste.map((x) => x.name));
+    for (const [n, b] of da) if (!bleibt.has(n)) { b.remove(); da.delete(n); }
+    for (const x of liste) {
+      let b = da.get(x.name);
+      if (!b) { const neu = chip(x.name, x.an, () => neu.tippe()); b = neu; da.set(x.name, b); box.insertBefore(b, andere.parentElement === box ? andere : null); if (alt) b.animate([{ scale: '0.6', opacity: 0 }, { scale: '1', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)' }); }
+      b.setAttribute('aria-pressed', String(x.an)); b.tippe = () => { x.setze(!x.an); zeichne(); geaendert(); };
+    }
+    if (!andere.parentElement) box.append(andere);
+  };
+  const nimm = () => { if (!feld.value.trim()) return; const frei = []; for (const t of zerlegeFreitext(feld.value)) { const e = bekannt(t); if (e) setzeOhne(p, e[1], true); else frei.push(t); } p.nichtFrei = fuegeFreitextHinzu(p.nichtFrei, frei.join(',')); feld.value = ''; zeichne(); geaendert(); };
+  form.addEventListener('submit', (e) => { e.preventDefault(); nimm(); feld.focus({ preventScroll: true }); });
+  // Wer tippt und gleich weitergeht, verliert nichts
+  feld.addEventListener('blur', nimm);
+  zeichne(); return el('div', 'ob-gruppe', box, fach);
 }
+
+export const kuechen = {
+  id: 'kuechen', titel: 'Welche Küchen magst du?', grund: '#efe6d3',
+  baue(p, geaendert) {
+    p.gern = p.gern.filter((x) => KUECHEN.some((k) => k[0] === x)).slice(0, MAX_KUECHEN);
+    const nr = el('span', 'ob-zahl'), gitter = el('div', 'ob-kuechen');
+    const male = () => { nr.textContent = `${p.gern.length} von ${MAX_KUECHEN}`; gitter.classList.toggle('voll', p.gern.length >= MAX_KUECHEN); for (const b of gitter.children) b.setAttribute('aria-pressed', String(p.gern.includes(b.dataset.k))); };
+    for (const [id, name, bild] of KUECHEN) {
+      const b = el('button', 'ob-kueche', el('span', 'teller', bildEl(bild, true), el('span', 'ob-haken', zeichen('haken'))), name); b.type = 'button'; b.dataset.k = id;
+      b.addEventListener('click', () => { if (p.gern.includes(id)) p.gern = p.gern.filter((x) => x !== id); else if (p.gern.length < MAX_KUECHEN) p.gern = [...p.gern, id]; else return; male(); geaendert(); }); gitter.append(b);
+    }
+    male(); return [el('p', 'ob-stand', `Wähle bis zu ${MAX_KUECHEN}`, nr), gitter];
+  },
+  fehler: () => null,
+};
 
 export default {
-  id: 'vorlieben',
-  titel: 'Was isst du gern?',
-
-  zeige(elRoot, profil, geaendert) {
-    elRoot.replaceChildren();
-
-    /** @type {{btn: HTMLButtonElement, id: string, feld: 'gern'|'nichtMag'|'nichtVertragen', zutat: boolean}[]} */
-    const kacheln = [];
-    let hinweisText = '';
-    const hinweis = el('p', 'vl-hinweis', '');
-    hinweis.setAttribute('role', 'status');
-    hinweis.hidden = true;
-
-    function kachel(eintrag, feld, zutat, klasse) {
-      const btn = el('button', `kachel vl-kachel ${klasse}`);
-      btn.type = 'button';
-      btn.setAttribute('aria-pressed', 'false');
-      btn.append(el('span', 'vl-sym', motiv(eintrag.symbol)), el('span', 'vl-name', eintrag.text));
-      btn.querySelector('.vl-sym').setAttribute('aria-hidden', 'true');
-      btn.addEventListener('click', () => tippe({ id: eintrag.id, feld, zutat }));
-      kacheln.push({ btn, id: eintrag.id, feld, zutat });
-      return btn;
-    }
-
-    function tippe(k) {
-      if (k.feld === 'gern') {
-        const r = tippeGern(profil, k.id);
-        profil.gern = r.gern;
-        profil.nichtMag = r.nichtMag;
-        profil.nichtVertragen = r.nichtVertragen;
-        hinweisText = r.hinweis || '';
-      } else {
-        const r = tippeStreichung(profil, k.feld, k.id);
-        profil.gern = r.gern;
-        profil.nichtMag = r.nichtMag;
-        profil.nichtVertragen = r.nichtVertragen;
-        hinweisText = '';
-      }
-      aktualisiere();
-      geaendert();
-    }
-
-    const freiFeld = el('input', 'vl-eingabe');
-    freiFeld.type = 'text';
-    freiFeld.id = 'vl-frei';
-    freiFeld.autocomplete = 'off';
-    freiFeld.enterKeyHint = 'done';
-    freiFeld.placeholder = 'z. B. Rosenkohl';
-    const chipListe = el('ul', 'vl-chips');
-
-    function chipsZeichnen() {
-      chipListe.replaceChildren(
-        ...profil.nichtFrei.map((eintrag) => {
-          const li = el('li', 'vl-chip');
-          li.append(el('span', undefined, eintrag));
-          const weg = el('button', 'vl-chip-weg', zeichen('kreuz'));
-          weg.type = 'button';
-          weg.setAttribute('aria-label', `${eintrag} entfernen`);
-          weg.addEventListener('click', () => {
-            profil.nichtFrei = entferneFreitext(profil.nichtFrei, eintrag);
-            chipsZeichnen();
-            freiFeld.focus();
-            geaendert();
-          });
-          li.append(weg);
-          return li;
-        }),
-      );
-    }
-
-    function aktualisiere() {
-      const aus = ausgeblendeteZutaten(profil.form);
-      for (const k of kacheln) {
-        const an = profil[k.feld].includes(k.id);
-        k.btn.setAttribute('aria-pressed', String(an));
-        if (k.zutat) k.btn.hidden = aus.includes(k.id);
-      }
-      hinweis.textContent = hinweisText;
-      hinweis.hidden = hinweisText === '';
-    }
-
-    const formWahl = auswahl({
-      name: 'Ernährungsform',
-      optionen: FORMEN,
-      wert: profil.form,
-      klasse: 'seg glas klar vl-form',
-      beiAenderung: (neu) => {
-        profil.form = neu;
-        profil.gern = gernNachForm(profil.gern, neu);
-        aktualisiere();
-        geaendert();
-      },
-    });
-
-    const kuechenBox = el('div', 'vl-raster');
-    for (const e of KUECHEN) kuechenBox.append(kachel(e, 'gern', false, 'vl-gern'));
-    const zutatenBox = el('div', 'vl-raster');
-    for (const e of ZUTATEN) zutatenBox.append(kachel(e, 'gern', true, 'vl-gern'));
-    const freiForm = el('form', 'vl-frei');
-    const freiLabel = el('label', 'vl-label', 'Weiteres eintragen');
-    freiLabel.htmlFor = 'vl-frei';
-    const freiZeile = el('div', 'vl-zeile');
-    const freiKnopf = el('button', 'vl-knopf', 'Hinzufügen');
-    freiKnopf.type = 'submit';
-    freiZeile.append(freiFeld, freiKnopf);
-    freiForm.append(freiLabel, freiZeile);
-    freiForm.addEventListener('submit', (ev) => {
-      ev.preventDefault();
-      const neu = fuegeFreitextHinzu(profil.nichtFrei, freiFeld.value);
-      const geandert = neu.length !== profil.nichtFrei.length;
-      profil.nichtFrei = neu;
-      freiFeld.value = '';
-      chipsZeichnen();
-      if (geandert) geaendert();
-    });
-
-    const unvertraeglichBox = el('div', 'vl-raster');
-    for (const e of UNVERTRAEGLICH) unvertraeglichBox.append(kachel(e, 'nichtVertragen', false, 'vl-streich'));
-    const magNichtBox = el('div', 'vl-raster');
-    for (const e of MAG_NICHT) magNichtBox.append(kachel(e, 'nichtMag', false, 'vl-streich'));
-
-    elRoot.append(
-      formWahl,
-      el('h3', 'vl-abschnitt', 'Küchen'),
-      kuechenBox,
-      el('h3', 'vl-abschnitt', 'Zutaten'),
-      zutatenBox,
-      hinweis,
-      el('h2', 'vl-titel', 'Was lieber nicht?'),
-      el('h3', 'vl-abschnitt', 'Unverträglichkeiten'),
-      unvertraeglichBox,
-      el('h3', 'vl-abschnitt', 'Mag ich nicht'),
-      magNichtBox,
-      freiForm,
-      chipListe,
-    );
-
-    chipsZeichnen();
-    aktualisiere();
-  },
-
-  fehler: vorliebenFehler,
+  id: 'essen', titel: 'Was isst du?', grund: '#b4ceaf', foto: 'gruen', hoch: true,
+  baue: (p, geaendert) => [baueFormen(p, geaendert), el('div', 'ob-gruppe', el('h2', '', 'Ohne'), baueOhne(p, geaendert))],
+  fehler: () => null,
 };

@@ -1,71 +1,16 @@
-// Seite 5: Dein Plan. Zeigt Tageskalorien und Makros, berechnet profil.ziele.
-import { auftrittZahl } from '../bewegung.js';
+// Dein Plan: Kalorien und Makros. Berechnet profil.ziele.
 import { berechneZiele } from '../profil.js';
+import { el, zaehl } from '../rad.js';
 import { aktualisiereZiel, datumLang, enddatum, tempiFuer } from './ziel.js';
-
-function text(tag, klasse, inhalt) {
-  const e = document.createElement(tag);
-  if (klasse) e.className = klasse;
-  e.textContent = inhalt;
-  return e;
-}
-
-function zeileKV(name, wert) {
-  const z = document.createElement('div');
-  z.className = 'plan-zeile';
-  z.append(text('span', 'plan-name', name), text('span', 'plan-wert', wert));
-  return z;
-}
-
+const FEHLT = 'Geh bitte zurück und prüfe deine Angaben.';
 /** Zielgewicht und Datum bei Abnehmen, sonst null. */
-function zielDatum(profil) {
-  if (profil.ziel !== 'abnehmen') return null;
-  const tempo = (tempiFuer(profil) || []).find((t) => t.id === profil.tempoId && t.moeglich);
-  if (!tempo) return null;
-  return `${profil.zielgewicht.toLocaleString('de-DE')} kg bis ${datumLang(enddatum(tempo.wochen))}`;
-}
-
+function zielDatum(p) { const t = p.ziel === 'abnehmen' && (tempiFuer(p) || []).find((x) => x.id === p.tempoId && x.moeglich); return t ? `${p.zielgewicht.toLocaleString('de-DE')} kg bis ${datumLang(enddatum(t.wochen))}` : null; }
 export default {
-  id: 'fertig',
-  titel: 'Dein Plan',
-
-  zeige(el, profil) {
-    aktualisiereZiel(profil);
-    profil.ziele = berechneZiele(profil);
-    const z = profil.ziele;
-    if (!z) {
-      el.append(text('p', 'ob-hinweis', 'Dafür fehlen noch Angaben. Geh bitte zurück und prüfe deine Eingaben.'));
-      return;
-    }
-
-    const kasten = document.createElement('div');
-    kasten.className = 'plan-kcal';
-    const zahl = text('span', 'plan-zahl', '');
-    auftrittZahl(zahl, z.kcal);
-    kasten.append(
-      zahl,
-      text('span', 'plan-einheit', 'kcal am Tag'),
-    );
-    el.append(kasten);
-
-    const liste = document.createElement('div');
-    liste.className = 'plan-liste';
-    liste.append(
-      zeileKV('Eiweiß', `${z.eiweiss.toLocaleString('de-DE')} g`),
-      zeileKV('Fett', `${z.fett.toLocaleString('de-DE')} g`),
-      zeileKV('Kohlenhydrate', `${z.kh.toLocaleString('de-DE')} g`),
-      zeileKV('Ballaststoffe', `${z.ballaststoffe.toLocaleString('de-DE')} g`),
-    );
-    if (profil.puffer && profil.puffer.aktiv) {
-      liste.append(zeileKV('Couch-Puffer', `${profil.puffer.kcal.toLocaleString('de-DE')} kcal`));
-    }
-    const datum = zielDatum(profil);
-    if (datum) liste.append(zeileKV('Ziel', datum));
-    el.append(liste);
+  id: 'fertig', grund: '#5b341f', schrift: '#ffffff', gegen: '#2a1530', foto: 'korn', weiter: 'Zum ersten Gericht',
+  baue(p) {
+    aktualisiereZiel(p); const z = (p.ziele = berechneZiele(p)); if (!z) return [el('h1', '', 'Dein Plan'), el('p', '', FEHLT)];
+    const n = el('span', 'ob-zahl'), d = zielDatum(p); zaehl(n, z.kcal, 0);
+    return [el('h1', '', n, ' kcal am Tag'), d ? el('p', '', d) : null, el('div', 'ob-makros', ...[['Eiweiß', z.eiweiss], ['Fett', z.fett], ['Kohlenhydrate', z.kh]].map(([a, b]) => el('div', '', el('b', '', `${b} g`), el('span', '', a))))].filter(Boolean);
   },
-
-  fehler(profil) {
-    if (!berechneZiele(profil)) return 'Dafür fehlen noch Angaben. Geh bitte zurück und prüfe deine Eingaben.';
-    return null;
-  },
+  fehler: (p) => (berechneZiele(p) ? null : FEHLT),
 };

@@ -261,3 +261,15 @@ export function makroziele({ profil, ziel, kcal }) {
     eiweissProHauptmahlzeit: eiweissProHauptmahlzeit === null ? null : Math.round(eiweissProHauptmahlzeit),
   };
 }
+
+/**
+ * Ziele aus Richtung und Zusätzen. Die Richtung bestimmt die Kalorien, „Muskeln aufbauen“ das Eiweiß.
+ * @param {{profil: object, ziel: string, muskeln?: boolean, kcal: number}} p ziel wie bei makroziele
+ * @returns {ReturnType<typeof makroziele>}
+ */
+export function tagesziele({ profil, ziel, muskeln = false, kcal }) {
+  if (!muskeln) return makroziele({ profil, ziel, kcal });
+  // Muskelaufbau setzt Krafttraining voraus; der Kalorienbedarf bleibt davon unberührt
+  const sport = [...(profil.sport || []), { proWoche: 1, minuten: 0, intensitaet: 'leicht', kraft: true }];
+  return makroziele({ profil: { ...profil, sport }, ziel: ziel === 'abnehmen' ? 'abnehmen' : 'muskelaufbau', kcal });
+}

@@ -78,6 +78,7 @@ export function oeffneGelernt(z) {
 }
 
 const QUELLEN = [
+  ['Fotos', 'Unsplash: Alex Bayev, alishefi, Amirali Mirhashemian, Andrea Niebuhr, Anh Nguyen, Anna Przepiorka, Anshu A, Artem Beliaikin, Abdelrahman Sarayreh, Bakd&Raw by Karolin Baitinger, Brooke Lark, cala, Caroline Green, Cosmin Ursea, Dima Solomin, Dose Juice, Filipp Romanovski, gabbiistudios, Heather Barnes, imad 786, Jennifer Pallian, Jordon Kaplan, Lindsay Moe, Lukasz Rawa, LyfeFuel, Mads Eneqvist, Margarita Zueva, Marios Gkortsilas, Max Griss, Nathan Dumlao, Nick Kimel, Samuel Charris, Sheri Silver, Sophie Popplewell, Stephanie Monfette, Tatiana, William Wallace.', 'https://unsplash.com/license'],
   ['Nährwerte', 'Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0. CC BY 4.0, für Nutri umgerechnet.', 'https://doi.org/10.25826/Data20251217-134202-0'],
   ['Produkte', 'Open Food Facts, Open Database License (ODbL).', 'https://world.openfoodfacts.org'],
   ['Referenzwerte', 'Deutsche Gesellschaft für Ernährung, 2025.', 'https://www.dge.de/wissenschaft/referenzwerte/'],
@@ -104,7 +105,7 @@ export function baueDaten(z) {
 export function baueErstLaden(vorher) {
   const box = el('div', 'd-erst'), fehler = el('p', 'ob-fehler'); fehler.hidden = true; fehler.setAttribute('role', 'alert');
   const zeige = (f) => { fehler.textContent = FEHLER[f]; zeig(fehler, true); };
-  const b = dateiKnopf('ob-zurueck', 'Sicherung laden', async (inhalt) => {
+  const b = dateiKnopf('d-laden', 'Sicherung laden', async (inhalt) => {
     zeig(fehler, false);
     try {
       const { ersetzeAlles, pruefeDatei } = await import('./zustand.js'), x = await pruefeDatei(inhalt);

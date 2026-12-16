@@ -1,23 +1,23 @@
 /* Alltag (Präfix a-): Filter, Chips, Wunschessen, Küche, Preise */
 .a-filter, .a-chips { display: flex; gap: 8px; }
 .a-filter[hidden], .a-chip[hidden], .a-gruppe[hidden], .a-kcal[hidden], .a-preis[hidden] { display: none; }
-.a-filter { margin-top: -6px; }
+.a-filter { margin: 0; }
 .a-chips { flex-wrap: wrap; }
-.a-chip { min-height: 44px; min-width: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: var(--flaeche); color: var(--text); font-size: var(--klein); font-weight: 650; cursor: pointer; transition: transform 160ms var(--feder), background-color 200ms var(--aus); }
-.a-filter .a-chip { flex: 1 1 auto; padding: 0 6px; white-space: nowrap; }
-.a-chip[aria-pressed="true"] { background: var(--gelb); color: #2a1530; }
+.a-chip { min-height: 44px; min-width: 44px; padding: 0 15px; border: 0; border-radius: 14px; background: var(--flaeche); color: inherit; font-size: var(--mittel); cursor: pointer; }
+.a-filter .a-chip { flex: 1 1 auto; padding: 0 6px; font-size: var(--klein); white-space: nowrap; }
+.a-chip:is([aria-pressed="true"], [aria-expanded="true"]) { background: var(--an); color: var(--an-text); }
 .a-chip:active { transform: scale(0.96); }
 .a-leer { margin: 24px 0; text-align: center; font-size: var(--mittel); }
-.a-kcal { margin: 0; text-align: center; font-size: var(--mittel); font-weight: 700; font-variant-numeric: tabular-nums; }
+.a-kcal { margin: 0; text-align: center; font-size: var(--mittel); font-weight: 600; font-variant-numeric: tabular-nums; }
 .a-reihe { display: flex; align-items: center; gap: 12px; min-height: 44px; padding-left: 8px; font-size: var(--mittel); }
 .a-gruppe { display: flex; flex-direction: column; gap: 8px; }
-.a-titel { margin: 6px 0 0; font-size: var(--mittel); font-weight: 750; }
+.a-titel { margin: 6px 0 0; font-size: var(--mittel); font-weight: 620; }
 .a-preise { display: flex; flex-direction: column; min-height: 50dvh; }
 .a-preis { display: flex; align-items: center; gap: 8px; min-height: 52px; border-bottom: 1px solid var(--linie); font-size: var(--mittel); }
 .a-preis-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .a-preis input { width: 84px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: var(--flaeche); color: var(--text); font: inherit; text-align: right; font-variant-numeric: tabular-nums; }
-.a-eigen input { font-weight: 750; }
-.a-kosten { font-size: var(--mittel); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.a-eigen input { font-weight: 620; }
+.a-kosten { font-size: var(--mittel); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .a-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 @media (prefers-reduced-motion: reduce) { .a-chip { transition: none; } }
 .z-box { display: flex; flex-direction: column; gap: 8px; }

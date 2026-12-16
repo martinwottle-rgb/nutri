@@ -3,7 +3,7 @@
 import './druck.js';
 import { starteHaupt } from './haupt.js';
 import { starteOnboarding } from './onboarding/ablauf.js';
-import { berechneZiele, neuesProfil } from './profil.js';
+import { ausFrueherem, berechneZiele, neuesProfil } from './profil.js';
 import { lies, loesche, schreibe } from './speicher.js';
 
 const wurzel = document.getElementById('app');
@@ -32,7 +32,7 @@ function onboarding(entwurf, alt = null) {
     neu: !alt,
     // Das alte Profil gilt weiter
     beiAbbruch: alt ? () => loesche('profilEntwurf').then(() => heute(alt)).catch(fehlerAnzeige) : null,
-    profil: { ...neuesProfil(), ...entwurf },
+    profil: { ...neuesProfil(), ...structuredClone(entwurf) },
     onFertig: async (p) => {
       p.schritt = 0;
       p.ziele = berechneZiele(p);
@@ -71,7 +71,7 @@ async function offline() {
 async function start() {
   if (await offline().catch(() => false)) return;
   navigator.storage?.persist?.().catch(() => {}); // Bitte an den Browser, die Daten nicht von sich aus zu löschen
-  const entwurf = await lies('profilEntwurf'), profil = await lies('profil');
+  const [entwurf, profil] = [await lies('profilEntwurf'), await lies('profil')].map((p) => p && ausFrueherem(p));
   if (entwurf) return onboarding(entwurf, profil);
   if (profil) return heute(profil);
   return onboarding(neuesProfil());

@@ -1,7 +1,6 @@
 // Gemeinsame Bauteile der Onboarding-Seiten. Jede Funktion baut ein Element und liefert es zurück.
 // Nutzertext wird nur mit textContent eingesetzt.
 
-import { motiv } from './bilder.js';
 import { feder, gummi, rollzahl, tempoMesser } from './bewegung.js';
 
 function baue(tag, klasse, text) {
@@ -143,7 +142,7 @@ export function dickerBalken({ name, wert, min, max, schritt = 1, einheit = '', 
 /**
  * Einfachauswahl als radiogroup. Pfeiltasten wählen und bewegen den Fokus.
  * klasse wird an den Container gehängt.
- * @param {{name: string, optionen: Array<{id: string, text: string, symbol?: string, rechts?: string}>,
+ * @param {{name: string, optionen: Array<{id: string, text: string, rechts?: string}>,
  *   wert: string|null, beiAenderung?: (id: string) => void, klasse?: string}} p
  * @returns {HTMLElement}
  */
@@ -158,18 +157,13 @@ export function auswahl({ name, optionen, wert, beiAenderung, klasse = '' }) {
     const b = baue('button', 'auswahl-opt');
     b.type = 'button';
     b.setAttribute('role', 'radio');
-    if (o.symbol) {
-      const s = baue('span', 'auswahl-symbol', motiv(o.symbol));
-      s.setAttribute('aria-hidden', 'true');
-      b.append(s);
-    }
     b.append(baue('span', 'auswahl-text', o.text));
     if (o.rechts) b.append(baue('span', 'auswahl-rechts', o.rechts));
     return b;
   });
 
   // Nebeneinander liegende Optionen: Die weiße Fläche wandert zur gewählten
-  const flaeche = /\b(seg|vl-form|at-wahl)\b/.test(klasse) ? baue('span', 'auswahl-flaeche') : null;
+  const flaeche = /\bseg\b/.test(klasse) ? baue('span', 'auswahl-flaeche') : null;
   const ruecke = (mitWeg) => {
     const ziel = knoepfe[optionen.findIndex((o) => o.id === aktuell)];
     flaeche.hidden = !ziel;

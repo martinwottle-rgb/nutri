@@ -2,21 +2,20 @@
 .x-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .x-raster .kachel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
 .x-raster .kachel.x-gross { min-height: 84px; }
-.x-raster .kachel.x-klein { min-height: 64px; }
+
 .kachel .x-sym { font-size: 32px; line-height: 1; margin-top: 0; }
-.kachel.x-klein .x-sym { font-size: 38px; }
-.kachel .x-name { font-size: var(--mittel); font-weight: 600; line-height: 1.2; margin-top: 0; overflow-wrap: anywhere; }
 
-.x-abschnitt { margin: 6px 0 0; font-size: var(--mittel); font-weight: 700; }
+.kachel .x-name { font-size: var(--mittel); font-weight: 500; line-height: 1.2; margin-top: 0; overflow-wrap: anywhere; }
 
-.x-liste { display: flex; flex-direction: column; gap: 8px; }
-.x-zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 10px 16px; border: 0; border-radius: 16px; background: var(--flaeche); color: var(--text); font-size: var(--mittel); text-align: left; cursor: pointer; transition: transform 160ms var(--feder); }
+.x-abschnitt { margin: 6px 0 0; font-size: var(--mittel); font-weight: 600; }
+
+.x-liste { display: flex; flex-direction: column; }
+.x-zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--linie); background: none; color: var(--text); font-size: var(--mittel); text-align: left; cursor: pointer; }
 .x-zeile:active { transform: scale(0.98); }
 .x-zeile-name { min-width: 0; overflow-wrap: anywhere; }
-.x-zahl { font-size: var(--klein); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--leise); }
+.x-zahl { font-size: var(--klein); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--leise); }
 
-.x-bild { height: 120px; flex: none; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: var(--flaeche); }
-.x-bild-sym { font-size: 88px; line-height: 1; }
+.x-bild { height: 220px; flex: none; margin: 0 -20px; }
 
 @media (prefers-reduced-motion: reduce) {
   .x-zeile { transition: none; }

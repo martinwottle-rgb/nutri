@@ -1,5 +1,5 @@
 /* Gewicht (Präfix gw-) */
-.gw-zahl { font-size: var(--gross); font-weight: 750; letter-spacing: -0.03em; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gw-zahl { font-size: var(--gross); font-weight: 620; letter-spacing: -0.03em; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .gw-neben { font-size: var(--klein); text-align: right; }
 .gw-kurve { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
 .gw-linie { fill: none; stroke: var(--r-rest); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -10,12 +10,11 @@
 .gw-zieltext { font-size: var(--klein); font-weight: 600; fill: var(--leise); }
 .gw-achse { display: flex; justify-content: space-between; margin-top: -8px; font-size: var(--klein); }
 .gw-neu { display: flex; align-items: baseline; gap: 10px; margin: 0; }
-.gw-neu-zahl { font-size: var(--gross); font-weight: 750; letter-spacing: -0.025em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.gw-neu-zahl { font-size: var(--gross); font-weight: 620; letter-spacing: -0.025em; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .gw-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .gw-vorschlag .a-titel { margin: 0; }
 .gw-liste { display: flex; flex-direction: column; }
 .gw-tag { flex: 1; }
-.gw-wert { font-weight: 700; font-variant-numeric: tabular-nums; }
+.gw-wert { font-weight: 600; font-variant-numeric: tabular-nums; }
 body.haupt .feld input[type="date"] { flex: none; width: auto; max-width: none; min-height: 40px; font-family: inherit; color-scheme: light dark; -webkit-appearance: none; appearance: none; }
-.reiter button { position: relative; }
-.reiter .gw-hinweis::after { content: ""; position: absolute; top: 6px; left: calc(50% + 10px); width: 9px; height: 9px; border-radius: 50%; background: var(--r-kcal); }
+.reiter .gw-hinweis::after { content: ""; position: absolute; top: 16px; left: 30px; width: 9px; height: 9px; border-radius: 50%; background: var(--r-kcal); }

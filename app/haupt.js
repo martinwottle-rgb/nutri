@@ -1,10 +1,12 @@
 // Rahmen nach dem Onboarding: Reiter unten, Seiten Heute, Woche, Bilanz, Einkauf, Ich.
-import { seiteHerein } from './bewegung.js';
+import { legeAb } from './bewegung.js';
 import { zeigeBilanz } from './bilanz.js';
 import { zeigeHeute } from './heute.js';
 import { zeigeEinkauf } from './einkauf.js';
 import { oeffneErsatz } from './ersatz.js';
 import { zeigeIch } from './ich.js';
+import { ladeFotos } from './fotos.js';
+import { baueLeiste } from './leiste.js';
 import { oeffneRezept } from './rezept.js';
 import { zeigeWoche } from './woche.js';
 import { ladeZustand } from './zustand.js';
@@ -24,28 +26,23 @@ export async function starteHaupt({ wurzel, profil, beiProfil }) {
   const z = await ladeZustand(profil);
   document.body.classList.add('haupt');
   const ort = document.createElement('div'); ort.className = 'seite';
-  const leiste = document.createElement('nav'); leiste.className = 'reiter'; leiste.setAttribute('aria-label', 'Bereiche');
-  const knoepfe = new Map();
   let aktiv = null, aufraeumen = null;
   const geh = (id) => {
-    const alt = REITER.findIndex((r) => r[0] === aktiv), neu = REITER.findIndex((r) => r[0] === id);
-    aufraeumen?.(); aktiv = id; ort.replaceChildren();
-    for (const [k, b] of knoepfe) if (k === id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    const alt = REITER.findIndex((r) => r[0] === aktiv), neu = REITER.findIndex((r) => r[0] === id), wechsel = alt >= 0 && alt !== neu;
+    // Die alte Seite bleibt liegen und blendet erst aus, wenn die neue darunter gezeichnet ist
+    if (wechsel) legeAb(ort, document.body, window.scrollY, 'seite');
+    aufraeumen?.(); aktiv = id; ort.replaceChildren(); document.body.classList.toggle('voll', id === 'heute');
+    leiste.setze(id);
     aufraeumen = SEITEN[id](ort, z, werkzeug) || null;
     window.scrollTo(0, 0);
-    if (alt >= 0 && alt !== neu) seiteHerein([ort], Math.sign(neu - alt));
   };
-  const werkzeug = { oeffneRezept: (platzId) => oeffneRezept(z, platzId), oeffneErsatz: (platzId) => oeffneErsatz(z, platzId), geh, beiProfil: () => { aufraeumen?.(); document.body.classList.remove('haupt'); beiProfil(z.gewicht().jetzt); } };
-  for (const [id, text, pfad] of REITER) {
-    const b = document.createElement('button'), s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'), t = document.createElement('span');
-    b.type = 'button'; s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', pfad); s.append(p); t.textContent = text; b.append(s, t);
-    b.addEventListener('click', () => { if (id === 'heute' && z.datum !== z.heute) z.waehleTag(z.heute); if (id !== aktiv) geh(id); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    knoepfe.set(id, b); leiste.append(b);
-  }
+  const werkzeug = { oeffneRezept: (platzId) => oeffneRezept(z, platzId), oeffneErsatz: (platzId) => oeffneErsatz(z, platzId), geh, beiProfil: () => { aufraeumen?.(); document.body.classList.remove('haupt', 'voll'); beiProfil(z.gewicht().jetzt); } };
+  const leiste = baueLeiste(REITER, (id) => { if (id === 'heute' && z.datum !== z.heute) z.waehleTag(z.heute); if (id !== aktiv) geh(id); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
   // Punkt am Reiter Ich, wenn ein Vorschlag wartet
-  const hinweis = () => { const b = knoepfe.get('ich'), da = !!z.gewicht().vorschlag; b.classList.toggle('gw-hinweis', da); if (da) b.setAttribute('aria-label', 'Ich, neuer Vorschlag'); else b.removeAttribute('aria-label'); };
+  const hinweis = () => { const b = leiste.knoepfe.get('ich'), da = !!z.gewicht().vorschlag; b.classList.toggle('gw-hinweis', da); b.setAttribute('aria-label', da ? 'Ich, neuer Vorschlag' : 'Ich'); };
   z.beiAenderung(hinweis); hinweis();
-  wurzel.replaceChildren(ort, leiste);
+  wurzel.replaceChildren(ort, leiste.teil);
+  ladeFotos();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) z.pruefeDatum(); });
   geh('heute');
   wurzel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });

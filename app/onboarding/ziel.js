@@ -1,25 +1,11 @@
-// Seite 2: Dein Ziel. Abnehmen mit Tempi, Muskelaufbau und Zunehmen mit zwei Stufen.
+// Dein Ziel: eine Richtung fürs Gewicht, dazu frei kombinierbar Muskeln und gesünder essen.
 import { gesamtbedarf, planeAufbau, planeTempi } from '../../kern/bedarf.js';
-import { auswahl } from '../bauteile.js';
-import { istZahl, kernProfil, koerperDatenVollstaendig, parseZahl } from '../profil.js';
-
-const ZIELE = [
-  { id: 'halten', text: 'Halten', symbol: 'waage' },
-  { id: 'abnehmen', text: 'Abnehmen', symbol: 'ab' },
-  { id: 'muskelaufbau', text: 'Muskeln', symbol: 'hantel' },
-  { id: 'zunehmen', text: 'Zunehmen', symbol: 'auf' },
-  { id: 'gesuender', text: 'Gesünder essen', symbol: 'keim' },
-];
+import { auswahl, schalter } from '../bauteile.js';
+import { el, klapp, rad, raeder, reihe, spalte, zaehl } from '../rad.js';
+import { berechneZiele, istZahl, kernProfil, koerperDatenVollstaendig } from '../profil.js';
 
 const TEMPO_NAMEN = { sanft: 'Sanft', normal: 'Normal', zuegig: 'Zügig', schnell: 'Schnell' };
-const AUFBAU_NAMEN = { sanft: 'Sanft', normal: 'Normal' };
-
-function text(tag, klasse, inhalt) {
-  const e = document.createElement(tag);
-  if (klasse) e.className = klasse;
-  e.textContent = inhalt;
-  return e;
-}
+const RICHTUNGEN = [{ id: 'abnehmen', text: 'Abnehmen' }, { id: 'halten', text: 'Halten' }, { id: 'zunehmen', text: 'Zunehmen' }];
 
 /** Enddatum: heute plus wochen mal 7 Tage. */
 export function enddatum(wochen, heute = new Date()) {
@@ -90,7 +76,7 @@ export function dauerText(wochen) {
   return `${wochen.toLocaleString('de-DE')} ${wochen === 1 ? 'Woche' : 'Wochen'}`;
 }
 
-/** Fehlertext für Seite 2 oder null. */
+/** Fehlertext oder null. */
 export function zielFehler(profil) {
   if (!profil.ziel) return 'Bitte wähle ein Ziel.';
   if (profil.ziel === 'halten' || profil.ziel === 'gesuender') return null;
@@ -98,7 +84,7 @@ export function zielFehler(profil) {
   if (profil.ziel === 'abnehmen') {
     if (!istZahl(profil.zielgewicht)) return 'Bitte gib dein Zielgewicht in kg ein.';
     if (!istZahl(profil.gewicht) || !koerperDatenVollstaendig(profil)) {
-      return 'Bitte fülle zuerst Seite 1 vollständig aus.';
+      return 'Geh bitte zurück und prüfe deine Angaben.';
     }
     if (profil.zielgewicht >= profil.gewicht) return 'Das Zielgewicht muss unter deinem Gewicht liegen.';
     try {
@@ -114,7 +100,7 @@ export function zielFehler(profil) {
   }
 
   if (profil.ziel === 'muskelaufbau' || profil.ziel === 'zunehmen') {
-    if (!koerperDatenVollstaendig(profil)) return 'Bitte fülle zuerst Seite 1 vollständig aus.';
+    if (!koerperDatenVollstaendig(profil)) return 'Geh bitte zurück und prüfe deine Angaben.';
     const stufen = aufbauFuer(profil);
     if (!stufen.some((s) => s.id === profil.tempoId)) return 'Bitte wähle ein Tempo.';
     return null;
@@ -123,111 +109,19 @@ export function zielFehler(profil) {
 }
 
 export default {
-  id: 'ziel',
-  titel: 'Dein Ziel',
-
-  zeige(el, profil, geaendert) {
-    aktualisiereZiel(profil);
-
-    const bereich = document.createElement('div');
-    bereich.className = 'ob-block';
-
-    const tempoBox = document.createElement('div');
-    tempoBox.className = 'ob-block';
-
-    const zeichneTempo = () => {
-      tempoBox.replaceChildren();
-      if (profil.ziel === 'abnehmen') {
-        const tempi = tempiFuer(profil);
-        if (!tempi) return;
-        const moeglich = tempi.filter((t) => t.moeglich);
-        if (moeglich.length) {
-          tempoBox.append(
-            text('p', 'ob-label', 'Wie schnell?'),
-            auswahl({
-              name: 'Tempo',
-              optionen: moeglich.map((t) => ({ id: t.id, text: TEMPO_NAMEN[t.id], rechts: dauerText(t.wochen) })),
-              wert: profil.tempoId,
-              klasse: 'tempo-liste',
-              beiAenderung: (id) => {
-                profil.tempoId = id;
-                profil.kcal = moeglich.find((t) => t.id === id).kcal;
-                geaendert();
-              },
-            }),
-          );
-        }
-      } else if (profil.ziel === 'muskelaufbau' || profil.ziel === 'zunehmen') {
-        const stufen = aufbauFuer(profil);
-        if (!stufen) return;
-        tempoBox.append(
-          auswahl({
-            name: 'Stufe',
-            optionen: stufen.map((s) => ({
-              id: s.id,
-              text: AUFBAU_NAMEN[s.id],
-              rechts: `${s.kcal.toLocaleString('de-DE')} kcal`,
-            })),
-            wert: profil.tempoId,
-            klasse: 'tempo-liste',
-            beiAenderung: (id) => {
-              profil.tempoId = id;
-              profil.kcal = stufen.find((s) => s.id === id).kcal;
-              geaendert();
-            },
-          }),
-        );
-      }
-    };
-
-    const zeichneBereich = () => {
-      bereich.replaceChildren();
-      if (profil.ziel === 'abnehmen') {
-        const label = document.createElement('label');
-        label.className = 'feld';
-        const input = document.createElement('input');
-        input.type = 'text';
-        input.inputMode = 'decimal';
-        input.autocomplete = 'off';
-        input.value = istZahl(profil.zielgewicht) ? String(profil.zielgewicht).replace('.', ',') : '';
-        input.addEventListener('input', () => {
-          profil.zielgewicht = parseZahl(input.value);
-          aktualisiereZiel(profil);
-          zeichneTempo();
-          geaendert();
-        });
-        label.append(text('span', 'feld-name', 'Zielgewicht (kg)'), input);
-        bereich.append(
-          label,
-          tempoBox,
-          text('p', 'ob-fuss', 'Schwanger, krank oder mit Essstörung? Bitte erst ärztlich abklären.'),
-        );
-        zeichneTempo();
-      } else if (profil.ziel === 'muskelaufbau' || profil.ziel === 'zunehmen') {
-        bereich.append(text('p', 'ob-label', 'Wie viel?'), tempoBox);
-        zeichneTempo();
-      }
-    };
-
-    el.append(
-      auswahl({
-        name: 'Ziel',
-        optionen: ZIELE,
-        wert: profil.ziel,
-        klasse: 'ziel-kacheln',
-        beiAenderung: (id) => {
-          profil.ziel = id;
-          aktualisiereZiel(profil);
-          zeichneBereich();
-          geaendert();
-        },
-      }),
-      bereich,
-    );
-    zeichneBereich();
+  id: 'ziel', titel: 'Dein Ziel', grund: '#f1db81', foto: 'gelb',
+  baue(p, geaendert) {
+    const min = Math.ceil(18.5 * (p.groesse / 100) ** 2), max = Math.ceil(p.gewicht) - 1, kann = max >= min;
+    if (!kann && p.ziel === 'abnehmen') p.ziel = 'halten';
+    const zahl = el('span', 'ob-zahl'), dauer = el('span'), stand = el('p', 'ob-stand', el('span', '', zahl, ' kcal am Tag'), dauer), tempo = el('div');
+    const rund = () => { aktualisiereZiel(p); const z = berechneZiele(p); if (z) zaehl(zahl, z.kcal); const t = p.ziel === 'abnehmen' && (tempiFuer(p) || []).find((x) => x.id === p.tempoId); dauer.textContent = t ? dauerText(t.wochen) : ''; stand.hidden = !z; };
+    const zeichneTempo = () => { const stufen = p.ziel === 'abnehmen' ? (tempiFuer(p) || []).filter((t) => t.moeglich) : aufbauFuer(p) || []; tempo.replaceChildren(...(stufen.length ? [auswahl({ name: 'Tempo', optionen: stufen.map((t) => ({ id: t.id, text: TEMPO_NAMEN[t.id] })), wert: p.tempoId, klasse: 'seg', beiAenderung: (id) => { p.tempoId = id; rund(); geaendert(); } })] : [])); };
+    let uhr = 0; const beiGewicht = (x) => { p.zielgewicht = x; geaendert(); clearTimeout(uhr); uhr = setTimeout(() => { rund(); zeichneTempo(); }, 120); };
+    const start = kann ? Math.max(min, Math.min(max, p.zielgewicht ?? Math.round(p.gewicht * 0.92))) : null;
+    const gewicht = kann ? klapp(raeder(false, spalte(null, rad({ name: 'Zielgewicht', werte: reihe(min, max), wert: start, zeige: (x) => `${x} kg`, beiWahl: beiGewicht }))), el('p', 'ob-klein', 'Schwanger, krank oder mit Essstörung? Bitte erst ärztlich abklären.')) : klapp(), schnell = klapp(tempo);
+    const stelle = () => { if (p.ziel === 'abnehmen' && (p.zielgewicht == null || p.zielgewicht > max || p.zielgewicht < min)) p.zielgewicht = start; rund(); if (p.ziel !== 'halten') zeichneTempo(); gewicht.zeig(p.ziel === 'abnehmen'); schnell.zeig(p.ziel !== 'halten'); };
+    const richtung = auswahl({ name: 'Gewicht', optionen: RICHTUNGEN.filter((x) => kann || x.id !== 'abnehmen'), wert: p.ziel, klasse: 'seg', beiAenderung: (id) => { p.ziel = id; stelle(); geaendert(); } }); stelle();
+    return [richtung, gewicht, schnell, el('div', 'ob-zeilen', schalter({ name: 'Muskeln aufbauen', wert: p.muskeln, beiAenderung: (an) => { p.muskeln = an; rund(); geaendert(); } }), schalter({ name: 'Gesünder essen', wert: p.gesund, beiAenderung: (an) => { p.gesund = an; geaendert(); } })), stand];
   },
-
-  fehler(profil) {
-    return zielFehler(profil);
-  },
+  fehler(p) { aktualisiereZiel(p); return zielFehler(p); },
 };

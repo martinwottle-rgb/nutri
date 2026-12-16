@@ -33,6 +33,8 @@ const SCHLUESSEL = ['tage', 'toepfe', 'mitesser', 'geschmack', 'protokoll', 'zuh
 const kopie = (x) => JSON.parse(JSON.stringify(x));
 const neueId = (vor) => `${vor}${Date.now().toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`;
 
+/** Zutaten eines Gerichts für die Wahl des Fotos */
+const haupt = (g) => varianten(g)[0].komponenten.filter((x) => x.standard > 0).map((x) => x.zutat);
 /** Prüft eine Datei gegen die mitgelieferten Daten. */
 export async function pruefeDatei(inhalt) { const q = await ladeQuelle(); return pruefe(inhalt, { gerichte: q.gerichte, vorrat: q.vorrat, hatCode: (c) => q.db.index.has(c) }); }
 /** Schreibt eine geprüfte Sicherung in einem Zug: ganz oder gar nicht. */
@@ -170,7 +172,7 @@ export async function ladeZustand(profil) {
     get mitesser() { return s.mitesser; },
     get kannZurueck() { return rueck !== null; },
     /** Plätze des Tages: [{id, name, status, titel|null, gast, topf}] */
-    plaetze: (d = datum) => (s.tage[d] ? s.tage[d].plaetze.map((p) => ({ id: p.id, name: planer.plaetze.get(p.id).name, status: p.status, gast: p.gast, topf: p.topf, fest: !!p.karte?.fest && p.status !== 'offen', titel: p.karte && p.status !== 'offen' ? karteInfo(p.karte, p).titel : null, symbole: p.karte && p.status !== 'offen' ? karteInfo(p.karte, p).hauptzutaten : [] })) : plaetzeFuer(profil).map((p) => ({ id: p.id, name: p.name, status: 'offen', gast: null, topf: null, fest: false, titel: null, symbole: [] }))),
+    plaetze: (d = datum) => (s.tage[d] ? s.tage[d].plaetze.map((p) => ({ id: p.id, name: planer.plaetze.get(p.id).name, status: p.status, gast: p.gast, topf: p.topf, fest: !!p.karte?.fest && p.status !== 'offen', titel: p.karte && p.status !== 'offen' ? karteInfo(p.karte, p).titel : null, bild: p.karte && p.status !== 'offen' ? karteInfo(p.karte, p) : null })) : plaetzeFuer(profil).map((p) => ({ id: p.id, name: p.name, status: 'offen', gast: null, topf: null, fest: false, titel: null, bild: null }))),
     /** {ziele, plan, stand, puffer, imRahmen}; plan enthält Vorschläge und Puffer, stand nur Gegessenes */
     uebersicht: () => planer.uebersicht(tag(), k()),
     /** Oberste n Karten des offenen Platzes, fertig beschrieben */
@@ -188,10 +190,10 @@ export async function ladeZustand(profil) {
         vorkochen: info.mealprep.tage > 0, topfInfo: t ? { ...planer.topfStand(t, s.tage), id: t.id, portionen: t.portionen, gekocht: t.gekocht, gewogen: t.gewogen, geschaetzt: Math.round(t.schaetz.ich + t.schaetz.gast), kochtag: t.gekocht === datum, mindestens: Object.values(s.tage).flatMap((x) => x.plaetze).filter((x) => x.topf === t.id && x.status !== 'offen').length } : null,
       };
     },
-    /** Töpfe mit freien Portionen: [{id, titel, frei, portion g, bis, einfrieren, symbole}] */
+    /** Töpfe mit freien Portionen: [{id, titel, frei, portion g, bis, einfrieren, bild}] */
     boxen: () => s.toepfe.map((t) => ({ t, st: planer.topfStand(t, s.tage) })).filter((x) => x.st.frei > 0 && planer.topfGeht(x.t, heute) !== 'nein' || (x.st.frei > 0 && tageZwischen(heute, x.t.gekocht) > 0)).map(({ t, st }) => {
       const i = planer.beschreibe({ gericht: t.gericht, variante: t.variante, gegart: st.portion }, { topf: t.id }, k());
-      return { id: t.id, titel: i.titel, frei: st.frei, portion: Math.round(st.portion), bis: st.bis, einfrieren: t.einfrieren, symbole: i.hauptzutaten };
+      return { id: t.id, titel: i.titel, frei: st.frei, portion: Math.round(st.portion), bis: st.bis, einfrieren: t.einfrieren, bild: i };
     }),
     /** 'ja' | 'frost' | 'nein' für eine Box an einem Tag */
     boxGeht: (topfId, d) => { const t = s.toepfe.find((x) => x.id === topfId); return t ? planer.topfGeht(t, d) : 'nein'; },
@@ -304,7 +306,7 @@ export async function ladeZustand(profil) {
     /** Suche über alles: [{art: 'gericht'|'auswaerts'|'lebensmittel', name, zahl, ...}], Gerichte zuerst. */
     sucheWunsch(text, id) {
       const art = planer.plaetze.get(id).art, w = text.toLocaleLowerCase('de-DE').trim();
-      const g = sucheGerichte(gerichte, vorrat, profil, text, titel).map((x) => ({ art: 'gericht', ...x, kcal: Math.round(werteVon(q.db, vorrat, varianten(planer.gericht(x.gericht)).find((v) => v.id === x.variante)).kcal), passt: planer.gericht(x.gericht).mahlzeit.includes(art) }));
+      const g = sucheGerichte(gerichte, vorrat, profil, text, titel).map((x) => ({ art: 'gericht', ...x, haupt: haupt(planer.gericht(x.gericht)), kcal: Math.round(werteVon(q.db, vorrat, varianten(planer.gericht(x.gericht)).find((v) => v.id === x.variante)).kcal), passt: planer.gericht(x.gericht).mahlzeit.includes(art) }));
       const a = w.length < 2 ? [] : z.auswaerts.filter((x) => x.name.toLocaleLowerCase('de-DE').includes(w)).map((x) => ({ art: 'auswaerts', name: x.name, kcal: Math.round((x.kcal * x.portionen[1]) / 100), ort: x }));
       return [...a, ...g.sort((x, y) => y.passt - x.passt).slice(0, 20), ...z.suche(text, 'gericht', 15).map((x) => ({ art: 'lebensmittel', ...x }))];
     },
@@ -366,7 +368,7 @@ export async function ladeZustand(profil) {
       s.eigene.produkte[p.ean] = x; const { id, zutat } = zutatAusProdukt(x); s.eigene.zutaten[id] = zutat; merke('produkt', { ean: p.ean }); bereite(); melde('eigene'); return id;
     },
     /** [{id, name, mahlzeit, kcal}] */
-    get eigeneGerichte() { return s.eigene.gerichte.filter((g) => !g.weg).map((g) => ({ id: g.id, name: g.name, mahlzeit: g.mahlzeit, kcal: Math.round(werteVon(q.db, vorrat, varianten(g)[0]).kcal) })); },
+    get eigeneGerichte() { return s.eigene.gerichte.filter((g) => !g.weg).map((g) => ({ id: g.id, name: g.name, haupt: haupt(g), mahlzeit: g.mahlzeit, kcal: Math.round(werteVon(q.db, vorrat, varianten(g)[0]).kcal) })); },
     /** Leerer Entwurf oder der eines Gerichts: {id|null, name, mahlzeit, zeit, tage, einfrieren, anpassen, zutaten: [{zutat, gramm, garart}], text} */
     gerichtEntwurf: (id = null) => { const g = id && s.eigene.gerichte.find((x) => x.id === id); return g ? alsEntwurf(g) : { id: null, name: '', mahlzeit: [], zeit: 20, tage: 0, einfrieren: false, anpassen: true, zutaten: [], text: '', gewuerze: [], quelle: '' }; },
     /**

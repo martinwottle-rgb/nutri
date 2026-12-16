@@ -75,6 +75,12 @@ export function gemeinsam(a, b) {
 }
 
 /** Lieblingskachel -> trifft sie auf diese Zutat zu? */
+/** „Gesünder essen“: mehr Gemüse, Vollkorn, Hülsenfrüchte, Nüsse und Fisch, weniger Wurst und rotes Fleisch (DGE-Empfehlungen). Bonus in Punkten der Zielfunktion. */
+export function gesundWert(g, vorrat) {
+  const z = [...g.komponenten, ...(g.varianten?.[0]?.komponenten || [])].filter((x) => !x.optional && x.standard > 0).map((x) => [x.zutat, vorrat.zutaten[x.zutat]]), hat = (t) => z.some(([, v]) => v.tags.includes(t));
+  const gruen = Math.min(3, new Set(z.filter(([, v]) => v.markt === 'gemuese' || v.markt === 'obst').map(([id]) => id)).size);
+  return gruen * 0.02 + (hat('vollkorn') ? 0.03 : 0) + (hat('huelsenfrucht') ? 0.03 : 0) + (hat('fisch') || hat('nuesse') ? 0.02 : 0) - (z.some(([id]) => id === 'kochschinken' || id === 'putenaufschnitt') ? 0.06 : 0) - (hat('rind') || hat('schwein') ? 0.03 : 0);
+}
 const GERN = {
   haehnchen: (id) => id === 'haehnchen',
   rind: (id, z) => z.tags.includes('rind'),
@@ -345,6 +351,7 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
     const gern = profil.gern || [], zutaten = [...g.komponenten, ...(g.varianten || []).flatMap((v) => v.komponenten)];
     let s = streu(`${tag.datum}|${platzId}|${g.id}`) * 0.05;
     if (g.kueche.some((x) => gern.includes(x))) s -= 0.04;
+    if (profil.gesund) s -= gesundWert(g, vorrat);
     const treffer = gern.filter((x) => GERN[x] && zutaten.some((z) => !z.optional && GERN[x](z.zutat, vorrat.zutaten[z.zutat]))).length;
     s -= Math.min(treffer, 2) * 0.03;
     s -= Math.max(-5, Math.min(5, (k.geschmack || {})[g.id] || 0)) * 0.03;

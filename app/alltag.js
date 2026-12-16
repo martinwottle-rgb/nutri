@@ -1,4 +1,5 @@
 // Alltag (SPEC-8): Filter über den Karten, Wunschessen, Schneller, Küche, Preise, Vorrat abhaken. Präfix a-.
+import { foto, teller } from './fotos.js';
 import { zeichen } from './bilder.js';
 import { auswahl, dickerBalken, schalter } from './bauteile.js';
 import { zeig } from './wachsen.js';
@@ -69,8 +70,8 @@ export function oeffneWunsch(z, { datum, platzId, name, beiFertig }) {
       text = t;
       const treffer = t ? z.sucheWunsch(t, platzId) : z.auswaerts.map((x) => ({ art: 'auswaerts', name: x.name, kcal: Math.round((x.kcal * x.portionen[1]) / 100), ort: x }));
       liste.replaceChildren(...treffer.map((x) => {
-        const b = knopf('l-zeile', undefined, () => zeigeWahl(x));
-        b.append(el('span', 'l-zeile-name', x.name), el('span', 'l-zeile-kcal', `${zahl(x.kcal)} kcal${x.art === 'lebensmittel' ? ' / 100\u00a0g' : ''}`)); return b;
+        const b = knopf('l-zeile', undefined, () => zeigeWahl(x)), karte = x.art === 'lebensmittel' ? null : { id: x.gericht, titel: x.name, hauptzutaten: x.haupt || [x.ort?.symbol], fremd: x.art === 'auswaerts' };
+        b.append(...(karte && foto(karte).name ? [teller(karte)] : []), el('span', 'l-zeile-name', x.name), el('span', 'l-zeile-kcal', `${zahl(x.kcal)} kcal${x.art === 'lebensmittel' ? ' / 100\u00a0g' : ''}`)); return b;
       }));
       if (!treffer.length) liste.append(el('p', 'leise l-leer', 'Nichts gefunden'));
       if (!t) liste.prepend(baueZuletzt('gerichte', (x) => { input.value = x; zeige(x); }));

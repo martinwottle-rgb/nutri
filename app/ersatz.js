@@ -1,6 +1,7 @@
 // Blatt „Stattdessen“ (SPEC-5, Auftrag B): Suchen, Scannen, Eigenes, Auslassen, Auf morgen.
 // Auswärtiges und Treffer wechseln im selben Blatt zur Mengenansicht. Kein Text, der die Bedienung erklärt.
-import { motiv, zeichen } from './bilder.js';
+import { zeichen } from './bilder.js';
+import { bildFeld, teller } from './fotos.js';
 import { auswahl, dickerBalken } from './bauteile.js';
 import { zeig } from './wachsen.js';
 import { oeffneBlatt, schritt } from './blatt.js';
@@ -103,8 +104,8 @@ export function oeffneErsatz(z, platzId) {
     }
 
     const abschnitt = el('h3', 'x-abschnitt', 'Auswärts');
-    const auswaerts = el('div', 'x-raster');
-    for (const a of z.auswaerts) auswaerts.append(kachel(motiv(a.symbol), a.name, 'x-klein', () => zeigeMenge(gegenstandAuswaerts(a))));
+    const auswaerts = el('div', 'a-chips');
+    for (const a of z.auswaerts) { const b = el('button', 'a-chip', a.name); b.type = 'button'; b.addEventListener('click', () => zeigeMenge(gegenstandAuswaerts(a))); auswaerts.append(b); }
     teile.push(abschnitt, auswaerts);
 
     schritt(inhalt, teile, true);
@@ -117,10 +118,7 @@ export function oeffneErsatz(z, platzId) {
     blatt?.setzeTitel(g.titel);
     let wert = g.start;
 
-    const bild = el('div', 'x-bild');
-    const sym = el('span', 'x-bild-sym', motiv(g.symbol));
-    sym.setAttribute('aria-hidden', 'true');
-    bild.append(sym);
+    const bild = bildFeld({ titel: g.titel, hauptzutaten: [g.symbol], fremd: true }, 'x-bild');
 
     const dds = {};
     const werte = el('dl', 'werte4');
@@ -144,7 +142,7 @@ export function oeffneErsatz(z, platzId) {
     });
     balkenBox.append(baueBalken());
 
-    const teile = [bild];
+    const teile = bild.childElementCount ? [bild] : [];
     if (g.portionen) {
       teile.push(auswahl({
         name: 'Größe',
@@ -178,7 +176,7 @@ export function oeffneErsatz(z, platzId) {
     const zeilen = z.eigeneGerichte.map((g) => {
       const b = el('button', 'x-zeile');
       b.type = 'button';
-      b.append(el('span', 'x-zeile-name', g.name), el('span', 'x-zahl', `${zahl(g.kcal)} kcal`));
+      b.append(teller({ id: g.id, titel: g.name, hauptzutaten: g.haupt }), el('span', 'x-zeile-name', g.name), el('span', 'x-zahl', `${zahl(g.kcal)} kcal`));
       b.addEventListener('click', () => nimmEigenes(g.id));
       return b;
     });

@@ -1,13 +1,13 @@
 // Rezeptblatt: Bild und Werte, Variante, Mitkochen, Portionen, Zutaten, Kochen oder Teller, Schritte, Knopf unten.
 // Gezeichnet wird abschnittweise. Was gerade gegriffen oder fokussiert ist, bleibt im DOM, damit Ziehen und Tippen nicht abbrechen.
-import { motiv, zeichen } from './bilder.js';
+import { zeichen } from './bilder.js';
+import { bildFeld, foto } from './fotos.js';
 import { euro } from './alltag.js';
 import { auswahl, dickerBalken, zaehler } from './bauteile.js';
 import { rollzahl } from './bewegung.js';
 import { umbau, zeig } from './wachsen.js';
 import { oeffneBlatt } from './blatt.js';
 import { oeffneMitesser } from './mitesser.js';
-import { symbole } from './symbole.js';
 import { gewuerzName } from '../kern/gerichte.js';
 
 const WERTE = [['kcal', 'kcal', ''], ['eiweiss', 'Eiweiß', ' g'], ['fett', 'Fett', ' g'], ['kh', 'KH', ' g']];
@@ -51,8 +51,7 @@ export function oeffneRezept(z, platzId) {
   const schliesse = () => blatt?.schliesse();
 
   // Feste Behälter in fester Reihenfolge. Sie werden ersetzt, nur die Balkenzeilen bleiben einzeln.
-  const bild = el('div', 'r-bild');
-  bild.setAttribute('aria-hidden', 'true');
+  const bild = bildFeld(anfang, 'r-bild'); bild.hidden = !foto(anfang).name;
   const werte = el('dl', 'werte4');
   const paare = el('div', 'r-paare');
   const vorne = el('div', 'r-abschnitt');
@@ -142,7 +141,7 @@ export function oeffneRezept(z, platzId) {
     const box = el('div', 'r-abschnitt');
     box.append(el('span', 'r-label', 'Mitkochen'));
     if (!z.mitesser.length) {
-      box.append(knopf('Mitesser anlegen', 'zweit', 'mitesser-neu', () => oeffneMitesser(z)));
+      box.append(knopf('Person hinzufügen', 'zweit', 'mitesser-neu', () => oeffneMitesser(z)));
       return box;
     }
     const reihe = el('div', 'r-kacheln');
@@ -268,8 +267,6 @@ export function oeffneRezept(z, platzId) {
     for (const [s] of WERTE) roll[s](Math.round(r.werte[s]));
     if (r.kosten != null) preis.textContent = `≈ ${euro(r.kosten)}`;
     zeig(preis, r.kosten != null);
-    const bilder = symbole(r.hauptzutaten);
-    if (bild.dataset.was !== bilder.join()) { bild.dataset.was = bilder.join(); bild.replaceChildren(...bilder.map((s, i) => { const e = el('span', 'r-sym', motiv(s)); e.dataset.teil = `essen${i}`; return e; })); }
     setze(paare, paarTeile(r));
     setze(vorne, vorneTeile(r));
     zeigeReihen(balkenListe(r));

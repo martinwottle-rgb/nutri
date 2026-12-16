@@ -5,10 +5,10 @@
 
 /* Mahlzeit-Kacheln */
 .g-kacheln { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.kachel.g-kachel { min-height: 52px; padding: 10px 8px; font-size: var(--mittel); font-weight: 650; }
+.kachel.g-kachel { min-height: 52px; padding: 10px 8px; font-size: var(--mittel); font-weight: 600; }
 
 /* Überschrift und Zutatenzeilen */
-.g-abschnitt { margin: 8px 0 0; font-size: var(--mittel); font-weight: 750; }
+.g-abschnitt { margin: 8px 0 0; font-size: var(--mittel); font-weight: 620; }
 .g-zutaten { display: flex; flex-direction: column; gap: 10px; }
 .g-zeile { display: grid; grid-template-columns: minmax(0, 1fr) 72px auto; align-items: center; gap: 6px 8px; }
 /* Mit Garart: Name und Kreuz oben, Menge und Garart darunter */

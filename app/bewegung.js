@@ -93,11 +93,13 @@ export function auftrittZahl(ziel, wert) {
   requestAnimationFrame(() => requestAnimationFrame(() => setze(wert)));
 }
 
-/** Neue Seite schiebt sich aus der Richtung herein, in die man geht. richtung: 1 vor, -1 zurück, 0 ohne Weg. */
-export function seiteHerein(elemente, richtung) {
-  const weg = RUHE.matches ? 0 : richtung * 56;
-  for (const e of elemente) {
-    e.getAnimations().forEach((a) => a.cancel());
-    e.animate([{ opacity: 0, transform: `translateX(${weg}px)` }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-  }
+/** Alter Inhalt bleibt deckend über dem neuen liegen und blendet dann aus. So scheint nie der leere Grund durch. Die Elemente wandern aus box heraus. */
+export function legeAb(box, ziel, hoch = 0, klasse = '') {
+  for (const g of ziel.querySelectorAll(':scope > .abgelegt')) g.remove();
+  if (RUHE.matches || !box.childElementCount) return;
+  const g = el('div', `abgelegt ${klasse}`.trim()), innen = el('div', 'abgelegt-innen'); g.inert = true; g.setAttribute('aria-hidden', 'true'); if (hoch) innen.style.marginTop = `${-hoch}px`;
+  for (const k of [...box.children]) if (!k.classList.contains('abgelegt')) innen.append(k);
+  for (const e of innen.querySelectorAll('[data-fokus], [data-f], [data-teil], [data-schluessel]')) for (const n of ['fokus', 'f', 'teil', 'schluessel']) delete e.dataset[n];
+  g.append(innen); ziel.append(g);
+  const weg = g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, delay: 34, easing: 'ease-out', fill: 'both' }); weg.onfinish = () => g.remove();
 }

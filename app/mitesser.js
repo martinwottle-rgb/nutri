@@ -1,11 +1,12 @@
-// Blatt „Mitesser“: anlegen und bearbeiten (SPEC-4, Auftrag C).
-import { motiv } from './bilder.js';
+// Blatt „Wer isst mit?“: anlegen und bearbeiten (SPEC-4, Auftrag C).
 import { PAL_STUFEN } from '../kern/bedarf.js';
-import { auswahl } from './bauteile.js';
 import { zeig } from './wachsen.js';
 import { oeffneBlatt } from './blatt.js';
-import { istZahl, parseZahl } from './profil.js';
-import { FORMEN, MAG_NICHT, UNVERTRAEGLICH } from './onboarding/vorlieben.js';
+import { istZahl } from './profil.js';
+import { rad, raeder, spalte } from './rad.js';
+import { KURZ } from './onboarding/bewegung.js';
+import { baueKoerper } from './onboarding/koerper.js';
+import { baueFormen, baueOhne } from './onboarding/vorlieben.js';
 
 function baue(tag, klasse, text) {
   const e = document.createElement(tag);
@@ -14,7 +15,7 @@ function baue(tag, klasse, text) {
   return e;
 }
 
-/** Glasfeld zum Eintippen. Zahlen werden mit Komma angezeigt. */
+/** Feld zum Eintippen */
 function eingabe(name, modus, wert, beiEingabe, klasse = '') {
   const label = baue('label', `feld ${klasse}`.trim());
   const input = baue('input');
@@ -59,33 +60,17 @@ export function oeffneMitesser(z, id = null) {
     form: alt?.form ?? 'alles',
     nichtVertragen: [...(alt?.nichtVertragen ?? [])],
     nichtMag: [...(alt?.nichtMag ?? [])],
+    nichtFrei: [...(alt?.nichtFrei ?? [])],
   };
 
+  const stufe = PAL_STUFEN.find((x) => x.pal === m.pal) || PAL_STUFEN.find((x) => x.id === 'sitzend'); m.pal = stufe.pal;
+
   oeffneBlatt({
-    titel: 'Mitesser',
+    titel: 'Wer isst mit?',
     fuelle: (inhalt, schliesse) => {
       const fehler = baue('p', 'ob-fehler');
       fehler.setAttribute('role', 'alert');
       fehler.hidden = true;
-
-      const kacheln = (titel, liste, feld) => {
-        const raster = baue('div', 'w-raster');
-        for (const e of liste) {
-          const b = baue('button', 'kachel w-kachel');
-          b.type = 'button';
-          b.setAttribute('aria-pressed', String(m[feld].includes(e.id)));
-          const sym = baue('span', 'w-sym', motiv(e.symbol));
-          sym.setAttribute('aria-hidden', 'true');
-          b.append(sym, baue('span', undefined, e.text));
-          b.addEventListener('click', () => {
-            const an = m[feld].includes(e.id);
-            m[feld] = an ? m[feld].filter((x) => x !== e.id) : [...m[feld], e.id];
-            b.setAttribute('aria-pressed', String(!an));
-          });
-          raster.append(b);
-        }
-        return [baue('h3', 'w-abschnitt', titel), raster];
-      };
 
       const speichern = baue('button', 'knopf', 'Speichern');
       speichern.type = 'button';
@@ -105,6 +90,7 @@ export function oeffneMitesser(z, id = null) {
           form: m.form,
           nichtVertragen: m.nichtVertragen,
           nichtMag: m.nichtMag,
+          nichtFrei: m.nichtFrei,
         });
         schliesse();
       });
@@ -129,35 +115,9 @@ export function oeffneMitesser(z, id = null) {
 
       inhalt.append(
         eingabe('Name', null, m.name, (v) => { m.name = v; }, 'w-name'),
-        auswahl({
-          name: 'Geschlecht',
-          optionen: [
-            { id: 'w', text: 'Frau' },
-            { id: 'm', text: 'Mann' },
-          ],
-          wert: m.geschlecht,
-          klasse: 'seg',
-          beiAenderung: (v) => { m.geschlecht = v; },
-        }),
-        eingabe('Alter', 'numeric', m.alter, (v) => { m.alter = parseZahl(v); }),
-        eingabe('Größe (cm)', 'decimal', m.groesse, (v) => { m.groesse = parseZahl(v); }),
-        eingabe('Gewicht (kg)', 'decimal', m.gewicht, (v) => { m.gewicht = parseZahl(v); }),
-        auswahl({
-          name: 'Alltag',
-          optionen: PAL_STUFEN.map((s) => ({ id: s.id, text: s.text })),
-          wert: PAL_STUFEN.find((s) => s.pal === m.pal)?.id ?? null,
-          klasse: 'liste',
-          beiAenderung: (v) => { m.pal = PAL_STUFEN.find((s) => s.id === v).pal; },
-        }),
-        auswahl({
-          name: 'Ernährungsform',
-          optionen: FORMEN,
-          wert: m.form,
-          klasse: 'seg',
-          beiAenderung: (v) => { m.form = v; },
-        }),
-        ...kacheln('Verträgt nicht', UNVERTRAEGLICH, 'nichtVertragen'),
-        ...kacheln('Mag nicht', MAG_NICHT, 'nichtMag'),
+        ...baueKoerper(m, () => {}, { alter: [10, 99], groesse: [120, 220], gewicht: [30, 250] }),
+        raeder(false, spalte(null, rad({ name: 'Alltag', werte: PAL_STUFEN.map((x) => x.id), wert: stufe.id, zeige: (x) => KURZ[x], text: true, beiWahl: (x) => { m.pal = PAL_STUFEN.find((y) => y.id === x).pal; } }))),
+        baueFormen(m, () => {}), baue('h3', 'w-abschnitt', 'Ohne'), baueOhne(m, () => {}),
         fehler,
         knoepfe,
       );

@@ -1,5 +1,5 @@
 /* Blüte im Look des App-Icons (blume.js). Der Grund ist in hell und dunkel der des Icons. */
-.bm-grund { background: linear-gradient(#fffaec, #fbe3a0); color: #2a1530; }
+.bm-grund { --text: #2a1530; --leise: #6f6073; background: #f8edcb; color: #2a1530; }
 .bm { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; -webkit-tap-highlight-color: transparent; }
 .bm-klein { max-width: none; margin: 0; }
 .bm-blatt { transform-box: view-box; transform-origin: 170px 170px; animation: bm-auf 600ms var(--feder) both; animation-delay: calc(var(--i) * 40ms); }
@@ -12,5 +12,5 @@
 .bm-label:focus { outline: none; }
 .bm-label:focus-visible .bm-feld { stroke: #8a4e9c; stroke-width: 3; }
 .bm-name { font-size: var(--klein); font-weight: 600; fill: #2a1530; }
-.bm-zahl { font-size: var(--klein); font-weight: 750; fill: #2a1530; font-variant-numeric: tabular-nums; }
+.bm-zahl { font-size: var(--klein); font-weight: 620; fill: #2a1530; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .bm-blatt { animation: none; } }

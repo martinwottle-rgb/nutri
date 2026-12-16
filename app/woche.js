@@ -1,6 +1,7 @@
 // Seite Woche: Boxen verteilen (Ziehen nach 350 ms Halten oder Tippen), dazu sieben Tage (SPEC-4, Auftrag C).
 import { umbau } from './wachsen.js';
 import { zeichen } from './bilder.js';
+import { teller } from './fotos.js';
 import { baueWuensche, euro, oeffneWunsch } from './alltag.js';
 import { feder } from './bewegung.js';
 
@@ -141,7 +142,7 @@ export function zeigeWoche(ort, z, werkzeug) {
     c.type = 'button';
     c.dataset.fokus = `box:${b.id}`;
     c.setAttribute('aria-pressed', String(gewaehlt === b.id));
-    c.append(symbol('box'), baue('span', 'w-chip-name', `${b.titel} ×${b.frei}`), baue('span', 'w-chip-bis leise', `bis ${kurzTag(b.bis)}`));
+    c.append(teller(b.bild, 'w-teller'), baue('span', 'w-chip-name', `${b.titel} ×${b.frei}`), baue('span', 'w-chip-bis leise', `bis ${kurzTag(b.bis)}`));
     c.addEventListener('click', () => {
       gewaehlt = gewaehlt === b.id ? null : b.id;
       bestaetigt = false;
@@ -191,7 +192,7 @@ export function zeigeWoche(ort, z, werkzeug) {
     const tipp = baue('button', 'w-tipp');
     tipp.type = 'button';
     tipp.dataset.fokus = `zeile:${datum}:${p.id}`;
-    tipp.append(baue('span', 'w-platz leise', p.name));
+    const worte = baue('span', 'w-worte'); tipp.append(p.bild ? teller(p.bild) : baue('span', 'teller w-leer'), worte); worte.append(baue('span', 'w-platz leise', p.name));
 
     const gericht = baue('span', 'w-gericht');
     if (p.status === 'offen') {
@@ -202,7 +203,7 @@ export function zeigeWoche(ort, z, werkzeug) {
       if (p.fest) gericht.append(symbol('nadel'), ' ');
       gericht.append(document.createTextNode(p.titel ?? ''));
     }
-    tipp.append(gericht);
+    worte.append(gericht);
     tipp.addEventListener('click', () => tippe(datum, p));
     wrap.append(tipp);
 

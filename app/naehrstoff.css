@@ -6,7 +6,7 @@
 .n-prozent.n-kcal { color: var(--t-kcal); }
 
 .n-kopf { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
-.n-prozent { font-size: var(--gross); font-weight: 750; letter-spacing: -0.025em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.n-prozent { font-size: var(--gross); font-weight: 620; letter-spacing: -0.025em; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .n-mengen { font-size: var(--mittel); font-variant-numeric: tabular-nums; }
 
 .n-balken { position: relative; height: 14px; border-radius: 7px; background: var(--flaeche); overflow: hidden; }
@@ -14,11 +14,11 @@
 .n-plan { background: currentColor; opacity: 0.3; }
 .n-stand { background: currentColor; }
 
-.n-karte { background: var(--karte); border-radius: 20px; padding: 14px 16px; color: var(--text); font-size: var(--mittel); }
+.n-karte { padding: 4px 0 14px; border-bottom: 1px solid var(--linie); color: var(--text); font-size: var(--mittel); }
 .n-karte p { margin: 0; }
 .n-hinweis { margin: 0; font-size: var(--klein); }
 
-.n-abschnitt { margin: 6px 0 0; font-size: var(--mittel); font-weight: 700; }
+.n-abschnitt { margin: 6px 0 0; font-size: var(--mittel); font-weight: 600; }
 
 /* Makros im Einzelnen */
 .n-kh { color: #e0b000; }
@@ -26,7 +26,7 @@
 .n-teile { margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: var(--mittel); }
 .n-teile > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .n-teile dt { min-width: 0; }
-.n-teile dd { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.n-teile dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* Woche: Säulen, Linie bei 100 %, Wochentage darunter */
 .n-saeulen { display: flex; flex-direction: column; gap: 6px; }
@@ -37,7 +37,7 @@
 .n-linie { position: absolute; left: 0; right: 0; bottom: calc(100% / 1.3); border-top: 2px dashed var(--leise); pointer-events: none; }
 .n-wtage { display: flex; gap: 6px; }
 .n-wtage > span { flex: 1 1 0; min-width: 0; text-align: center; font-size: var(--klein); line-height: 1.2; color: var(--leise); }
-.n-wtag.n-fett { color: var(--text); font-weight: 750; }
+.n-wtag.n-fett { color: var(--text); font-weight: 620; }
 
 /* Woher und Viel davon */
 .n-liste { display: flex; flex-direction: column; gap: 6px; }
@@ -47,7 +47,7 @@
 .n-zeile .n-mengen { font-size: var(--klein); }
 .n-fuellung { position: absolute; left: 0; top: 0; bottom: 0; background: var(--flaeche); transition: width 500ms var(--aus); }
 .n-zeile-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-.n-zahl { font-size: var(--klein); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.n-zahl { font-size: var(--klein); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
   .n-balken > div, .n-fuellung, .n-saeule { transition: none; }

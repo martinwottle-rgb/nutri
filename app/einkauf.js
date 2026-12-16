@@ -3,7 +3,7 @@ import { zeichen } from './bilder.js';
 import { auswahl } from './bauteile.js';
 import { umbau, zeig } from './wachsen.js';
 import { wischbar } from './wisch.js';
-import { seiteHerein } from './bewegung.js';
+import { legeAb } from './bewegung.js';
 import { oeffneBlatt } from './blatt.js';
 import { oeffneVorratWahl } from './alltag.js';
 import { parseZahl } from './profil.js';
@@ -127,7 +127,7 @@ export function zeigeEinkauf(ort, z, werkzeug) {
     zeig(zeitEl, ansicht === 'liste');
     teilen.hidden = !hatOffenes(e);
     const teile = ansicht === 'liste' ? liste(e) : vorrat();
-    if (ansicht === gezeigt) umbau(inhalt, () => inhalt.replaceChildren(...teile)); else { inhalt.replaceChildren(...teile); if (gezeigt) seiteHerein([inhalt], ansicht === 'vorrat' ? 1 : -1); }
+    if (ansicht === gezeigt) umbau(inhalt, () => inhalt.replaceChildren(...teile)); else { if (gezeigt) legeAb(inhalt, inhalt); for (const k of [...inhalt.children]) if (!k.classList.contains('abgelegt')) k.remove(); inhalt.prepend(...teile); }
     gezeigt = ansicht;
 
     if (ziel) wurzel.querySelector(`[data-fokus="${CSS.escape(ziel)}"]`)?.focus({ preventScroll: true });

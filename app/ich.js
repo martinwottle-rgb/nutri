@@ -65,7 +65,7 @@ export function zeigeIch(ort, z, werkzeug) {
       liste.append(b);
     }
 
-    const neu = baue('button', 'knopf zweit', 'Mitesser anlegen');
+    const neu = baue('button', 'knopf zweit', 'Person hinzufügen');
     neu.type = 'button';
     neu.dataset.fokus = 'neu';
     neu.addEventListener('click', () => oeffneMitesser(z));
@@ -95,7 +95,7 @@ export function zeigeIch(ort, z, werkzeug) {
     quellen.dataset.fokus = 'quellen';
     quellen.addEventListener('click', oeffneQuellen);
 
-    umbau(wurzel, () => wurzel.replaceChildren(baue('h1', 'gross', 'Ich'), karte, baue('h2', 'w-abschnitt', 'Gewicht'), baueGewicht(z), baue('h2', 'w-abschnitt', 'Mitesser'), liste, neu, baue('h2', 'w-abschnitt', 'Gerichte'), baueGerichteListe(z), gericht, baue('h2', 'w-abschnitt', 'Profil'), profil, kueche, gelernt, baueDaten(z), quellen));
+    umbau(wurzel, () => wurzel.replaceChildren(baue('h1', 'gross', 'Ich'), karte, baue('h2', 'w-abschnitt', 'Gewicht'), baueGewicht(z), baue('h2', 'w-abschnitt', 'Wer isst mit?'), liste, neu, baue('h2', 'w-abschnitt', 'Gerichte'), baueGerichteListe(z), gericht, baue('h2', 'w-abschnitt', 'Profil'), profil, kueche, gelernt, baueDaten(z), quellen));
     fokusSetzen(merk);
     if (window.scrollY !== scroll) window.scrollTo(0, scroll);
   }

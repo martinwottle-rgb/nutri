@@ -1,6 +1,6 @@
 // Profil: Startwerte, Umwandlung für den Rechenkern und kleine Prüfhilfen.
 // Formeln kommen ausschließlich aus dem Kern.
-import { makroziele } from '../kern/bedarf.js';
+import { tagesziele } from '../kern/bedarf.js';
 
 /** Startwerte eines neuen Profils (frische Objekte bei jedem Aufruf). */
 export function neuesProfil() {
@@ -16,7 +16,9 @@ export function neuesProfil() {
     sport: { proWoche: 0, minuten: 60, intensitaet: 'mittel', kraft: false },
     mahlzeiten: 3,
     snacks: 1,
-    ziel: null,
+    ziel: 'halten',
+    muskeln: false,
+    gesund: false,
     zielgewicht: null,
     tempoId: null,
     kcal: null,
@@ -83,5 +85,14 @@ export function parseZahl(text) {
  */
 export function berechneZiele(profil) {
   if (!profil.ziel || !istZahl(profil.kcal)) return null;
-  return makroziele({ profil: kernProfil(profil), ziel: profil.ziel, kcal: profil.kcal });
+  return tagesziele({ profil: kernProfil(profil), ziel: profil.ziel, muskeln: profil.muskeln === true, kcal: profil.kcal });
+}
+
+/** Früher gab es nur ein Ziel. „Muskeln“ und „Gesünder essen“ sind jetzt Zusätze zur Richtung. Gibt eine Kopie zurück. */
+export function ausFrueherem(profil) {
+  const p = { ...profil, sport: { ...profil.sport } };
+  if (p.ziel === 'gesuender') Object.assign(p, { ziel: 'halten', gesund: true, tempoId: null });
+  if (p.ziel === 'muskelaufbau') Object.assign(p, { ziel: 'zunehmen', muskeln: true });
+  if (p.ziel == null) p.ziel = 'halten';
+  return p;
 }
