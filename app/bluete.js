@@ -1,6 +1,6 @@
 // Blatt „Blüte“ (SPEC-6, Auftrag C): acht Nährstoffe als Blume, Kombinationen.
 // Alle Werte kommen aus z.bilanz() bzw. z.bilanzWoche(). Kein Text, der die Bedienung erklärt.
-import { zeichen } from './bilder.js';
+import { kombiZeile } from './kombi.js';
 import { umbau } from './wachsen.js';
 import { oeffneBlatt } from './blatt.js';
 import { baueBlume, mikroWerte } from './blume.js';
@@ -15,22 +15,14 @@ function el(tag, klasse, text) {
   return e;
 }
 
-/** Kombinationen je Mahlzeit: Paare mit Marke, Pfeil nur sichtbar, Wort nur für Vorleser. */
-function kombiAbschnitt(liste) {
+/** Kombinationen je Mahlzeit, jede Zeile klappt ihre Erklärung auf */
+function kombiAbschnitt(liste, offen) {
   const abschnitt = el('section', 'bl-abschnitt');
   abschnitt.append(el('h3', 'bl-ueberschrift', 'Kombinationen'));
   for (const m of liste) {
-    abschnitt.append(el('h4', 'bl-mahlzeit', m.name));
-    for (const k of m.liste) {
-      const gut = k.art !== 'hemmt';
-      const marke = el('span', `bl-marke ${gut ? 'bl-gut' : 'bl-schlecht'}`);
-      const pfeil = el('span', null, zeichen(gut ? 'auf' : 'ab'));
-      pfeil.setAttribute('aria-hidden', 'true');
-      marke.append(`${k.ziel} `, pfeil, el('span', 'bl-nurvor', gut ? 'besser' : 'schlechter'));
-      const zeile = el('div', 'bl-kombi');
-      zeile.append(el('span', 'bl-kombitext', k.b ? `${k.b} + ${k.a}` : k.a), marke);
-      abschnitt.append(zeile);
-    }
+    const box = el('div', 'r-paare');
+    box.append(...m.liste.map((k, i) => kombiZeile(k, `${m.platz}:${k.id}:${i}`, offen)));
+    abschnitt.append(el('h4', 'bl-mahlzeit', m.name), box);
   }
   return abschnitt;
 }
@@ -39,16 +31,17 @@ function kombiAbschnitt(liste) {
  * Blatt „Blüte“.
  * @param {object} z Zustand aus app/zustand.js
  * @param {'tag'|'woche'} bereich
+ * @param {string} [tag] Datum
  */
-export function oeffneBluete(z, bereich = 'tag') {
-  let ab = null, rose = null, unten = null;
-  const daten = () => (bereich === 'woche' ? z.bilanzWoche() : z.bilanz());
-  const oeffne = (id) => oeffneNaehrstoff(z, id, bereich);
+export function oeffneBluete(z, bereich = 'tag', tag = z.datum) {
+  let ab = null, rose = null, unten = null; const offen = new Set();
+  const daten = () => (bereich === 'woche' ? z.bilanzWoche(tag) : z.bilanz(tag));
+  const oeffne = (id) => oeffneNaehrstoff(z, id, bereich, tag);
 
   /** Kombinationen neu setzen; das Diagramm bleibt, damit Fokus und Blätter bleiben. */
   const fuelleUnten = (d) => {
     const teile = [];
-    if (bereich !== 'woche' && d.kombinationen?.length) teile.push(kombiAbschnitt(d.kombinationen));
+    if (bereich !== 'woche' && d.kombinationen?.length) teile.push(kombiAbschnitt(d.kombinationen, offen));
     umbau(unten, () => unten.replaceChildren(...teile));
   };
 
@@ -56,7 +49,7 @@ export function oeffneBluete(z, bereich = 'tag') {
     titel: TITEL,
     fuelle: (inhalt) => {
       const d = daten();
-      rose = baueBlume({ beiTipp: oeffne });
+      rose = baueBlume({ beiTipp: oeffne, stand: true });
       rose.svg.dataset.teil = 'mikro'; rose.svg.dataset.kern = String(256 / 340);
       rose.setze(mikroWerte(d.naehrstoffe));
       const wrap = el('div', 'bl-wrap bm-grund');

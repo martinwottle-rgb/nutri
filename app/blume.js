@@ -40,8 +40,8 @@ function glas(p, i, farbe, deck) {
 
 /** Werte der Mikro-Blume aus z.bilanz().naehrstoffe */
 export const mikroWerte = (liste) => MIKRO.map(([id]) => {
-  const n = liste.find((x) => x.id === id), a = n?.ziel > 0 ? n.plan / n.ziel : 0;
-  return { id, laenge: a, text: `${n?.mindestens ? '≥\u00a0' : ''}${Math.round(a * 100).toLocaleString('de-DE')}\u00a0%` };
+  const n = liste.find((x) => x.id === id), teil = (v) => (n?.ziel > 0 ? v / n.ziel : 0), wert = n?.wert ?? n?.plan ?? 0, a = teil(wert);
+  return { id, laenge: teil(n?.plan ?? 0), stand: a, text: `${n?.mindestens && a > 0 ? '≥\u00a0' : ''}${Math.round(a * 100).toLocaleString('de-DE')}\u00a0%` };
 });
 /** [id, name] mit Farben versehen, reihum */
 export const bunt = (liste) => liste.map(([id, name], i) => [id, name, liste.length % 4 === 1 && i === liste.length - 1 ? FLIEDER : FARBEN[i % 4]]);
@@ -58,7 +58,7 @@ function ort(grad, lang) {
 
 /**
  * @param {{blaetter?: [id, name, farbe][], start?: number, breit?: number, klein?: boolean, kreis?: boolean, stand?: boolean, beiTipp?: (id: string) => void}} o
- *   start: Winkel des ersten Blatts; klein: nur das Bild; kreis: gestrichelte Linie bei 100 %; stand: Geplantes blass, Gegessenes voll; ohne beiTipp ist die Blume nur Bild
+ *   start: Winkel des ersten Blatts; klein: nur das Bild; kreis: gestrichelte Linie bei 100 %; stand: Geplantes blass, Gegessenes voll; Beschriftet wird das Gegessene; ohne beiTipp ist die Blume nur Bild
  * @returns {{svg: SVGElement, setze: (werte: {id, laenge: number, stand?: number, text?: string, zuViel?: boolean}[]) => void}} laenge 1 = Ziel
  */
 export function baueBlume({ blaetter = MIKRO, start = 0, breit = BREIT, klein = false, kreis: mitKreis = !klein, stand = false, beiTipp } = {}) {

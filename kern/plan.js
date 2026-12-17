@@ -1,6 +1,6 @@
 // Tagesplan: Plätze, Kartenstapel, Neuberechnung, Mitesser und Vorkochen (SPEC-4). Reines JS ohne DOM, Daten kommen von außen.
 import { aehnlich, begrenze, geraeteReichen, passtFilter, teuer } from './alltag.js';
-import { gesamtbedarf, grundumsatz } from './bedarf.js';
+import { gesamtbedarf } from './bedarf.js';
 import { alsMahlzeit, passend, titel, varianten, werteVon, zutatName } from './gerichte.js';
 import { komponente, summe } from './naehrwerte.js';
 import { optimiere } from './optimierer.js';
@@ -28,14 +28,20 @@ const HAUPT = {
   4: ['fruehstueck', 'fruehstueck2', 'mittag', 'abend'],
   5: ['fruehstueck', 'fruehstueck2', 'mittag', 'abend', 'abend2'],
 };
-const NAMEN = { fruehstueck: 'Frühstück', fruehstueck2: '2. Frühstück', mittag: 'Mittag', abend: 'Abend', abend2: 'Spät', snack: 'Snack', snack2: 'Snack 2', snack3: 'Snack 3' };
-const artVon = (id) => id.replace(/\d$/, '');
+const NAMEN = { fruehstueck: 'Frühstück', fruehstueck2: '2. Frühstück', mittag: 'Mittag', abend: 'Abend', abend2: 'Spät' };
+const artVon = (id) => id.replace(/\d+$/, '');
+/** Snacks gibt es beliebig viele: snack, snack2, snack3 und so weiter */
+const PLATZ = /^(fruehstueck2?|mittag|abend2?|snack([2-9]|[1-9]\d{1,2})?)$/;
+const platzInfo = (id) => ({ id, art: artVon(id), name: NAMEN[id] || 'Snack', haupt: artVon(id) !== 'snack' });
+const snackNr = (id) => Number(id.slice(5) || 1);
+/** Reihenfolge am Tag: erst die Mahlzeiten, dann die Snacks */
+const rang = (id) => (artVon(id) === 'snack' ? 100 + snackNr(id) : Object.keys(NAMEN).indexOf(id));
 
 /** Mahlzeitenplätze eines Tages. @returns {{id: string, art: string, name: string, haupt: boolean}[]} */
 export function plaetzeFuer(profil) {
   const haupt = HAUPT[Math.min(5, Math.max(1, profil.mahlzeiten || 3))];
-  const snacks = ['snack', 'snack2', 'snack3'].slice(0, profil.snacks || 0);
-  return [...haupt, ...snacks].map((id) => ({ id, art: artVon(id), name: NAMEN[id], haupt: artVon(id) !== 'snack' }));
+  const snacks = Array.from({ length: profil.snacks || 0 }, (_, i) => (i ? `snack${i + 1}` : 'snack'));
+  return [...haupt, ...snacks].map(platzInfo);
 }
 
 /** Datum als JJJJ-MM-TT in Ortszeit. */
@@ -65,7 +71,7 @@ export function gleicheTagAn(tag, profil) {
   const soll = [...plaetzeFuer(profil).map((p) => p.id), ...(tag.dazu || [])];
   const alt = new Map(tag.plaetze.map((p) => [p.id, p]));
   const bleibt = tag.plaetze.filter((p) => !soll.includes(p.id) && p.status !== 'offen').map((p) => p.id);
-  const reihe = Object.keys(NAMEN).filter((id) => soll.includes(id) || bleibt.includes(id));
+  const reihe = [...new Set([...soll, ...bleibt])].sort((a, b) => rang(a) - rang(b));
   tag.plaetze = reihe.map((id) => alt.get(id) || { id, status: 'offen', karte: null, topf: null, gast: null, hand: null, weg: [] });
   return tag;
 }
@@ -119,7 +125,7 @@ const mal = (w, f) => Object.fromEntries(Object.entries(w).map(([k, v]) => [k, v
  */
 export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], naehrstoffe = null }) {
   const nachId = new Map(gerichte.map((g) => [g.id, g]));
-  const plaetze = new Map(Object.keys(NAMEN).map((id) => [id, { id, art: artVon(id), name: NAMEN[id], haupt: artVon(id) !== 'snack' }]));
+  const plaetze = { has: (id) => PLATZ.test(id), get: platzInfo };
   const ziele = profil.ziele;
   const merkerPassend = new Map(), merkerMahlzeit = new Map();
 
@@ -212,25 +218,6 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
   const topfVon = (id, k) => k.toepfe.find((t) => t.id === id);
   const werteSlot = (p, k) => (p.karte.fremd ? p.karte.fremd.werte : p.topf ? mal(topfProGramm(topfVon(p.topf, k)), p.karte.gegart) : werteKarte(p.karte, p.gast));
 
-  /**
-   * Kalorien, die ein Tag vom Vortag übernimmt: nur nach Auswärtsessen und nur bei über 10 % zu viel.
-   * Die Hälfte, höchstens 8 % des Ziels und nie unter den Grundumsatz.
-   */
-  const ausgleich = (datum, k) => {
-    const gestern = k.tage?.[plusTage(datum, -1)];
-    if (!gestern || !gestern.plaetze.some((p) => p.karte?.fremd && p.karte.fremd.art !== 'aus')) return 0;
-    const summe = gestern.plaetze.filter((p) => p.karte && p.status !== 'offen').reduce((s, p) => s + werteSlot(p, k).kcal, 0) + (pufferWerte(gestern.datum)?.kcal || 0);
-    const zuViel = summe - ziele.kcal;
-    if (zuViel <= ziele.kcal * 0.1) return 0;
-    const boden = profil.gewicht ? Math.max(0, ziele.kcal - grundumsatz(profil)) : Infinity;
-    return Math.round(Math.min(zuViel / 2, ziele.kcal * 0.08, boden));
-  };
-  /** Ziele eines Tages: der Ausgleich geht von Fett und Kohlenhydraten ab, Eiweiß bleibt. */
-  const zieleFuer = (tag, k) => {
-    const a = ausgleich(tag.datum, k);
-    return a ? { ...ziele, kcal: ziele.kcal - a, fett: ziele.fett - (a * 0.4) / 9, kh: ziele.kh - (a * 0.6) / 4 } : ziele;
-  };
-
   /** Optimierer-Eingabe: Festes zählt voll, alles noch nicht Gegessene ist verstellbar. ersatz ersetzt einen Platz. */
   const eingabe = (tag, k, ersatz) => {
     const fest = [], offen = [], puffer = pufferWerte(tag.datum);
@@ -249,7 +236,7 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
         offen.push({ ...m, varianten: varianten.map((v) => ({ ...v, komponenten: v.komponenten.map((x) => (x.id in hand ? { ...x, min: hand[x.id], max: hand[x.id], standard: hand[x.id] } : x)) })) });
       }
     }
-    let z = zieleFuer(tag, k);
+    let z = ziele;
     // Fällt etwas aus oder ist etwas Fremdes dabei, wachsen die übrigen Mahlzeiten im gleichen Verhältnis
     if (tag.plaetze.some((p) => p.karte?.fremd)) {
       const anteil = (id) => ANTEIL[plaetze.get(id).art], rest = z.kcal - fest.reduce((s, w) => s + w.kcal, 0);
@@ -339,11 +326,11 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
   const makroDetail = (daten, k, einzeln) => {
     const tage = daten.map((d) => k.tage[d]).filter((t) => t && (einzeln || zaehlt(t, k))), n = Math.max(1, tage.length);
     const slots = tage.flatMap((t) => {
-      const puffer = pufferWerte(t.datum);
+      const puffer = t.ohnePuffer ? null : pufferWerte(t.datum);
       return [...t.plaetze.filter((p) => p.karte && (einzeln || p.status !== 'offen')).map((p) => ({ id: p.id, name: plaetze.get(p.id).name, teile: teile(p, k) })), ...(puffer ? [{ id: 'puffer', name: 'Puffer', teile: [{ name: 'Puffer', werte: puffer, ohne: true }] }] : [])];
     });
     const alle = slots.flatMap((s) => s.teile), f = naehrstoffe.fein(alle), je = new Map();
-    for (const s of slots) { const m = je.get(s.id) || { id: s.id, name: s.name, kcal: 0 }; m.kcal += naehrstoffe.fein(s.teile).werte.kcal / n; je.set(s.id, m); }
+    for (const s of slots) { const snack = artVon(s.id) === 'snack', id = snack ? 'snack' : s.id, m = je.get(id) || { id, name: snack ? 'Snacks' : s.name, kcal: 0 }; m.kcal += naehrstoffe.fein(s.teile).werte.kcal / n; je.set(id, m); }
     return { werte: Object.fromEntries(Object.entries(f.werte).map(([x, w]) => [x, w / n])), mindestens: f.mindestens, mahlzeiten: [...je.values()], quellen: (id) => naehrstoffe.makroQuellen(alle, id).map((q) => ({ ...q, wert: q.wert / n })) };
   };
   /** Makros eines vollen Tages oder null */
@@ -464,7 +451,7 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
     const mit = tag.plaetze.filter((p) => p.karte);
     const plan = werte(mit);
     if (puffer) for (const n of KERN) plan[n] += puffer[n];
-    const ziel = zieleFuer(tag, k), ab = (n) => Math.abs(plan[n] / ziel[n] - 1);
+    const ziel = ziele, ab = (n) => Math.abs(plan[n] / ziel[n] - 1);
     return { ziele: ziel, plan, stand: werte(mit.filter((p) => p.status === 'gegessen')), puffer: puffer ? puffer.kcal : 0, imRahmen: ab('kcal') <= 0.05 && ['eiweiss', 'fett', 'kh'].every((n) => ab(n) <= 0.1) };
   };
 
@@ -473,10 +460,18 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
     if (!tag.plaetze.some((p) => p.karte?.fremd) || tag.plaetze.some((p) => !p.karte)) return 0;
     const u = uebersicht(tag, k), f = u.ziele.kcal - u.plan.kcal; return f >= u.ziele.kcal * 0.07 ? Math.round(f) : 0;
   };
-  /** Legt einen weiteren Snackplatz an. @returns {string|null} id */
+  /** Legt einen weiteren Snackplatz an. @returns {string} id */
   const snackDazu = (tag) => {
-    const id = ['snack', 'snack2', 'snack3'].find((x) => !tag.plaetze.some((p) => p.id === x)); if (!id) return null;
+    let n = 1; while (tag.plaetze.some((p) => p.id === (n > 1 ? `snack${n}` : 'snack'))) n++; const id = n > 1 ? `snack${n}` : 'snack';
     tag.dazu = [...(tag.dazu || []), id]; gleicheTagAn(tag, profil); return id;
+  };
+
+  /** Nimmt einen Snack heraus. Die übrigen rücken auf, damit kein dazugelegter Platz leer zurückbleibt. Verändert tag. */
+  const snackWeg = (tag, id) => {
+    const l = tag.plaetze.filter((p) => artVon(p.id) === 'snack'), i = l.findIndex((p) => p.id === id); if (i < 0) return;
+    const leer = { status: 'offen', karte: null, topf: null, gast: null, hand: null, weg: [] }, rest = l.filter((p) => p.id !== id).map(({ id: _, ...p }) => p), neu = l.map((p, n) => ({ id: p.id, ...(rest[n] || leer) }));
+    const letzter = neu.at(-1).id; if (tag.dazu?.includes(letzter)) { neu.pop(); tag.dazu = tag.dazu.filter((x) => x !== letzter); }
+    tag.plaetze = [...tag.plaetze.filter((p) => artVon(p.id) !== 'snack'), ...neu];
   };
 
   // ---------- Anzeige und Kochen ----------
@@ -577,5 +572,5 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
     return true;
   };
 
-  return { plaetze, gericht: (id) => nachId.get(id), gewuerze: (id, gastId) => passendFuer(id, gastId).gewuerze, stapel, legeVor, schneller, kosten, schlageVor, rechneMengen, uebersicht, luecke, snackDazu, portion, skaliere, zutaten, unterschied, beschreibe, kocheVor, legeBox, saeubere, topfStand, topfGeht, werteSlot, ausgleich, teile, makroDetail, makrosVon, bilanzTag, bilanzWoche, kombinationen, erklaere: (x) => naehrstoffe.erklaere(x), quellen: (l, id) => naehrstoffe.quellen(l, id), reich: (id) => naehrstoffe.reich(id, profil, gerichte) };
+  return { plaetze, gericht: (id) => nachId.get(id), gewuerze: (id, gastId) => passendFuer(id, gastId).gewuerze, stapel, legeVor, schneller, kosten, schlageVor, rechneMengen, uebersicht, luecke, snackDazu, snackWeg, portion, skaliere, zutaten, unterschied, beschreibe, kocheVor, legeBox, saeubere, topfStand, topfGeht, werteSlot, teile, makroDetail, makrosVon, bilanzTag, bilanzWoche, kombinationen, erklaere: (x) => naehrstoffe.erklaere(x), quellen: (l, id) => naehrstoffe.quellen(l, id), reich: (id) => naehrstoffe.reich(id, profil, gerichte) };
 }

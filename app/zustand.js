@@ -69,6 +69,11 @@ export async function ladeZustand(profil) {
 
   const tag = (d = datum) => (s.tage[d] ??= neuerTag(profil, d));
   const platz = (id = platzId, d = datum) => tag(d).plaetze.find((p) => p.id === id);
+  const istSnack = (id) => /^snack\d*$/.test(id || '');
+  /** 'snacks' steht für die Liste aller Snacks. Wird dort etwas eingetragen, nimmt es den ersten freien Platz oder einen neuen. */
+  const SNACKS = 'snacks';
+  const freierSnack = (d) => tag(d).plaetze.find((p) => istSnack(p.id) && (p.status === 'offen' || p.karte?.fremd?.art === 'aus'))?.id ?? planer.snackDazu(tag(d));
+  const echterPlatz = (id, d = datum) => (id === SNACKS ? freierSnack(d) : id);
   /** Zutaten, die zu Hause oder in gewählten Mahlzeiten ab heute vorkommen */
   const daSet = () => new Set([...Object.keys(s.zuhause).map(zutatVon), ...Object.values(s.tage).filter((t) => t.datum >= heute).flatMap((t) => t.plaetze.filter((p) => p.status === 'gewaehlt' && p.karte?.gramm).flatMap((p) => Object.keys(p.karte.gramm).filter((x) => p.karte.gramm[x] > 0)))]);
   const k = (d = datum) => ({
@@ -104,8 +109,11 @@ export async function ladeZustand(profil) {
   const tragEin = () => {
     for (const w of s.wuensche) for (let i = 0; i < 14; i++) {
       const d = plusTage(heute, i); if (wochentag(d) !== w.wochentag || d < w.seit) continue;
-      if (!s.tage[d] && !plaetzeFuer(profil).some((p) => p.id === w.platz)) continue;
-      const p = tag(d).plaetze.find((x) => x.id === w.platz); if (!p || p.status !== 'offen' || p.ohne === w.id) continue;
+      if (!s.tage[d] && !istSnack(w.platz) && !plaetzeFuer(profil).some((p) => p.id === w.platz)) continue;
+      // Ein Snack bekommt irgendeinen freien Platz, aber je Tag nur einmal und nicht wieder, wenn er gelöscht wurde
+      const frei = istSnack(w.platz) && w.karte.fremd?.art !== 'aus';
+      if (frei && (tag(d).ohne?.includes(w.id) || tag(d).plaetze.some((x) => x.ohne === w.id))) continue;
+      const p = tag(d).plaetze.find((x) => x.id === (frei ? freierSnack(d) : w.platz)); if (!p || p.status !== 'offen' || p.ohne === w.id) continue;
       Object.assign(p, { status: 'gewaehlt', karte: wunschKarte(w), ohne: w.id, topf: null, gast: null, hand: null, gebucht: null });
       planer.saeubere(tag(d), k(d)); if (p.karte) tagMitMengen(d);
     }
@@ -116,7 +124,7 @@ export async function ladeZustand(profil) {
     for (const t of Object.values(s.tage)) if (tageZwischen(heute, t.datum) >= 0) planer.saeubere(t, k());
     for (const d of Object.keys(s.filter)) if (d < heute) delete s.filter[d];
     tragEin(); rechne();
-    if (!tag().plaetze.some((p) => p.id === platzId)) platzId = ersterOffener();
+    if (platzId !== SNACKS && !tag().plaetze.some((p) => p.id === platzId)) platzId = ersterOffener();
   };
 
   // ---------- Gewicht ----------
@@ -170,19 +178,29 @@ export async function ladeZustand(profil) {
   };
   const AUS = { art: 'aus', titel: 'Ausgelassen', symbol: '', gramm: 0, werte: { kcal: 0, eiweiss: 0, fett: 0, kh: 0, ballaststoffe: 0 } };
   /** Nach einer Änderung an einem anderen Tag: dort neu rechnen und hier auch */
-  const rechneNach = (d) => { if (d !== datum) tagMitMengen(d); rechne(); };
+  const rechneNach = (d) => { if (d !== datum && d >= heute) tagMitMengen(d); rechne(); };
+  /** Nach dem Eintragen: bei den Snacks bleiben, sonst weiter zur nächsten Mahlzeit. Andere Tage ändern die Ansicht nicht. */
+  const weiterNach = (id, d) => { if (d === datum) platzId = istSnack(id) ? SNACKS : ersterOffener(); };
 
   // ---------- Gemerktes und Ansehen ----------
   const schluesselVon = (c) => c.topf || c.gericht;
   /** Karten der angegebenen Schlüssel für diesen Platz, auch wenn sie hier weggelegt sind */
-  const kartenVon = (schluessel) => { const p = platz(), weg = p.weg; if (!schluessel.length || p.status !== 'offen') return []; p.weg = []; try { const l = planer.stapel(tag(), platzId, k(), new Set(schluessel)); return schluessel.map((x) => l.find((c) => schluesselVon(c) === x)).filter(Boolean); } finally { p.weg = weg; } };
+  const kartenVon = (schluessel) => { const p = platz(), weg = p?.weg; if (!schluessel.length || p?.status !== 'offen') return []; p.weg = []; try { const l = planer.stapel(tag(), platzId, k(), new Set(schluessel)); return schluessel.map((x) => l.find((c) => schluesselVon(c) === x)).filter(Boolean); } finally { p.weg = weg; } };
   const vergiss = (schluessel) => { s.gemerkt = s.gemerkt.filter((x) => x !== schluessel); };
   /** Wer nur geblättert hat, bekommt seine Wahl zurück (p.alt) */
   const stelleZurueck = () => { let n = 0; for (const t of Object.values(s.tage)) for (const p of t.plaetze) if (p.alt) { if (p.status === 'offen') { Object.assign(p, { status: 'gewaehlt' }, p.alt); n++; } delete p.alt; } return n; };
   const legeOben = (c, rest) => { planer.legeVor(platz(), c); planer.rechneMengen(tag(), k()); return [c, ...rest]; };
 
-  const stapel = () => (stapelMerker ??= platz().status === 'offen' ? planer.stapel(tag(), platzId, k()) : []);
+  const stapel = () => (stapelMerker ??= platz()?.status === 'offen' ? planer.stapel(tag(), platzId, k()) : []);
   // ---------- Bilanz ----------
+  /** Ein Tag zum Ansehen. Vergangenes ohne Vorschläge, die nie gegessen wurden, Kommendes mit frischen Vorschlägen. */
+  const sichtTag = (d) => {
+    if (d < heute) { const t = s.tage[d]; return t ? { ...t, plaetze: t.plaetze.map((p) => (p.status === 'offen' ? { ...p, karte: null, topf: null } : p)) } : neuerTag(profil, d); }
+    const t = tag(d); if (d !== datum && t.plaetze.some((p) => !p.karte)) planer.schlageVor(t, k(d)); return t;
+  };
+  /** Woraus die Zahlen bestehen: bis heute das Gegessene, solange noch nichts gegessen ist und an kommenden Tagen das Geplante */
+  const grundTag = (d) => { const t = sichtTag(d); return d <= heute && t.plaetze.some((p) => p.status === 'gegessen') ? { ...t, ohnePuffer: true, plaetze: t.plaetze.filter((p) => p.status === 'gegessen') } : t; };
+  const mitWert = (l, d) => l.map((x) => ({ ...x, wert: d <= heute ? x.stand : x.plan }));
   /** Montag bis Sonntag der Woche, in der d liegt */
   const wocheVon = (d) => { const mo = plusTage(d, -((wochentag(d) + 6) % 7)); return [0, 1, 2, 3, 4, 5, 6].map((n) => plusTage(mo, n)); };
   const eiweissInfo = (e) => ({ score: e.score, limitierend: e.limitierend ? AMINO[e.limitierend] : null, aminos: Object.entries(e.quoten).map(([id, wert]) => ({ id, name: AMINO[id], wert })).sort((a, b) => a.wert - b.wert) });
@@ -192,12 +210,27 @@ export async function ladeZustand(profil) {
     // ---------- Sichten (nur lesen) ----------
     get datum() { return datum; },
     get heute() { return heute; },
-    get platzId() { return platzId; },
+    /** Gewählter Platz. 'snacks' ist die Liste; ein einzelner Snack steht nur vorn, solange dafür gewischt wird. */
+    get platzId() { return istSnack(platzId) && platz()?.status !== 'offen' ? SNACKS : platzId; },
     get profil() { return profil; },
     get mitesser() { return s.mitesser; },
     get kannZurueck() { return rueck !== null; },
     /** Plätze des Tages: [{id, name, status, titel|null, gast, topf}] */
     plaetze: (d = datum) => (s.tage[d] ? s.tage[d].plaetze.map((p) => ({ id: p.id, name: planer.plaetze.get(p.id).name, status: p.status, gast: p.gast, topf: p.topf, fest: !!p.karte?.fest && p.status !== 'offen', titel: p.karte && p.status !== 'offen' ? karteInfo(p.karte, p).titel : null, bild: p.karte && p.status !== 'offen' ? karteInfo(p.karte, p) : null })) : plaetzeFuer(profil).map((p) => ({ id: p.id, name: p.name, status: 'offen', gast: null, topf: null, fest: false, titel: null, bild: null }))),
+    /** Alle Snacks eines Tages ohne Ausgelassenes: [{id, status, fremd, titel, kcal, bild}] */
+    snacks: (d = datum) => (s.tage[d]?.plaetze || []).filter((p) => istSnack(p.id) && p.karte && p.karte.fremd?.art !== 'aus').map((p) => { const i = karteInfo(p.karte, p); return { id: p.id, status: p.status, fremd: !!p.karte.fremd, titel: i.titel, kcal: i.werte.kcal, bild: i }; }),
+    /** Nimmt einen Snack heraus, der Rest des Tages gleicht aus */
+    loescheSnack(id, d = datum) {
+      const t = tag(d), p = platz(id, d); if (!p) return; merkeRueck();
+      if (p.status === 'gegessen') gibZurueck(p); if (p.ohne) t.ohne = [...(t.ohne || []), p.ohne];
+      if (p.status === 'offen' && !t.dazu?.includes(id)) { z.lassAus(id, d); platzId = SNACKS; melde('snack'); return; } // Vorschlag aus dem Plan: heute keinen
+      planer.snackWeg(t, id); merke('snack_weg', { datum: d, platz: id }); rechneNach(d); if (d === datum) platzId = SNACKS; melde('snack');
+    },
+    /** Vergangene Tage, neueste zuerst: [{datum, kcal, ziel, plaetze}]. Offenes steht mit drin, damit man es nachtragen kann. */
+    vergangen: (n) => Array.from({ length: n }, (_, i) => plusTage(heute, -1 - i)).filter((d) => d >= z.fruehester).map((d) => ({ datum: d, kcal: z.bilanzKcal(d), ziel: profil.ziele.kcal, plaetze: z.plaetze(d) })),
+    bilanzKcal: (d) => planer.uebersicht(sichtTag(d), k(d)).stand.kcal,
+    /** Erster Tag mit Einträgen, mindestens eine Woche zurück */
+    get fruehester() { return [plusTage(heute, -7), ...Object.values(s.tage).filter((t) => t.plaetze.some((p) => p.status !== 'offen')).map((t) => t.datum)].sort()[0]; },
     /** {ziele, plan, stand, puffer, imRahmen}; plan enthält Vorschläge und Puffer, stand nur Gegessenes */
     uebersicht: () => planer.uebersicht(tag(), k()),
     /** Oberste n Karten des offenen Platzes, fertig beschrieben */
@@ -205,16 +238,16 @@ export async function ladeZustand(profil) {
     /** Gemerkte Gerichte, die auf diesen Platz passen, zuletzt gemerkte zuerst */
     gemerkte: () => { const oben = stapel()[0]; return kartenVon(s.gemerkt).filter((c) => !oben || schluesselVon(c) !== schluesselVon(oben)).slice(0, 4).map((c) => ({ ...karteInfo(c, { gast: platz().gast, topf: c.topf }), schluessel: schluesselVon(c) })); },
     /** Belegter Platz oder oberste Karte mit allem fürs Rezept */
-    rezept: (id = platzId) => {
-      const p = platz(id);
-      if (!p.karte) return null;
+    rezept: (id = platzId, d = datum) => {
+      const p = platz(id, d);
+      if (!p?.karte) return null;
       const info = karteInfo(p.karte, p), t = p.topf ? s.toepfe.find((x) => x.id === p.topf) : null, gastId = t ? t.gast : p.gast;
       if (p.karte.fremd) return { ...info, platz: id, status: p.status, gast: null, gastName: null, hand: {}, varianteId: null, zutaten: [], gewuerze: [], schritte: [], vorkochen: false, topfInfo: null };
       const da = new Set([...info.vorhanden]);
       return {
-        ...info, portion: t ? null : Math.round(planer.portion(p.karte, p.gast)), kosten: profil.budget ? planer.kosten(p, k()) : null, kombinationen: planer.kombinationen(p, k()).map((x) => ({ ...x, mehr: planer.erklaere(x) })), platz: id, status: p.status, gast: gastId, gastName: gastId ? (s.mitesser.find((m) => m.id === gastId)?.name ?? 'Gast') : null, hand: p.hand || {}, varianteId: p.karte.variante,
-        zutaten: planer.zutaten(p, id, k()), gewuerze: planer.gewuerze(p.karte.gericht, gastId), schritte: schritte(planer.gericht(p.karte.gericht), da), quelle: planer.gericht(p.karte.gericht).quelle || null,
-        vorkochen: info.mealprep.tage > 0, topfInfo: t ? { ...planer.topfStand(t, s.tage), id: t.id, portionen: t.portionen, gekocht: t.gekocht, gewogen: t.gewogen, geschaetzt: Math.round(t.schaetz.ich + t.schaetz.gast), kochtag: t.gekocht === datum, mindestens: Object.values(s.tage).flatMap((x) => x.plaetze).filter((x) => x.topf === t.id && x.status !== 'offen').length } : null,
+        ...info, portion: t ? null : Math.round(planer.portion(p.karte, p.gast)), kosten: profil.budget ? planer.kosten(p, k(d)) : null, kombinationen: planer.kombinationen(p, k(d)).map((x) => ({ ...x, mehr: planer.erklaere(x) })), platz: id, status: p.status, gast: gastId, gastName: gastId ? (s.mitesser.find((m) => m.id === gastId)?.name ?? 'Gast') : null, hand: p.hand || {}, varianteId: p.karte.variante,
+        zutaten: planer.zutaten(p, id, k(d)), gewuerze: planer.gewuerze(p.karte.gericht, gastId), schritte: schritte(planer.gericht(p.karte.gericht), da), quelle: planer.gericht(p.karte.gericht).quelle || null,
+        vorkochen: info.mealprep.tage > 0, topfInfo: t ? { ...planer.topfStand(t, s.tage), id: t.id, portionen: t.portionen, gekocht: t.gekocht, gewogen: t.gewogen, geschaetzt: Math.round(t.schaetz.ich + t.schaetz.gast), kochtag: t.gekocht === d, mindestens: Object.values(s.tage).flatMap((x) => x.plaetze).filter((x) => x.topf === t.id && x.status !== 'offen').length } : null,
       };
     },
     /** Töpfe mit freien Portionen: [{id, titel, frei, portion g, bis, einfrieren, bild}] */
@@ -279,7 +312,7 @@ export async function ladeZustand(profil) {
     },
     /** Gewählte Mahlzeit wieder freigeben. Eine Box wandert zurück in den Vorrat. */
     oeffne(id = platzId) { rueck = null; Object.assign(platz(id), { status: 'offen', karte: null, topf: null, gast: null, hand: null }); platzId = id; merke('geoeffnet'); rechne(); melde('platz'); },
-    gegessen(id, ja) { rueck = null; if (ja) ziehAb(platz(id)); else gibZurueck(platz(id)); platz(id).status = ja ? 'gegessen' : 'gewaehlt'; merke(ja ? 'gegessen' : 'nicht_gegessen', { platz: id, gericht: platz(id).karte.gericht }); rechne(); if (ja) platzId = ersterOffener(); melde('gegessen'); },
+    gegessen(id, ja, d = datum) { rueck = null; const p = platz(id, d); if (ja) ziehAb(p); else gibZurueck(p); p.status = ja ? 'gegessen' : 'gewaehlt'; merke(ja ? 'gegessen' : 'nicht_gegessen', { datum: d, platz: id, gericht: p.karte.gericht }); rechneNach(d); if (ja) weiterNach(id, d); melde('gegessen'); },
     setzeVariante(id, variante) { rueck = null; const p = platz(id); p.karte = { ...p.karte, variante, gramm: {} }; p.hand = null; rechne(); melde('rezept'); },
     /** Menge einer Zutat von Hand (g roh, eigene Portion); der Rest des Tages gleicht aus. */
     setzeMenge(id, zutat, gramm) { rueck = null; const p = platz(id); p.hand = { ...p.hand, [zutat]: gramm }; rechne(); melde('menge'); },
@@ -349,19 +382,20 @@ export async function ladeZustand(profil) {
     merkeTeller({ name, symbol = 'teller', teile }) { s.eigene.teller = [{ id: neueId('a'), name, symbol, teile: kopie(teile) }, ...(s.eigene.teller || []).filter((t) => t.name !== name)].slice(0, 200); melde('eigene'); },
     loescheTeller(id) { s.eigene.teller = (s.eigene.teller || []).filter((t) => t.id !== id); melde('eigene'); },
     /** Andere Menge oder andere Teile für schon eingetragenes Auswärtiges */
-    aendereFremd(id, was) { rueck = null; const p = platz(id); if (!p?.karte?.fremd) return; p.karte = { ...p.karte, fremd: fremdVon(was) }; merke('ersetzt', { platz: id, titel: was.titel }); rechne(); melde('ersetzt'); },
+    aendereFremd(id, was, d = datum) { rueck = null; const p = platz(id, d); if (!p?.karte?.fremd) return; p.karte = { ...p.karte, fremd: fremdVon(was) }; merke('ersetzt', { datum: d, platz: id, titel: was.titel }); rechneNach(d); melde('ersetzt'); },
     /** Belegt einen Platz mit Auswärtigem oder einem Produkt. {titel, symbol, gramm, code|zutat} oder {titel, symbol, teile}. Heute gilt es als gegessen. */
-    ersetze(id, was, d = datum) {
-      const p = platz(id, d), { titel, gramm, code, zutat } = was; if (!p) return; merkeRueck();
+    ersetze(wo, was, d = datum) {
+      merkeRueck(); const id = echterPlatz(wo, d), p = platz(id, d), { titel, gramm, code, zutat } = was; if (!p) { rueck = null; return; }
+      if (p.status === 'gegessen') gibZurueck(p);
       Object.assign(p, { status: d <= heute ? 'gegessen' : 'gewaehlt', topf: null, gast: null, hand: null, gebucht: null, karte: { gericht: null, variante: null, fremd: fremdVon(was) } });
-      merke('ersetzt', { platz: id, titel, gramm, code: code || null, zutat: zutat || null }); rechneNach(d); platzId = ersterOffener(); melde('ersetzt');
+      merke('ersetzt', { platz: id, titel, gramm, code: code || null, zutat: zutat || null }); rechneNach(d); weiterNach(id, d); melde('ersetzt');
     },
     /** Mahlzeit fällt aus, der Rest des Tages gleicht aus. */
     lassAus(id, d = datum) {
       const t = tag(d), p = platz(id, d); if (!p) return; merkeRueck();
       if (t.dazu?.includes(id)) { t.dazu = t.dazu.filter((x) => x !== id); Object.assign(p, { status: 'offen', karte: null, topf: null, gast: null, hand: null }); planer.saeubere(t, k(d)); } // ein dazugelegter Snack verschwindet wieder
       else Object.assign(p, { status: d > heute ? 'gewaehlt' : 'gegessen', topf: null, gast: null, hand: null, gebucht: null, karte: { gericht: null, variante: null, fremd: kopie(AUS) } });
-      merke('ausgelassen', { platz: id, datum: d }); if (!platz()) platzId = t.plaetze[0].id; rechneNach(d); platzId = ersterOffener(); melde('ersetzt');
+      merke('ausgelassen', { platz: id, datum: d }); if (!platz()) platzId = t.plaetze[0].id; rechneNach(d); if (d === datum) platzId = ersterOffener(); melde('ersetzt');
     },
     /** Wochentage (0 = Sonntag), an denen diese Mahlzeit immer ausfällt */
     ausTage: (id) => s.wuensche.filter((w) => w.platz === id && w.karte.fremd?.art === 'aus').map((w) => w.wochentag),
@@ -369,13 +403,13 @@ export async function ladeZustand(profil) {
       for (const w of s.wuensche.filter((x) => x.platz === id && (x.karte.fremd?.art === 'aus' ? !tage.includes(x.wochentag) : tage.includes(x.wochentag)))) z.loescheWunsch(w.id);
       const neu = tage.filter((x) => !z.ausTage(id).includes(x)); if (!neu.length) return;
       for (const x of neu) s.wuensche.push({ id: neueId('w'), wochentag: x, platz: id, seit: heute, karte: { gericht: null, variante: null, fremd: kopie(AUS) } });
-      merke('ausgelassen', { platz: id, tage }); tragEin(); rechne(); if (istAus(platz())) platzId = ersterOffener(); melde('wunsch');
+      merke('ausgelassen', { platz: id, tage }); tragEin(); rechne(); if (!platz() || istAus(platz())) platzId = ersterOffener(); melde('wunsch');
     },
     /** Fehlen trotz größerer Portionen Kalorien, weil etwas ausfällt? Dann lohnt ein weiterer Snack. @returns {number} kcal oder 0 */
     luecke: (d = datum) => (s.tage[d] && d >= heute ? planer.luecke(s.tage[d], k(d)) : 0),
     /** Legt einen weiteren Snack an und öffnet ihn */
     snackDazu(d = datum) {
-      rueck = null; const id = planer.snackDazu(tag(d)); if (!id) return;
+      rueck = null; const id = planer.snackDazu(tag(d));
       stelleZurueck(); datum = d; platzId = id; merke('snack_dazu', { datum: d, platz: id }); rechne(); melde('platz');
     },
     /** Verschiebt eine gewählte Mahlzeit auf denselben Platz am Folgetag. Liegt dort schon etwas Gewähltes, tauschen beide. @returns {boolean} */
@@ -390,10 +424,10 @@ export async function ladeZustand(profil) {
       merke('verschoben', { platz: id }); rechne(); platzId = id; melde('ersetzt'); return true;
     },
     /** Eigenes Gericht auf einen Platz legen */
-    nimmGericht(id, gericht) {
-      const g = planer.gericht(gericht); if (!g) return; merkeRueck();
-      const v = varianten(g)[0]; Object.assign(platz(id), { status: 'gewaehlt', topf: null, gast: null, hand: null, gebucht: null, karte: { gericht, variante: v.id, gramm: Object.fromEntries(v.komponenten.map((x) => [x.zutat, x.standard])) } });
-      planer.saeubere(tag(), k()); const ok = !!platz(id).karte; merke('genommen', { gericht, platz: id }); rechne(); if (ok) platzId = ersterOffener(); melde('genommen'); return ok;
+    nimmGericht(wo, gericht, d = datum) {
+      const g = planer.gericht(gericht); if (!g) return; merkeRueck(); const id = echterPlatz(wo, d);
+      const v = varianten(g)[0]; Object.assign(platz(id, d), { status: d < heute ? 'gegessen' : 'gewaehlt', topf: null, gast: null, hand: null, gebucht: null, karte: { gericht, variante: v.id, gramm: Object.fromEntries(v.komponenten.map((x) => [x.zutat, x.standard])) } });
+      planer.saeubere(tag(d), k(d)); const ok = !!platz(id, d).karte; merke('genommen', { datum: d, gericht, platz: id }); rechneNach(d); if (ok) weiterNach(id, d); melde('genommen'); return ok;
     },
 
     // ---------- Alltag: Filter, Küche, Schneller ----------
@@ -413,7 +447,7 @@ export async function ladeZustand(profil) {
     // ---------- Wunschessen ----------
     /** Suche über alles: [{art: 'gericht'|'auswaerts'|'lebensmittel', name, zahl, ...}], Gerichte zuerst. */
     sucheWunsch(text, id) {
-      const art = planer.plaetze.get(id).art, w = text.toLocaleLowerCase('de-DE').trim();
+      const art = planer.plaetze.get(id === SNACKS ? 'snack' : id).art, w = text.toLocaleLowerCase('de-DE').trim();
       const g = sucheGerichte(gerichte, vorrat, profil, text, titel).map((x) => ({ art: 'gericht', ...x, haupt: haupt(planer.gericht(x.gericht)), kcal: Math.round(werteVon(q.db, vorrat, varianten(planer.gericht(x.gericht)).find((v) => v.id === x.variante)).kcal), passt: planer.gericht(x.gericht).mahlzeit.includes(art) }));
       const teller = sucheTeller(text, s.eigene.teller).map((x) => ({ art: 'teller', name: x.name, symbol: x.symbol, teile: kopie(x.teile), kcal: Math.round(z.tellerWerte(x.teile).kcal) })), schon = new Set(teller.map((x) => x.name));
       const a = w.length < 2 ? [] : [...z.kleines, ...z.auswaerts].filter((x) => x.name.toLocaleLowerCase('de-DE').includes(w) && !schon.has(x.name)).map((x) => ({ art: 'auswaerts', name: x.name, kcal: Math.round((x.kcal * x.portionen[1]) / 100), ort: x }));
@@ -423,15 +457,15 @@ export async function ladeZustand(profil) {
      * Legt ein Wunschessen fest auf einen Platz. was: {gericht, variante} oder {titel, symbol, gramm, code|zutat}. jedeWoche wiederholt es.
      * @returns {boolean} false, wenn das Gericht nicht zu den Ausschlüssen passt
      */
-    wuensche(d, id, was, jedeWoche = false) {
-      const p = platz(id, d); if (!p || p.status === 'gegessen') return false;
-      rueck = null;
+    wuensche(d, wo, was, jedeWoche = false) {
+      const id = echterPlatz(wo, d), p = platz(id, d); if (!p || (p.status === 'gegessen' && d >= heute)) return false;
+      rueck = null; if (p.status === 'gegessen') gibZurueck(p);
       const karte = was.gericht ? { gericht: was.gericht, variante: was.variante, gramm: Object.fromEntries(varianten(planer.gericht(was.gericht)).find((v) => v.id === was.variante).komponenten.map((x) => [x.zutat, x.standard])) }
         : { gericht: null, variante: null, fremd: fremdVon(was) };
       let w = null; if (jedeWoche) { for (const x of s.wuensche.filter((y) => y.platz === id && y.wochentag === wochentag(d))) z.loescheWunsch(x.id); w = { id: neueId('w'), wochentag: wochentag(d), platz: id, seit: d, karte }; s.wuensche.push(w); }
-      Object.assign(p, { status: 'gewaehlt', topf: null, gast: null, hand: null, gebucht: null, ...(w ? { ohne: w.id } : {}), karte: { ...kopie(karte), fest: true, ...(w ? { wunsch: w.id } : {}) } });
-      planer.saeubere(tag(d), k(d)); const ok = !!p.karte; if (ok) planer.rechneMengen(tag(d), k(d)); else if (w) s.wuensche.pop();
-      tragEin(); rechne(); merke('wunsch', { datum: d, platz: id, gericht: was.gericht || null, titel: was.titel || null, woechentlich: jedeWoche }); melde('wunsch'); return ok;
+      Object.assign(p, { status: d < heute ? 'gegessen' : 'gewaehlt', topf: null, gast: null, hand: null, gebucht: null, ...(w ? { ohne: w.id } : {}), karte: { ...kopie(karte), fest: true, ...(w ? { wunsch: w.id } : {}) } });
+      planer.saeubere(tag(d), k(d)); const ok = !!p.karte; if (ok && d >= heute) planer.rechneMengen(tag(d), k(d)); else if (!ok && w) s.wuensche.pop();
+      tragEin(); rechne(); if (ok && d === datum && wo === SNACKS) platzId = SNACKS; merke('wunsch', { datum: d, platz: id, gericht: was.gericht || null, titel: was.titel || null, woechentlich: jedeWoche }); melde('wunsch'); return ok;
     },
     /** Wiederkehrendes: [{id, wochentag, platz (Name), name}] */
     get wuenscheListe() { return s.wuensche.filter((w) => planer.plaetze.has(w.platz) && (w.karte.fremd || planer.gericht(w.karte.gericht))).map((w) => ({ id: w.id, wochentag: w.wochentag, platz: planer.plaetze.get(w.platz).name, name: karteInfo(w.karte, {}).titel })).sort((a, b) => ((a.wochentag + 6) % 7) - ((b.wochentag + 6) % 7)); },
@@ -511,16 +545,16 @@ export async function ladeZustand(profil) {
      * naehrstoffe: [{id, name, einheit, gruppe: 'vitamine'|'mineralstoffe', art: 'empfehlung'|'obergrenze'|'hinweis', ziel, stand, plan, mindestens}]
      * eiweiss: {score: Zahl|null (1 = Muster erfüllt), limitierend: Name|null, aminos: [{id, name, wert}] schwächste zuerst}
      */
-    bilanz() { const u = planer.uebersicht(tag(), k()), b = planer.bilanzTag(tag(), k()); return { ziele: u.ziele, plan: u.plan, stand: u.stand, naehrstoffe: b.naehrstoffe, eiweiss: eiweissInfo(b.eiweiss), kombinationen: b.kombinationen }; },
+    bilanz(d = datum) { const t = sichtTag(d), u = planer.uebersicht(t, k(d)), b = planer.bilanzTag(t, k(d)); return { ziele: u.ziele, plan: u.plan, stand: u.stand, wert: d <= heute ? u.stand : u.plan, naehrstoffe: mitWert(b.naehrstoffe, d), eiweiss: eiweissInfo(b.eiweiss), kombinationen: b.kombinationen.map((m) => ({ ...m, liste: m.liste.map((x) => ({ ...x, mehr: planer.erklaere(x) })) })) }; },
     /** Mittel je Tag über Montag bis Sonntag, nur Tage mit genug Gewähltem. {zahl, tage: [{datum, gilt}], ziele, plan (Makros), naehrstoffe, eiweiss} */
-    bilanzWoche() { const w = planer.bilanzWoche(wocheVon(datum), k(datum)); return { zahl: w.zahl, tage: w.tage.map((t) => ({ datum: t.datum, gilt: !!t.werte })), ziele: profil.ziele, plan: w.makros, naehrstoffe: w.naehrstoffe, eiweiss: eiweissInfo(w.eiweiss) }; },
+    bilanzWoche(d = datum) { const w = planer.bilanzWoche(wocheVon(d), k(d)); return { zahl: w.zahl, tage: w.tage.map((t) => ({ datum: t.datum, gilt: !!t.werte })), ziele: profil.ziele, plan: w.makros, naehrstoffe: w.naehrstoffe, eiweiss: eiweissInfo(w.eiweiss) }; },
     /**
      * Ein Nährstoff genauer. bereich 'tag' oder 'woche'.
      * {...Zeile aus naehrstoffe, quellen: [{name, wert, anteil}] bis fünf, reich: [{name, gramm, wert}] bis fünf, tage: [{datum, wert|null}], ergaenzen: boolean (vegan und B12)}
      */
-    naehrstoff(id, bereich = 'tag') {
-      const w = planer.bilanzWoche(wocheVon(datum), k(datum)), b = bereich === 'woche' ? w : planer.bilanzTag(tag(), k());
-      return { ...b.naehrstoffe.find((x) => x.id === id), quellen: planer.quellen(b.teile, id).slice(0, 5), reich: planer.reich(id), tage: w.tage.map((t) => ({ datum: t.datum, wert: t.werte ? t.werte.find((x) => x.id === id).plan : null })), ergaenzen: id === 'vit_b12' && profil.form === 'vegan' };
+    naehrstoff(id, bereich = 'tag', d = datum) {
+      const w = planer.bilanzWoche(wocheVon(d), k(d)), b = bereich === 'woche' ? w : planer.bilanzTag(sichtTag(d), k(d)), teile = bereich === 'woche' ? w.teile : planer.bilanzTag(grundTag(d), k(d)).teile;
+      return { ...(bereich === 'woche' ? b.naehrstoffe : mitWert(b.naehrstoffe, d)).find((x) => x.id === id), quellen: planer.quellen(teile, id).slice(0, 5), reich: planer.reich(id), tage: w.tage.map((t) => ({ datum: t.datum, wert: t.werte ? t.werte.find((x) => x.id === id).plan : null })), ergaenzen: id === 'vit_b12' && profil.form === 'vegan' };
     },
 
     /**
@@ -528,9 +562,9 @@ export async function ladeZustand(profil) {
      * {id, name, einheit, ziel, plan, stand, tage: [{datum, wert|null}], quellen: wie oben,
      *  blaetter: [{id, name, laenge: 1 = Ziel, text, zuViel}], kreis: boolean (100-%-Linie), zeilen: [{name, text, zuViel}]}
      */
-    makro(id, bereich = 'tag') {
-      const woche = bereich === 'woche', tage = wocheVon(datum), w = woche ? planer.bilanzWoche(tage, k(datum)) : null, u = woche ? null : planer.uebersicht(tag(), k());
-      const ziele = woche ? profil.ziele : u.ziele, d = planer.makroDetail(woche ? tage : [datum], k(datum), !woche), v = d.werte;
+    makro(id, bereich = 'tag', am = datum) {
+      const woche = bereich === 'woche', tage = wocheVon(am), w = woche ? planer.bilanzWoche(tage, k(am)) : null, u = woche ? null : planer.uebersicht(sichtTag(am), k(am));
+      const ziele = woche ? profil.ziele : u.ziele, d = planer.makroDetail(woche ? tage : [am], woche ? k(am) : { ...k(am), tage: { ...s.tage, [am]: grundTag(am) } }, !woche), v = d.werte;
       const g = (x, n) => `${x < 10 ? x.toLocaleString('de-DE', { maximumFractionDigits: 1 }) : Math.round(x).toLocaleString('de-DE')}\u00a0${n}`, ab = (n) => (d.mindestens[n] ? '≥\u00a0' : '');
       const blatt = (n, name, ziel, grenze = false) => ({ id: n, name, laenge: v[n] / ziel, text: `${ab(n)}${Math.round(100 * v[n] / ziel)}\u00a0%`, zuViel: grenze && v[n] > ziel });
       const zeile = (n, name, ziel, grenze = false) => ({ name, text: `${ab(n)}${g(v[n], 'g')}${ziel ? ` / ${grenze ? 'max. ' : ''}${g(ziel, 'g')}` : ''}`, zuViel: grenze && v[n] > ziel });
@@ -549,12 +583,12 @@ export async function ladeZustand(profil) {
         blaetter = [blatt('ballaststoffe', 'Ballaststoffe', ziele.ballaststoffe), blatt('staerke', 'Stärke', rest), blatt('zugesetzt', 'Zugesetzter Zucker', ziele.zuckerMax, true)];
         zeilen = [zeile('staerke', 'Stärke'), zeile('zucker', 'Zucker gesamt'), zeile('zugesetzt', 'Zugesetzter Zucker', ziele.zuckerMax, true), zeile('ballaststoffe', 'Ballaststoffe', ziele.ballaststoffe)];
       } else {
-        const a = eiweissInfo(woche ? w.eiweiss : planer.bilanzTag(tag(), k()).eiweiss).aminos, reihe = ['phetyr', 'trp', 'val', 'thr', 'ile', 'metcys', 'his', 'lys', 'leu'];
+        const a = eiweissInfo(woche ? w.eiweiss : planer.bilanzTag(grundTag(am), k(am)).eiweiss).aminos, reihe = ['phetyr', 'trp', 'val', 'thr', 'ile', 'metcys', 'his', 'lys', 'leu'];
         blaetter = reihe.map((x) => a.find((y) => y.id === x)).filter(Boolean).map((x) => ({ id: x.id, name: x.name, laenge: x.wert, text: `${Math.round(100 * x.wert)}\u00a0%`, zuViel: false })); zeilen = [];
       }
       return {
-        id, name: { kcal: 'Kalorien', eiweiss: 'Eiweiß', kh: 'Kohlenhydrate', fett: 'Fett' }[id], einheit: id === 'kcal' ? 'kcal' : 'g', ziel: ziele[id], plan: woche ? w.makros[id] : u.plan[id], stand: woche ? w.makros[id] : u.stand[id],
-        tage: tage.map((x) => ({ datum: x, wert: planer.makrosVon(x, k(datum))?.[id] ?? null })), quellen: d.quellen(id).slice(0, 5), blaetter, kreis, zeilen,
+        id, name: { kcal: 'Kalorien', eiweiss: 'Eiweiß', kh: 'Kohlenhydrate', fett: 'Fett' }[id], einheit: id === 'kcal' ? 'kcal' : 'g', ziel: ziele[id], plan: woche ? w.makros[id] : u.plan[id], stand: woche ? w.makros[id] : u.stand[id], wert: woche ? w.makros[id] : (am <= heute ? u.stand : u.plan)[id],
+        tage: tage.map((x) => ({ datum: x, wert: planer.makrosVon(x, k(am))?.[id] ?? null })), quellen: d.quellen(id).slice(0, 5), blaetter, kreis, zeilen,
       };
     },
 

@@ -1,5 +1,6 @@
 /* Wischen zum Löschen (wisch.js) */
 .wisch { position: relative; overflow: clip; border-radius: 16px; flex: none; }
+.h-snackliste > .wisch, .w-tage .wisch { border-radius: 0; }
 .wisch-zeile { touch-action: pan-y; position: relative; user-select: none; -webkit-user-select: none; }
 .wisch-weg { position: absolute; right: 0; top: 0; bottom: 0; border: 0; border-radius: 16px; background: #8a4e9c; color: #fff; display: grid; place-items: center; overflow: hidden; cursor: pointer; font-size: 22px; }
 .wisch-weg[hidden] { display: none; }

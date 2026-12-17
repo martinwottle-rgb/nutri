@@ -1,14 +1,19 @@
 // Seite Woche: Boxen verteilen (Ziehen nach 350 ms Halten oder Tippen), dazu sieben Tage (SPEC-4, Auftrag C).
 import { umbau } from './wachsen.js';
 import { zeichen } from './bilder.js';
+import { auswahl } from './bauteile.js';
+import { oeffneTeller } from './teller.js';
 import { teller } from './fotos.js';
 import { baueWuensche, euro, oeffneWunsch } from './alltag.js';
 import { oeffneVorkochen } from './vorkochen.js';
 import { feder } from './bewegung.js';
+import { wischbar } from './wisch.js';
 
 const HALTEN = 350;
 const WEG = 8;
 const RAND = 80;
+const WOCHE = 7;
+let sicht = 'geplant'; // 'geplant' | 'gegessen', bleibt über Seitenwechsel erhalten
 const WOCHENTAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 
 // Verhindert das Scrollen, solange ein Chip gezogen wird (passive: false beim Hinzufügen).
@@ -52,7 +57,16 @@ export function zeigeWoche(ort, z, werkzeug) {
   const kopfEl = baue('div', 'a-kopf'), kostenEl = baue('span', 'a-kosten'), wuenscheEl = baue('div');
   const vorkochen = baue('button', 'knopf zweit w-vorkochen'); vorkochen.type = 'button'; vorkochen.dataset.fokus = 'vorkochen'; vorkochen.append(zeichen('box'), 'Vorkochen'); vorkochen.addEventListener('click', () => oeffneVorkochen(z));
   kopfEl.append(baue('h1', 'gross', 'Woche'), kostenEl);
-  wurzel.append(kopfEl, vorkochen, boxZeile, tageEl, wuenscheEl);
+  const geplant = baue('div', 'w-teil'), gegessen = baue('div', 'w-tage'); let wieviel = WOCHE;
+  const sichtEl = auswahl({ name: 'Ansicht', klasse: 'seg', wert: sicht, optionen: [{ id: 'geplant', text: 'Geplant' }, { id: 'gegessen', text: 'Gegessen' }], beiAenderung: (id) => { sicht = id; wechsle(); } });
+  geplant.append(vorkochen, boxZeile, tageEl, wuenscheEl); geplant.hidden = sicht !== 'geplant'; gegessen.hidden = !geplant.hidden;
+  wurzel.append(kopfEl, sichtEl, geplant, gegessen);
+  /** Die andere Ansicht kommt von ihrer Seite herein */
+  function wechsle() {
+    const an = sicht === 'geplant' ? geplant : gegessen; geplant.hidden = an !== geplant; gegessen.hidden = an !== gegessen; kostenEl.hidden = an !== geplant; if (an === gegessen) zeichneGegessen(); window.scrollTo(0, 0);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) an.animate([{ translate: `${an === geplant ? -40 : 40}px 0`, opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+  }
+  kostenEl.hidden = sicht !== 'geplant';
   ort.append(wurzel);
 
   let gewaehlt = null; // Topf-Id der gewählten Box (Tippweg)
@@ -97,7 +111,7 @@ export function zeigeWoche(ort, z, werkzeug) {
     const g = z.kosten(), jede = baueWuensche(z);
     umbau(wurzel, () => {
       zeichneBoxen();
-      zeichneTage();
+      zeichneTage(); if (sicht === 'gegessen') zeichneGegessen();
       wuenscheEl.replaceChildren(...(jede ? [jede] : []));
       wuenscheEl.hidden = !jede;
     });
@@ -183,6 +197,40 @@ export function zeigeWoche(ort, z, werkzeug) {
       tageEl.append(karte);
     }
     markiere(gewaehlt);
+  }
+
+  // ---------- Gegessen ----------
+  const zahl = (v) => Math.round(v).toLocaleString('de-DE');
+  /** Vergangene Tage, gestern zuerst. Was fehlt, lässt sich nachtragen. */
+  function zeichneGegessen() {
+    const tage = z.vergangen(wieviel), heute = z.plaetze(z.heute).filter((p) => p.status === 'gegessen' && !p.bild?.aus);
+    const teile = [...(heute.length ? [{ datum: z.heute, kcal: z.bilanzKcal(z.heute), plaetze: heute }] : []), ...tage].map((t) => {
+      const karte = baue('section', 'w-tag'), kopf = baue('div', 'w-tag-kopf'), snack = (p) => /^snack/.test(p.id); karte.dataset.datum = `g:${t.datum}`;
+      kopf.append(baue('h2', 'w-tag-name', t.datum === z.heute ? 'Heute' : t.datum === z.plusTage(z.heute, -1) ? 'Gestern' : tagName(t.datum)), baue('span', 'w-tag-kcal', `${zahl(t.kcal)} kcal`)); karte.append(kopf);
+      for (const p of t.plaetze) if (!(snack(p) && (p.status === 'offen' || p.bild?.aus))) karte.append(gegessenZeile(t.datum, p));
+      if (t.datum !== z.heute) karte.append(nachtragen(t.datum, 'snacks', 'Snack')); return karte;
+    });
+    if (z.plusTage(z.heute, -wieviel) > z.fruehester) { const b = baue('button', 'knopf zweit', 'Mehr'); b.type = 'button'; b.dataset.fokus = 'mehr'; b.addEventListener('click', () => { wieviel += WOCHE; zeichneGegessen(); }); teile.push(b); }
+    umbau(gegessen, () => gegessen.replaceChildren(...teile));
+  }
+  /** Leerer Platz: Antippen trägt nach */
+  function nachtragen(datum, id, name) {
+    const wrap = baue('div', 'w-zeile'), b = baue('button', 'w-tipp w-nach'); b.type = 'button'; b.dataset.fokus = `nach:${datum}:${id}`; b.setAttribute('aria-label', `${name} nachtragen`);
+    const kreis = baue('span', 'teller w-leer'); kreis.append(symbol('plus')); b.append(kreis, baue('span', 'w-platz leise', name)); b.addEventListener('click', () => werkzeug.oeffneErsatz(id, datum)); wrap.append(b); return wrap;
+  }
+  function gegessenZeile(datum, p) {
+    if (p.status === 'offen') return nachtragen(datum, p.id, p.name);
+    const wrap = baue('div', 'w-zeile'), tipp = baue('button', 'w-tipp'), worte = baue('span', 'w-worte'), b = p.bild, da = p.status === 'gegessen'; tipp.type = 'button'; tipp.dataset.fokus = `gegessen:${datum}:${p.id}`;
+    const unten = baue('span', 'w-platz leise', b.aus ? p.name : `${p.name}, ${zahl(b.werte.kcal)} kcal`), name = baue('span', 'w-gericht', p.titel); if (!da) name.classList.add('leise');
+    worte.append(unten, name); tipp.append(b.aus ? baue('span', 'teller w-leer') : teller(b), worte); wrap.append(tipp);
+    tipp.addEventListener('click', () => {
+      if (da && b.fremd && b.teile?.length) oeffneTeller(z, { titel: p.titel, symbol: b.symbol, teile: b.teile, knopfText: 'Fertig', beiFertig: (was) => z.aendereFremd(p.id, was, datum) });
+      else if (da && !b.fremd) werkzeug.oeffneRezept(p.id, datum); else werkzeug.oeffneErsatz(p.id, datum);
+    });
+    // Geplant, aber nie abgehakt
+    if (!da) { const ja = baue('button', 'rund w-rueck', symbol('haken')); ja.type = 'button'; ja.dataset.fokus = `ja:${datum}:${p.id}`; ja.setAttribute('aria-label', `${p.titel} gegessen`); ja.addEventListener('click', () => z.gegessen(p.id, true, datum)); wrap.append(ja); }
+    if (/^snack/.test(p.id)) { const h = wischbar(wrap, () => z.loescheSnack(p.id, datum), p.titel); h.dataset.fokus = `w:${datum}:${p.titel}`; return h; }
+    return wrap;
   }
 
   function zeile(datum, p) {

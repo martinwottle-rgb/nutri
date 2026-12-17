@@ -26,7 +26,7 @@ const fremdOk = (f) => istObjekt(f) && text(f.titel) && istObjekt(f.werte) && Ob
 const karteOk = (c) => istObjekt(c) && (c.fremd ? fremdOk(c.fremd) : text(c.gericht) && (c.gramm === undefined || mengen(c.gramm)) && (c.gegart === undefined || c.gegart === null || zahl(c.gegart, 0, 1e5)) && (c.gramm !== undefined || zahl(c.gegart, 0, 1e5)));
 /** Wünsche merken sich das Gericht, die Mengen rechnet erst der Tag. */
 const wunschOk = (c) => istObjekt(c) && (c.fremd ? fremdOk(c.fremd) : text(c.gericht) && text(c.variante));
-const platzId = (x) => typeof x === 'string' && /^(fruehstueck2?|mittag|abend2?|snack[23]?)$/.test(x);
+const platzId = (x) => typeof x === 'string' && /^(fruehstueck2?|mittag|abend2?|snack([2-9]|[1-9]\d{1,2})?)$/.test(x);
 const platzOk = (p) => istObjekt(p) && platzId(p.id) && ['offen', 'gewaehlt', 'gegessen'].includes(p.status) && liste(p.weg, (x) => text(x)) && (p.karte === null || p.karte === undefined ? p.status === 'offen' : karteOk(p.karte)) && (!p.hand || mengen(p.hand)) && (!p.topf || text(p.topf)) && (!p.gast || text(p.gast));
 const tagOk = (t, d) => istObjekt(t) && datum(d) && t.datum === d && liste(t.plaetze, platzOk) && (t.dazu === undefined || liste(t.dazu, platzId));
 const topfOk = (t) => istObjekt(t) && text(t.id) && text(t.gericht) && datum(t.gekocht) && mengen(t.gramm) && zahl(t.portionen, 1, 50) && istObjekt(t.schaetz) && zahl(t.schaetz.ich, 0, 1e5) && zahl(t.schaetz.gast, 0, 1e5) && istObjekt(t.werte) && text(t.variante) && (t.gewogen === null || t.gewogen === undefined || zahl(t.gewogen, 1, 1e5));

@@ -27,6 +27,7 @@
 .r-paar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--linie); font-size: var(--klein); }
 .r-paar span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .r-auf { flex: none; font-weight: 600; color: var(--r-eiweiss); }
+.r-auf.r-ab { color: var(--r-rest); }
 
 .r-original { display: grid; place-items: center; text-decoration: none; }
 

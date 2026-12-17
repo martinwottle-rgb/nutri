@@ -1,8 +1,8 @@
-// Rezeptblatt: Bild und Werte, Variante, Mitkochen, Portionen, Zutaten, Kochen oder Teller, Schritte, Knopf unten.
+// Rezeptblatt: Bild und Werte, Variante, Mitkochen, Portionen, Zutaten oder meine Portion, Schritte, Knopf unten.
 // Gezeichnet wird abschnittweise. Was gerade gegriffen oder fokussiert ist, bleibt im DOM, damit Ziehen und Tippen nicht abbrechen.
-import { zeichen } from './bilder.js';
 import { bildFeld, foto } from './fotos.js';
 import { euro } from './alltag.js';
+import { kombiZeile } from './kombi.js';
 import { auswahl, dickerBalken, zaehler } from './bauteile.js';
 import { rollzahl } from './bewegung.js';
 import { umbau, zeig } from './wachsen.js';
@@ -42,9 +42,10 @@ function schluesselSeg(gruppe, prefix, optionen) {
  * Öffnet das Rezept eines Platzes als Blatt. Jede Änderung zeichnet die Abschnitte neu.
  * @param {object} z Zustand aus app/zustand.js
  * @param {string} platzId
+ * @param {string} [tag] anderer Tag, nur zum Nachlesen von Gegessenem
  */
-export function oeffneRezept(z, platzId) {
-  const anfang = z.rezept(platzId);
+export function oeffneRezept(z, platzId, tag = z.datum) {
+  const anfang = z.rezept(platzId, tag);
   if (!anfang) return;
   const gerichtId = anfang.id;
   let blatt = null, inhalt = null, ab = null, vorbei = false, ansicht = 'kochen';
@@ -185,21 +186,8 @@ export function oeffneRezept(z, platzId) {
     return teile;
   };
 
-  /** Erklärung einer Kombination. Bei Eiweiß mit der knappen Aminosäure, 100 % deckt den Bedarf. */
-  const warumTeil = ({ text, amino, zeilen }) => {
-    const e = el('div', 'r-warum'); e.append(el('p', null, text)); if (!amino) return e;
-    const tab = el('div', 'r-tab'); tab.append(el('span'), el('span', 'r-kopf', 'Eiweiß'), el('span', 'r-kopf', amino));
-    zeilen.forEach((x, i) => { const k = i === zeilen.length - 1 ? ' r-zus' : ''; tab.append(el('span', k.trim(), x.name), el('span', `r-zahl${k}`, `${x.eiweiss.toLocaleString('de-DE', { maximumFractionDigits: 1 })} g`), el('span', `r-zahl${k}`, `${Math.round(100 * x.wert)} %`)); });
-    e.append(tab); return e;
-  };
   /** Was sich in dieser Mahlzeit gut ergänzt, höchstens zwei. Hemmendes steht nur in der Bilanz. */
-  const paarTeile = (r) => (r.kombinationen || []).filter((x) => x.art !== 'hemmt' && x.b).slice(0, 2).map((x) => {
-    const e = el('button', 'r-paar'), auf = el('span', 'r-auf', `${x.ziel} `), warum = warumTeil(x.mehr), huelle = el('div');
-    e.type = 'button'; e.dataset.schluessel = `paar:${x.id}`; auf.append(zeichen('auf')); e.append(el('span', null, `${x.b} + ${x.a}`), auf, zeichen('klapp'));
-    warum.hidden = !offen.has(x.id); e.setAttribute('aria-expanded', String(!warum.hidden));
-    e.addEventListener('click', () => { const an = !offen.has(x.id); if (an) offen.add(x.id); else offen.delete(x.id); e.setAttribute('aria-expanded', String(an)); zeig(warum, an); });
-    huelle.append(e, warum); return huelle;
-  });
+  const paarTeile = (r) => (r.kombinationen || []).filter((x) => x.art !== 'hemmt' && x.b).slice(0, 2).map((x) => kombiZeile(x, x.id, offen));
 
   const zeile = (x) => {
     const e = el('div', 'r-zeile');
@@ -242,7 +230,7 @@ export function oeffneRezept(z, platzId) {
 
   const kochenTeile = (r) => {
     const box = r.topfInfo, nurBox = box && !box.kochtag, teller = nurBox || ansicht === 'teller', mitGast = teller && !!r.gast;
-    const optionen = [{ id: 'kochen', text: 'Kochen' }, { id: 'teller', text: 'Teller' }];
+    const optionen = [{ id: 'kochen', text: 'Zutaten' }, { id: 'teller', text: 'Meine Portion' }];
     const seg = schluesselSeg(auswahl({
       name: 'Ansicht', optionen, wert: ansicht, klasse: 'seg',
       beiAenderung: (id) => { ansicht = id; zeichne(); },
@@ -265,14 +253,14 @@ export function oeffneRezept(z, platzId) {
 
   const fussKnopf = (r) => {
     if (r.status === 'offen') return knopf('Nehmen', null, 'fuss', () => { z.nimm(r.topf || r.id); schliesse(); });
-    if (r.status === 'gewaehlt' && z.datum > z.heute) return null; // Essen kann man erst am Tag selbst
-    if (r.status === 'gewaehlt') return knopf('Gegessen', null, 'fuss', () => z.gegessen(platzId, true));
-    return knopf('Doch nicht gegessen', 'zweit', 'fuss', () => z.gegessen(platzId, false));
+    if (r.status === 'gewaehlt' && tag > z.heute) return null; // Essen kann man erst am Tag selbst
+    if (r.status === 'gewaehlt') return knopf('Gegessen', null, 'fuss', () => z.gegessen(platzId, true, tag));
+    return knopf('Doch nicht gegessen', 'zweit', 'fuss', () => { z.gegessen(platzId, false, tag); if (tag < z.heute) schliesse(); });
   };
 
   function zeichne(grund) {
     if (vorbei) return;
-    const r = z.rezept(platzId);
+    const r = z.rezept(platzId, tag);
     if (!r || r.id !== gerichtId || grund === 'genommen') { schliesse(); return; }
     const k = schluessel(), oben = inhalt.scrollTop;
     blatt?.setzeTitel(r.titel);

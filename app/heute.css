@@ -81,3 +81,13 @@ body.voll { overflow: hidden; overscroll-behavior: none; }
 .h-leer { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 18px; padding: 0 24px calc(var(--leiste) + 22px); background: var(--grund); }
 .h-leer-text { font-size: var(--gross); font-weight: 620; letter-spacing: -0.02em; }
 @media (prefers-reduced-motion: reduce) { .h-bogen { transition: none; } }
+
+/* Snacks: Liste statt Karte, unten der Knopf */
+.h-snacks { background: var(--grund); }
+.h-snackliste { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; padding: calc(148px + env(safe-area-inset-top)) 24px calc(var(--leiste) + 94px); }
+.h-snacks .knopf { gap: 8px; }
+.h-summe { padding-bottom: 10px; font-variant-numeric: tabular-nums; }
+.h-snack { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--linie); background: var(--grund); }
+.h-snack-tipp { flex: 1; min-width: 0; min-height: 72px; display: flex; align-items: center; gap: 14px; padding: 8px 0; border: 0; background: none; color: inherit; font-size: var(--mittel); text-align: left; cursor: pointer; }
+.h-snacks .h-knoepfe::before { content: ""; position: absolute; z-index: -1; inset: -28px -24px calc(0px - var(--leiste) - 18px); background: linear-gradient(transparent, var(--grund) 28px); pointer-events: none; }
+@media (max-width: 359.98px) { .h-leiste .auswahl.gleitend { width: max-content; min-width: 100%; } .h-leiste .auswahl.gleitend .auswahl-opt { flex: 1 0 auto; padding: 0 8px; } }

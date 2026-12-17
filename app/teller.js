@@ -66,7 +66,7 @@ export function oeffneTeller(z, { titel = '', symbol = 'teller', teile: start = 
       });
       gruppen.append(...alle.map((x) => x.g)); baueGanz(); rechne();
       const bild = foto(karte).name ? [bildFeld(karte, 'x-bild')] : [];
-      box.append(...bild, ...(name ? [feld] : []), werte, ganz, gruppen, schalter({ name: 'Merken', wert: merke, beiAenderung: (an) => { merke = an; } }), ...(woche ? [schalter({ name: woche, wert: false, beiAenderung: (an) => { jede = an; } })] : []), ja);
+      box.append(...bild, ...(name ? [feld] : []), werte, ganz, gruppen, schalter({ name: 'Mahlzeit speichern', wert: merke, beiAenderung: (an) => { merke = an; } }), ...(woche ? [schalter({ name: woche, wert: false, beiAenderung: (an) => { jede = an; } })] : []), ja);
     } });
   }
 }

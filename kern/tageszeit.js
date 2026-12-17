@@ -6,7 +6,7 @@ const ENDE = { fruehstueck: 11, mittag: 15, snack: 20, abend: 20 };
 const SPAET = 22;
 
 /** Ist die Mahlzeit um diese Stunde vorbei? 'fruehstueck2' zählt wie 'fruehstueck', nur das Spätessen bleibt bis zum Schluss. */
-export const istVorbei = (platzId, stunde) => stunde >= (platzId === 'abend2' ? SPAET : ENDE[String(platzId).replace(/\d$/, '')] ?? 24);
+export const istVorbei = (platzId, stunde) => stunde >= (platzId === 'abend2' ? SPAET : ENDE[String(platzId).replace(/\d+$/, '')] ?? 24);
 
 /**
  * Womit die App beginnt. @param {{id: string, status: string}[]} plaetze Mahlzeiten von heute

@@ -5,7 +5,8 @@ import { baueFilter, filterAn } from './alltag.js';
 import { oeffneTeller } from './teller.js';
 import { auswahl } from './bauteile.js';
 import { feder, gummi, tempoMesser, legeAb } from './bewegung.js';
-import { zeig } from './wachsen.js';
+import { umbau, zeig } from './wachsen.js';
+import { wischbar } from './wisch.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const RUHE = matchMedia('(prefers-reduced-motion: reduce)');
@@ -90,11 +91,14 @@ function karteEl(k, oben) {
 /** Vergleichswerte einer Karte für die Änderungserkennung. */
 const kartenDaten = (k) => (k ? [k.schluessel, k.titel, k.werte, k.zeit, k.variante, k.hauptzutaten, k.anders, k.topf, k.gegart, k.status, k.gewaehlt] : null);
 
+const istSnack = (id) => /^snack\d*$/.test(id || ''), reiterVon = (id) => (istSnack(id) ? 'snacks' : id);
+
 /**
  * Seite Heute. Zeichnet in ort, meldet sich bei z an und gibt die Abmeldefunktion zurück.
  * Neu zeichnen baut nur die Teile neu, die sich ändern; Fokus und Scrollposition bleiben.
  */
 export function zeigeHeute(ort, z, werkzeug) {
+  let gleitet = false; const gleite = (b) => { gleitet = true; b.click(); gleitet = false; };
   let zieht = false, ausstehend = false, leisteSig = null, sig = null;
 
   // ---------- Aufbau (bleibt bestehen) ----------
@@ -143,7 +147,8 @@ export function zeigeHeute(ort, z, werkzeug) {
 
   // ---------- Platzwahl ----------
   function leisteAktualisieren() {
-    const plaetze = z.plaetze();
+    // Alle Snacks stehen unter einem Reiter
+    const alleine = z.plaetze().filter((p) => !istSnack(p.id)), snacks = z.snacks(), plaetze = [...alleine, { id: 'snacks', name: 'Snacks', status: !snacks.length || snacks.some((x) => x.status === 'offen') ? 'offen' : snacks.some((x) => x.status === 'gewaehlt') ? 'gewaehlt' : 'gegessen' }], hier = reiterVon(z.platzId);
     const optionen = plaetze.map((p) => ({ id: p.id, text: p.name }));
     const neu = JSON.stringify(optionen);
     if (neu !== leisteSig) {
@@ -154,9 +159,11 @@ export function zeigeHeute(ort, z, werkzeug) {
         name: 'Mahlzeit',
         klasse: plaetze.length > 4 ? 'seg h-viele' : 'seg',
         optionen,
-        wert: z.platzId,
-        beiAenderung: (id) => { if (id !== z.platzId) z.waehlePlatz(id); },
+        wert: hier,
+        beiAenderung: (id) => { if (id !== reiterVon(z.platzId)) z.waehlePlatz(id); },
       });
+      // Vom einzelnen Vorschlag zurück zur Liste
+      a.querySelectorAll('[role="radio"]')[plaetze.length - 1].addEventListener('click', () => { if (!gleitet && istSnack(z.platzId)) z.waehlePlatz('snacks'); });
       leiste.replaceChildren(a);
       if (fokus >= 0) knoepfe()[fokus]?.focus({ preventScroll: true });
     }
@@ -166,15 +173,16 @@ export function zeigeHeute(ort, z, werkzeug) {
       alle[n].setAttribute('aria-label', p.name + { offen: '', gewaehlt: ', gewählt', gegessen: ', gegessen' }[p.status]);
     });
     // Nur den Wert umsetzen: die Auswahl gleitet über ihren eigenen Klick
-    const i = plaetze.findIndex((p) => p.id === z.platzId);
+    const i = plaetze.findIndex((p) => p.id === hier);
     const b = leiste.querySelectorAll('[role="radio"]')[i];
-    if (b && b.getAttribute('aria-checked') !== 'true') b.click();
+    if (b && b.getAttribute('aria-checked') !== 'true') gleite(b)
     // Bei vielen Mahlzeiten rollt die Leiste zur aktiven mit
     if (b) leiste.scrollTo({ left: b.offsetLeft - (leiste.clientWidth - b.offsetWidth) / 2, behavior: RUHE.matches ? 'auto' : 'smooth' });
   }
 
   // ---------- Platzinhalt ----------
   function platzAktualisieren(zwang) {
+    if (z.platzId === 'snacks') { snacksAktualisieren(zwang); return; }
     const p = z.plaetze().find((x) => x.id === z.platzId);
     if (!p) return;
     const offen = p.status === 'offen';
@@ -224,6 +232,34 @@ export function zeigeHeute(ort, z, werkzeug) {
     leer.append(el('p', 'h-leer-text', eng ? 'Nichts passt' : 'Alle durch'), eng ? knopf('knopf zweit', 'Filter aus', 'filteraus', () => z.filterAus()) : knopf('knopf zweit', 'Von vorn', 'vonvorn', () => z.vonVorn()));
     huelle.append(leer);
     return huelle;
+  }
+
+  // ---------- Snacks ----------
+  /** Liste mit allem außerhalb der Hauptmahlzeiten. Kommt etwas dazu oder weg, klappt nur diese Zeile. */
+  function snacksAktualisieren(zwang) {
+    filterKnopf.hidden = true; zeig(filter.box, false); gemerktAktualisieren([]);
+    const l = z.snacks(), neu = JSON.stringify(['snacks', z.datum, l.map((x) => [x.id, x.status, x.titel, x.kcal])]);
+    if (!zwang && neu === sig) return;
+    sig = neu; const da = inhalt.querySelector(':scope > .h-snacks:not(.abgelegt *)');
+    if (da && da.dataset.tag === z.datum) { umbau(da.firstChild, () => da.firstChild.replaceChildren(...snackZeilen(l))); return; }
+    const seite = el('div', 'h-snacks'), liste = el('div', 'h-snackliste'), knoepfe = el('div', 'h-knoepfe'); seite.dataset.tag = z.datum;
+    liste.append(...snackZeilen(l)); const b = knopf('knopf', 'Snack', 'snackdazu', () => werkzeug.oeffneErsatz('snacks')); b.prepend(zeichen('plus')); knoepfe.append(b); seite.append(liste, knoepfe);
+    if (zuvor) legeAb(inhalt, inhalt);
+    for (const k of [...inhalt.children]) if (!k.classList.contains('abgelegt')) k.remove();
+    inhalt.prepend(seite); zuvor = { tag: z.datum, i: -1, offen: false };
+  }
+  function snackZeilen(l) {
+    const fest = l.filter((x) => x.status !== 'offen'), summe = el('h2', 'h-name h-summe', `${zahl(fest.reduce((n, x) => n + x.kcal, 0))} kcal`);
+    return [summe, ...[...fest, ...l.filter((x) => x.status === 'offen')].map((x) => {
+      const reihe = el('div', 'h-snack'), tipp = knopf('h-snack-tipp', '', `snack:${x.id}`, () => {
+        if (x.status === 'offen') z.waehlePlatz(x.id);
+        else if (x.fremd) { if (x.bild.teile?.length) oeffneTeller(z, { titel: x.titel, symbol: x.bild.symbol, teile: x.bild.teile, knopfText: 'Fertig', beiFertig: (was) => z.aendereFremd(x.id, was) }); } else werkzeug.oeffneRezept(x.id);
+      }), worte = el('span', 'w-worte'), unten = el('span', 'w-platz leise');
+      if (x.status === 'gegessen') unten.append(zeichen('haken'), ' '); unten.append(x.status === 'offen' ? `Vorschlag, ${zahl(x.kcal)} kcal` : `${zahl(x.kcal)} kcal`);
+      worte.append(el('span', 'w-gericht', x.titel), unten); tipp.append(teller(x.bild), worte); reihe.append(tipp);
+      if (x.status === 'gewaehlt' && z.datum <= z.heute) reihe.append(knopf('rund', zeichen('haken'), `gegessen:${x.id}`, () => z.gegessen(x.id, true), `${x.titel} gegessen`));
+      const h = wischbar(reihe, () => z.loescheSnack(x.id), x.titel); h.dataset.fokus = `${x.status === 'offen' ? 'v' : 's'}:${x.titel}:${Math.round(x.kcal)}`; return h;
+    })];
   }
 
   /** Offener Platz: Kartenstapel und die vier Knöpfe. */

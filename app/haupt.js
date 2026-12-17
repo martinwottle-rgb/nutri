@@ -37,7 +37,7 @@ export async function starteHaupt({ wurzel, profil, beiProfil }) {
     aufraeumen = SEITEN[id](ort, z, werkzeug) || null;
     window.scrollTo(0, 0);
   };
-  const werkzeug = { oeffneRezept: (platzId) => oeffneRezept(z, platzId), oeffneErsatz: (platzId) => oeffneErsatz(z, platzId), geh, beiProfil: () => { aufraeumen?.(); document.body.classList.remove('haupt', 'voll'); beiProfil(z.gewicht().jetzt); } };
+  const werkzeug = { oeffneRezept: (platzId, tag) => oeffneRezept(z, platzId, tag), oeffneErsatz: (platzId, tag) => oeffneErsatz(z, platzId, tag), geh, beiProfil: () => { aufraeumen?.(); document.body.classList.remove('haupt', 'voll'); beiProfil(z.gewicht().jetzt); } };
   const leiste = baueLeiste(REITER, (id) => { if (id === 'heute' && aktiv === 'heute' && z.datum !== z.heute) z.waehleTag(z.heute); else if (id !== aktiv) geh(id); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
   // Punkt am Reiter Ich, wenn ein Vorschlag oder eine neue Version wartet
   const hinweis = () => { const b = leiste.knoepfe.get('ich'), vorschlag = !!z.gewicht().vorschlag, da = vorschlag || neuDa(); b.classList.toggle('gw-hinweis', da); b.setAttribute('aria-label', vorschlag ? 'Ich, neuer Vorschlag' : da ? 'Ich, neue Version' : 'Ich'); };

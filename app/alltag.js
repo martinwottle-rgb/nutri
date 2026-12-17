@@ -65,7 +65,7 @@ export function oeffneWunsch(z, { datum, platzId, name, sofort = false, beiFerti
   const immer = `Immer ${TAGE[new Date(`${datum}T12:00:00`).getDay()]}`, klein = !platzId.startsWith('abend');
   /** Trägt ein. false: passt nicht zu den Ausschlüssen */
   const trage = (was, jede) => { if (sofort && !jede && !was.gericht) z.ersetze(platzId, was, datum); else if (!z.wuensche(datum, platzId, was, jede)) return false; zu(); beiFertig?.(); return true; };
-  const mehr = { woche: immer, beiFertig: trage };
+  const oft = datum >= z.heute, mehr = { woche: oft ? immer : '', beiFertig: trage };
   const fehler = () => { const f = el('p', 'ob-fehler', 'Das passt nicht zu deinen Ausschlüssen.'); f.setAttribute('role', 'alert'); f.hidden = true; return f; };
 
   function zeigeSuche() {
@@ -73,7 +73,8 @@ export function oeffneWunsch(z, { datum, platzId, name, sofort = false, beiFerti
     const liste = el('div', 'l-treffer');
     const zeige = (t) => {
       text = t;
-      const treffer = t ? z.sucheWunsch(t, platzId) : [...(klein ? z.kleines : []), ...z.auswaerts, ...(klein ? [] : z.kleines)].map((x) => ({ art: 'auswaerts', name: x.name, kcal: Math.round((x.kcal * x.portionen[1]) / 100), ort: x }));
+      const eigene = z.teller, namen = new Set(eigene.map((x) => x.name)), alsTeller = (x) => ({ art: 'teller', name: x.name, symbol: x.symbol, teile: x.teile, kcal: z.tellerWerte(x.teile).kcal });
+      const treffer = t ? z.sucheWunsch(t, platzId) : [...eigene.filter((x) => x.id).map(alsTeller), ...[...(klein ? z.kleines : []), ...z.auswaerts, ...(klein ? [] : z.kleines)].filter((x) => !namen.has(x.name)).map((x) => ({ art: 'auswaerts', name: x.name, kcal: Math.round((x.kcal * x.portionen[1]) / 100), ort: x })), ...eigene.filter((x) => !x.id).map(alsTeller)];
       liste.replaceChildren(...treffer.map((x) => {
         const b = knopf('l-zeile', undefined, () => { if (x.art !== 'teller') { zeigeWahl(x); return; } merkeSuche('gerichte', x.name); oeffneTeller(z, { titel: x.name, symbol: x.symbol, teile: x.teile, ...mehr }); }), karte = x.art === 'lebensmittel' ? null : { id: x.gericht, titel: x.name, hauptzutaten: x.haupt || [x.symbol || x.ort?.symbol], fremd: x.art !== 'gericht' };
         b.append(...(karte && foto(karte).name ? [teller(karte)] : []), el('span', 'l-zeile-name', x.name), el('span', 'l-zeile-kcal', `${zahl(x.kcal)} kcal${x.art === 'lebensmittel' ? ' / 100\u00a0g' : ''}`)); return b;
@@ -100,7 +101,7 @@ export function oeffneWunsch(z, { datum, platzId, name, sofort = false, beiFerti
       balken(); teile.push(box, info); was = () => ({ titel: x.name, symbol: a?.symbol, gramm, ...ort });
     } else teile.push(el('p', 'a-kcal', `${zahl(x.kcal)} kcal`));
     const ja = knopf('knopf', 'Eintragen', () => { if (!trage(was(), jede)) zeig(f, true); });
-    schritt(inhalt, [...teile, woche, f, ja, knopf('knopf zweit', 'Zurück', zeigeSuche)]); inhalt.scrollTop = 0; ja.focus({ preventScroll: true });
+    schritt(inhalt, [...teile, ...(oft ? [woche] : []), f, ja, knopf('knopf zweit', 'Zurück', zeigeSuche)]); inhalt.scrollTop = 0; ja.focus({ preventScroll: true });
   }
 
   blatt = oeffneBlatt({ titel: name, fuelle: (box, schliesse) => { inhalt = box; zu = schliesse; zeigeSuche(); } });

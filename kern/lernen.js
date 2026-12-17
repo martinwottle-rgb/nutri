@@ -15,7 +15,7 @@ const TAGS = { fleisch: 'Fleisch', gefluegel: 'Geflügel', fisch: 'Fisch', huels
 const KUECHE = { deutsch: 'Deutsch', italienisch: 'Italienisch', asiatisch: 'Asiatisch', griechisch: 'Griechisch', mediterran: 'Mediterran', amerikanisch: 'Amerikanisch', orientalisch: 'Orientalisch', mexikanisch: 'Mexikanisch', indisch: 'Indisch' };
 const PLATZ = { fruehstueck: 'morgens', mittag: 'mittags', abend: 'abends', snack: 'als Snack' };
 
-const artVon = (platz) => String(platz || '').replace(/\d$/, '');
+const artVon = (platz) => String(platz || '').replace(/\d+$/, '');
 const tagVon = (datum) => Math.floor(Date.parse(`${datum.slice(0, 10)}T00:00:00Z`) / 864e5);
 export const istWochenende = (datum) => [0, 6].includes(new Date(`${datum.slice(0, 10)}T00:00:00Z`).getUTCDay());
 

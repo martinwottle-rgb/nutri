@@ -60,3 +60,10 @@
 .teller.w-teller { width: 36px; height: 36px; }
 .w-chip[aria-pressed="true"] .leise { color: inherit; }
 .w-zeile.w-ziel { color: #2a1530; }
+
+/* Gegessen */
+.w-teil { display: flex; flex-direction: column; gap: 14px; }
+.w-teil[hidden], .w-tage[hidden] { display: none; }
+.w-tag-kcal { margin-left: auto; font-size: var(--klein); font-weight: 600; font-variant-numeric: tabular-nums; }
+.w-nach .w-leer { display: grid; place-items: center; color: var(--leise); }
+.w-zeile.wisch-zeile { background: var(--grund); }

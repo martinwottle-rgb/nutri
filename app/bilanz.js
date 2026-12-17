@@ -1,5 +1,6 @@
 // Seite Bilanz: Tag oder Woche. Makro-Karte mit Blume und vier Zeilen, Kacheln für Vitamine und Mineralstoffe, Blüte (SPEC-6, Auftrag A).
 import { auswahl } from './bauteile.js';
+import { baueBlaettern } from './blaettern.js';
 import { baueBlume, mikroWerte } from './blume.js';
 import { oeffneBluete } from './bluete.js';
 import { oeffneMakro } from './makro.js';
@@ -87,9 +88,15 @@ export function zeigeBilanz(ort, z, werkzeug) {
   let blume = null; // kleine Blüte im Look des App-Icons, zeigt die echten Werte
   let kacheln = new Map();
 
-  const datumEl = baue('p', 'leise b-datum');
-  const kopf = baue('div', 'b-kopf');
-  kopf.append(datumEl, baue('h1', 'gross', 'Bilanz'));
+  let tag = z.datum, war = z.datum; // angesehener Tag, unabhängig vom Tag auf der Seite Heute
+  const inhalt = baue('div', 'b-inhalt'), weit = () => (bereich === 'tag' ? 1 : 7), letzter = () => z.plusTage(z.heute, 6);
+  const montag = (d) => z.plusTage(d, -((datumAus(d).getDay() + 6) % 7));
+  const blatt = baueBlaettern({
+    flaeche: wurzel, inhalt, namen: () => (bereich === 'tag' ? ['Tag davor', 'Tag danach'] : ['Woche davor', 'Woche danach']),
+    kann: (n) => (bereich === 'tag' ? (n < 0 ? tag > z.fruehester : tag < letzter()) : n < 0 ? montag(tag) > z.fruehester : z.plusTage(montag(tag), 7) <= letzter()),
+    geh: (n) => { const d = z.plusTage(tag, n * weit()); tag = d < z.fruehester ? z.fruehester : d > letzter() ? letzter() : d; zeichne(); },
+  }), datumEl = blatt.datum;
+  const kopf = baue('h1', 'gross', 'Bilanz');
 
   const bereichEl = auswahl({
     name: 'Zeitraum',
@@ -99,8 +106,7 @@ export function zeigeBilanz(ort, z, werkzeug) {
     beiAenderung: (id) => { bereich = id; zeichne(); },
   });
 
-  const inhalt = baue('div', 'b-inhalt');
-  wurzel.append(kopf, bereichEl, inhalt);
+  wurzel.append(kopf, bereichEl, blatt.zeile, inhalt);
   ort.append(wurzel);
 
   /** Vitamine und Mineralstoffe; Ballaststoffe kommen als erste Mineralstoff-Kachel dazu. */
@@ -108,7 +114,7 @@ export function zeigeBilanz(ort, z, werkzeug) {
     const liste = sicht.naehrstoffe.map((x) => ({ ...x, tippbar: true }));
     const ball = {
       id: 'ballaststoffe', name: 'Ballaststoffe', art: 'empfehlung', mindestens: false, tippbar: false,
-      ziel: sicht.ziele.ballaststoffe, plan: sicht.plan.ballaststoffe, stand: sicht.stand?.ballaststoffe,
+      ziel: sicht.ziele.ballaststoffe, plan: sicht.plan.ballaststoffe, stand: sicht.stand?.ballaststoffe, wert: (sicht.wert ?? sicht.plan).ballaststoffe,
     };
     return {
       vitamine: liste.filter((x) => x.gruppe === 'vitamine'),
@@ -118,7 +124,8 @@ export function zeigeBilanz(ort, z, werkzeug) {
 
   function kopfAktualisieren(sicht) {
     if (bereich === 'tag') {
-      datumEl.textContent = datumAus(z.datum).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+      const d = datumAus(tag), nah = [[0, 'Heute'], [-1, 'Gestern'], [1, 'Morgen']].find(([n]) => z.plusTage(z.heute, n) === tag)?.[1];
+      datumEl.textContent = `${nah ?? d.toLocaleDateString('de-DE', { weekday: 'long' })}, ${d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })}`;
       return;
     }
     const a = datumAus(sicht.tage[0].datum), b = datumAus(sicht.tage[6].datum);
@@ -140,7 +147,7 @@ export function zeigeBilanz(ort, z, werkzeug) {
       wert.append(zahl, ' ', ziel);
       zeile.type = 'button'; zeile.dataset.fokus = `m:${m.id}`;
       zeile.append(punkt, baue('span', 'b-zeile-name', m.name), wert, pfeil);
-      zeile.addEventListener('click', () => oeffneMakro(z, m.id, bereich));
+      zeile.addEventListener('click', () => oeffneMakro(z, m.id, bereich, tag));
       zeilen.append(zeile);
       return { ...m, zahl, ziel, zeile };
     });
@@ -149,9 +156,9 @@ export function zeigeBilanz(ort, z, werkzeug) {
     return karte;
   }
 
-  function aktualisiereMakro(sicht, tag) {
-    const gegessen = tag && z.datum <= z.heute && sicht.stand.kcal > 0, quelle = gegessen ? sicht.stand : sicht.plan;
-    makroBlume.setze(MAKRO.map((m) => ({ id: m.id, laenge: anteil(sicht.plan[m.id] || 0, sicht.ziele[m.id]), stand: anteil((tag ? sicht.stand[m.id] : sicht.plan[m.id]) || 0, sicht.ziele[m.id]) })));
+  function aktualisiereMakro(sicht) {
+    const quelle = sicht.wert ?? sicht.plan;
+    makroBlume.setze(MAKRO.map((m) => ({ id: m.id, laenge: anteil(sicht.plan[m.id] || 0, sicht.ziele[m.id]), stand: anteil(quelle[m.id] || 0, sicht.ziele[m.id]) })));
     for (const m of makroZeilen) {
       const wert = fmt(quelle[m.id] || 0), ziel = mitEinheit(sicht.ziele[m.id] || 0, m.einheit);
       m.zahl.textContent = wert; m.ziel.textContent = `/ ${ziel}`;
@@ -164,6 +171,7 @@ export function zeigeBilanz(ort, z, werkzeug) {
   function baueKachel(n) {
     const svgTeil = svgRing(MINI.vb, 'b-ring-klein');
     svgTeil.svg.setAttribute('aria-hidden', 'true');
+    bogen(svgTeil.g, MINI.vb, MINI.r, MINI.breite, false).el.style.stroke = 'var(--linie)';
     const hell = bogen(svgTeil.g, MINI.vb, MINI.r, MINI.breite, true);
     const voll = bogen(svgTeil.g, MINI.vb, MINI.r, MINI.breite, false);
     const name = baue('span', 'b-name', n.name.replace('thensäure', 'then\u00adsäure'));
@@ -174,7 +182,7 @@ export function zeigeBilanz(ort, z, werkzeug) {
       el = baue('button', 'b-kachel');
       el.type = 'button';
       el.dataset.fokus = `k:${n.id}`;
-      el.addEventListener('click', () => oeffneNaehrstoff(z, n.id, bereich));
+      el.addEventListener('click', () => oeffneNaehrstoff(z, n.id, bereich, tag));
     } else {
       el = baue('div', 'b-kachel');
     }
@@ -185,20 +193,20 @@ export function zeigeBilanz(ort, z, werkzeug) {
     return el;
   }
 
-  function aktualisiereKacheln(sicht, tag) {
+  function aktualisiereKacheln(sicht, einTag) {
     const g = gruppen(sicht);
     for (const n of [...g.vitamine, ...g.mineralstoffe]) {
       const k = kacheln.get(n.id);
       if (!k) continue;
       const pa = anteil(n.plan || 0, n.ziel || 0);
-      const sa = anteil(n.stand || 0, n.ziel || 0);
+      const sa = anteil(n.stand || 0, n.ziel || 0), wa = anteil(n.wert ?? n.plan ?? 0, n.ziel || 0), ab = n.mindestens && wa > 0 ? '≥ ' : '';
       const farbe = farbeFuer(n.art, pa);
-      setzeBogen(k.hell, tag ? pa : null, farbe);
-      setzeBogen(k.voll, tag ? sa : pa, farbe);
-      k.pro.textContent = (n.mindestens ? '≥ ' : '') + prozent(pa);
+      setzeBogen(k.hell, einTag ? pa : null, farbe);
+      setzeBogen(k.voll, wa, farbe);
+      k.pro.textContent = ab + prozent(wa);
       k.pro.style.color = `var(${farbe === '--r-kcal' ? '--t-kcal' : farbe})`; // Schrift dunkler als der Ring
       if (k.tippbar) {
-        const teile = tag
+        const teile = einTag
           ? `${n.name}, ${n.mindestens ? '≥ ' : ''}${prozent(pa)} geplant, ${prozent(sa)} gegessen`
           : `${n.name}, ${n.mindestens ? '≥ ' : ''}${prozent(pa)}`;
         k.el.setAttribute('aria-label', teile);
@@ -211,13 +219,13 @@ export function zeigeBilanz(ort, z, werkzeug) {
     b.type = 'button';
     b.dataset.fokus = 'bluete';
     const sym = baue('span', 'b-bluete-sym bm-grund');
-    blume = baueBlume({ klein: true });
+    blume = baueBlume({ klein: true, stand: true });
     blume.svg.dataset.teil = 'mikro';
     sym.append(blume.svg);
     const pfeil = baue('span', 'b-bluete-pfeil', '›');
     pfeil.setAttribute('aria-hidden', 'true');
     b.append(sym, baue('span', 'b-bluete-text', 'Mikronährstoffe'), pfeil);
-    b.addEventListener('click', () => oeffneBluete(z, bereich));
+    b.addEventListener('click', () => oeffneBluete(z, bereich, tag));
     return b;
   }
 
@@ -234,7 +242,7 @@ export function zeigeBilanz(ort, z, werkzeug) {
       knopf.dataset.fokus = 'fuellen';
       knopf.addEventListener('click', () => werkzeug.geh('einkauf'));
       const leerEl = baue('div', 'b-leer');
-      leerEl.append(baue('p', 'b-leer-text', 'Noch keine Tage'), knopf);
+      leerEl.append(baue('p', 'b-leer-text', 'Noch keine Tage')); if (z.plusTage(montag(tag), 6) >= z.heute) leerEl.append(knopf);
       inhalt.replaceChildren(leerEl);
     } else {
       const teile = [baueMakro(), bluete()];
@@ -252,24 +260,25 @@ export function zeigeBilanz(ort, z, werkzeug) {
 
   function zeichne() {
     if (!aktiv) return;
-    const sicht = bereich === 'tag' ? z.bilanz() : z.bilanzWoche();
+    const sicht = bereich === 'tag' ? z.bilanz(tag) : z.bilanzWoche(tag);
     const leer = bereich === 'woche' && sicht.zahl === 0;
+    blatt.zeichne();
     kopfAktualisieren(sicht);
-    const schluessel = [leer, ...sicht.naehrstoffe.map((x) => x.id)].join('|');
+    const schluessel = [leer, leer && z.plusTage(montag(tag), 6) >= z.heute, ...sicht.naehrstoffe.map((x) => x.id)].join('|');
     if (schluessel !== sig) {
       sig = schluessel;
       baueInhalt(sicht, leer);
     }
     if (!leer) {
-      const tag = bereich === 'tag';
-      aktualisiereMakro(sicht, tag);
-      aktualisiereKacheln(sicht, tag);
+      const einTag = bereich === 'tag';
+      aktualisiereMakro(sicht);
+      aktualisiereKacheln(sicht, einTag);
       blume.setze(mikroWerte(sicht.naehrstoffe));
     }
   }
 
   zeichne();
-  const ab = z.beiAenderung(zeichne);
+  const ab = z.beiAenderung(() => { if (z.datum !== war) tag = war = z.datum; zeichne(); });
   return () => {
     aktiv = false;
     ab();

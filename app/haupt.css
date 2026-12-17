@@ -38,6 +38,7 @@ body.haupt:not(.voll)::after { content: ""; position: fixed; z-index: 20; left: 
 .blatt[open] { display: flex; flex-direction: column; }
 .blatt::backdrop { background: none; }
 .blatt-dunkel { position: fixed; inset: 0; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: rgba(26, 13, 30, 0.45); opacity: 0; pointer-events: none; will-change: opacity; }
+.blatt-kopf h2:focus { outline: none; }
 .blatt-kopf { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 24px 20px 12px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .blatt-kopf::before { content: ""; position: absolute; top: 8px; left: 50%; width: 38px; height: 5px; margin-left: -19px; border-radius: 3px; background: var(--linie); }
 .blatt-kopf h2 { font-size: var(--gross); font-weight: 620; letter-spacing: -0.02em; line-height: 1.1; overflow-wrap: break-word; hyphens: auto; }

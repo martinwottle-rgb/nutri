@@ -14,12 +14,12 @@ function el(tag, klasse, text) {
 }
 
 /** @param {'kcal'|'eiweiss'|'kh'|'fett'} id @param {'tag'|'woche'} [bereich] */
-export function oeffneMakro(z, id, bereich = 'tag') {
-  const m = z.makro(id, bereich), a = anteil(m.plan, m.ziel), f = KLASSE[id];
+export function oeffneMakro(z, id, bereich = 'tag', tag = z.datum) {
+  const m = z.makro(id, bereich, tag), a = anteil(m.plan, m.ziel), f = KLASSE[id];
   return oeffneBlatt({
     titel: m.name,
     fuelle: (box) => {
-      box.append(kopf(m, a, f), balken(a, anteil(m.stand, m.ziel), f));
+      box.append(kopf(m, anteil(m.wert, m.ziel), f), balken(a, anteil(m.stand, m.ziel), f));
       if (m.blaetter.length) {
         const n = m.blaetter.length, blume = baueBlume({ blaetter: bunt(m.blaetter.map((x) => [x.id, x.name])), start: n === 4 ? 45 : 0, breit: n < 6 ? 42 : 33, kreis: m.kreis });
         blume.setze(m.blaetter);
@@ -30,7 +30,7 @@ export function oeffneMakro(z, id, bereich = 'tag') {
         for (const x of m.zeilen) { const zeile = el('div'); zeile.append(el('dt', null, x.name), el('dd', x.zuViel ? 'n-rest' : null, x.text)); karte.append(zeile); }
         box.append(karte);
       }
-      if (m.tage.some((t) => t.wert !== null)) box.append(...woche(z, m.tage, m, f));
+      if (m.tage.some((t) => t.wert !== null)) box.append(...woche(tag, m.tage, m, f));
       if (m.quellen.length) box.append(...woher(m));
     },
   });

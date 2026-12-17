@@ -10,7 +10,7 @@ import { gewuerzName } from '../kern/gerichte.js';
 import { oeffneSuche } from './lebensmittel.js';
 import { istZahl, parseZahl } from './profil.js';
 
-const MAHLZEITEN = [['fruehstueck', 'Frühstück'], ['mittag', 'Mittag'], ['abend', 'Abend'], ['snack', 'Snack']];
+const MAHLZEITEN = [['fruehstueck', 'Frühstück'], ['mittag', 'Mittag'], ['abend', 'Abend'], ['snack', 'Snacks']];
 const GARARTEN = [
   ['roh', 'Roh'], ['kochen', 'Gekocht'], ['duensten', 'Gedünstet'], ['pfanne', 'Pfanne'],
   ['ofen', 'Ofen'], ['grillen', 'Gegrillt'], ['schmoren', 'Geschmort'], ['frittieren', 'Frittiert'],

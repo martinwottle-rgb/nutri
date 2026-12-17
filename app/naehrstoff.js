@@ -43,11 +43,11 @@ function farbe(art, a) {
   return p >= 95 ? 'n-eiweiss' : 'n-kcal';
 }
 
-/** Großer Prozentwert vom Plan, daneben Plan und Ziel. */
+/** Großer Prozentwert vom Gegessenen (kommende Tage und Woche: Geplantes), daneben Menge und Ziel. */
 export function kopf(n, a, f) {
   const k = el('div', 'n-kopf');
-  const ab = n.mindestens ? `≥${NBSP}` : ''; // Angaben fehlen: es ist mindestens so viel
-  const plan = ab + zahl(n.plan), ziel = mitEinheit(n.ziel, n.einheit);
+  const wert = n.wert ?? n.plan, ab = n.mindestens && wert > 0 ? `≥${NBSP}` : ''; // Angaben fehlen: es ist mindestens so viel
+  const plan = ab + zahl(wert), ziel = mitEinheit(n.ziel, n.einheit);
   const text = n.art === 'obergrenze' ? `${plan} von höchstens ${ziel}` : `${plan} / ${ziel}`;
   k.append(el('span', `n-prozent ${f}`, ab + prozent(a)), el('span', 'n-mengen leise', text));
   return k;
@@ -66,7 +66,7 @@ export function balken(a, sa, f) {
 }
 
 /** Woche: Säulen je Tag, Linie bei 100 %, Wochentage darunter, der gewählte Tag fett. */
-export function woche(z, tage, n, f) {
+export function woche(tag, tage, n, f) {
   const werte = tage.map((t) => ({ datum: t.datum, x: t.wert == null ? null : anteil(t.wert, n.ziel) }));
   const beschr = werte.map((t) => `${wochentag(t.datum)} ${t.x === null ? 'kein Wert' : prozent(t.x)}`).join(', ');
 
@@ -86,7 +86,7 @@ export function woche(z, tage, n, f) {
       spalte.append(s);
     }
     grafik.append(spalte);
-    tageZeile.append(el('span', t.datum === z.datum ? 'n-wtag n-fett' : 'n-wtag', wochentag(t.datum)));
+    tageZeile.append(el('span', t.datum === tag ? 'n-wtag n-fett' : 'n-wtag', wochentag(t.datum)));
   }
   grafik.append(el('div', 'n-linie'));
   saeulen.append(grafik, tageZeile);
@@ -117,11 +117,11 @@ function vielDavon(n) {
   return [el('h3', 'n-abschnitt', 'Viel davon'), liste];
 }
 
-function baue(box, z, n, id) {
+function baue(box, tag, n, id) {
   const a = anteil(n.plan, n.ziel);
   const sa = anteil(n.stand, n.ziel);
   const f = farbe(n.art, a);
-  const teile = [kopf(n, a, f), balken(a, sa, f)];
+  const teile = [kopf(n, anteil(n.wert ?? n.plan, n.ziel), f), balken(a, sa, f)];
 
   if (n.ergaenzen) {
     const karte = el('div', 'n-karte');
@@ -131,7 +131,7 @@ function baue(box, z, n, id) {
   if (id === 'vit_d') teile.push(el('p', 'n-hinweis leise', 'Kommt vor allem von der Sonne'));
 
   const tage = Array.isArray(n.tage) ? n.tage : [];
-  if (tage.some((t) => t.wert != null)) teile.push(...woche(z, tage, n, f));
+  if (tage.some((t) => t.wert != null)) teile.push(...woche(tag, tage, n, f));
   if (Array.isArray(n.quellen) && n.quellen.length) teile.push(...woher(n));
   if (n.art !== 'obergrenze' && Array.isArray(n.reich) && n.reich.length) teile.push(...vielDavon(n));
 
@@ -146,10 +146,10 @@ function baue(box, z, n, id) {
  * @param {'tag'|'woche'} [bereich='tag']
  * @returns {{inhalt: HTMLElement, schliesse: () => void, setzeTitel: (t: string) => void}}
  */
-export function oeffneNaehrstoff(z, id, bereich = 'tag') {
-  const n = z.naehrstoff(id, bereich) ?? {};
+export function oeffneNaehrstoff(z, id, bereich = 'tag', tag = z.datum) {
+  const n = z.naehrstoff(id, bereich, tag) ?? {};
   return oeffneBlatt({
     titel: n.name ?? id,
-    fuelle: (box) => baue(box, z, n, id),
+    fuelle: (box) => baue(box, tag, n, id),
   });
 }

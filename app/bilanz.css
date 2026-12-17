@@ -1,8 +1,13 @@
 /* Bilanz (SPEC-6, Auftrag A). Eigene Klassen mit Präfix b-. Farben nur über die Variablen aus haupt.css. */
 
 .b-seite { display: flex; flex-direction: column; gap: 14px; }
-.b-kopf { display: flex; flex-direction: column; }
-.b-datum { margin: 0 0 4px; font-size: var(--klein); }
+
+/* Blättern durch Tage und Wochen (blaettern.js) */
+.tb-flaeche { touch-action: pan-y; min-height: 70dvh; }
+.tb-zeile { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tb-datum { margin: 0; min-width: 0; font-size: var(--mittel); font-weight: 600; text-align: center; }
+.tb-zeile .rund:disabled { opacity: 0.3; cursor: default; }
+.b-seite { overflow-x: clip; }
 .b-inhalt { display: flex; flex-direction: column; gap: 14px; }
 
 /* Ringe */
@@ -51,4 +56,11 @@ div.b-kachel { cursor: default; }
 
 @media (prefers-reduced-motion: reduce) {
   .b-bogen, .b-zeile, .b-kachel, .b-bluete { transition: none; }
+}
+
+@media (max-width: 359.98px) {
+  .b-karte { gap: 2px; padding: 12px 8px; }
+  .b-makro-bild { flex-basis: 92px; }
+  .b-zeile { padding: 4px; column-gap: 6px; }
+  .tb-datum { font-size: var(--klein); }
 }

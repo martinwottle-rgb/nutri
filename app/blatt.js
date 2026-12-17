@@ -21,7 +21,7 @@ export function oeffneBlatt({ titel, fuelle, beiZu }) {
   const b = document.createElement('dialog'), kopf = document.createElement('div'), h2 = document.createElement('h2'), x = document.createElement('button'), inhalt = document.createElement('div');
   const von = RUHE.matches ? null : quelle(), finde = von ? wiederfinder(von) : () => null;
   b.className = 'blatt'; kopf.className = 'blatt-kopf'; inhalt.className = 'blatt-inhalt'; x.className = 'rund blatt-zu';
-  h2.textContent = titel; h2.id = `blatt-${Math.round(performance.now() * 10)}`; b.setAttribute('aria-labelledby', h2.id);
+  h2.textContent = titel; h2.tabIndex = -1; h2.autofocus = true; h2.id = `blatt-${Math.round(performance.now() * 10)}`; b.setAttribute('aria-labelledby', h2.id);
   x.type = 'button'; x.append(zeichen('kreuz')); x.setAttribute('aria-label', 'Schließen');
   kopf.append(h2, x); b.append(kopf, inhalt); document.body.append(b);
   // Eigene Schicht zum Abdunkeln: Nur ihre Deckkraft ändert sich, das Blatt muss dafür nicht neu berechnet werden
