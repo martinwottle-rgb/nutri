@@ -1,0 +1,1398 @@
+[
+ {
+  "id": "bircher_muesli",
+  "name": "Bircher Müsli mit Apfel und Haselnüssen",
+  "mahlzeit": [
+   "fruehstueck"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 10,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [],
+  "komponenten": [
+   {
+    "zutat": "haferflocken",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "apfel",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "joghurt_mager",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "milch",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "haselnuesse",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rosinen",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "skyr",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   }
+  ],
+  "gewuerze": [
+   "zimt"
+  ],
+  "schritte": [
+   "Haferflocken mit Milch und Joghurt verrühren und am besten über Nacht quellen lassen.",
+   "Apfel mit Schale grob reiben und sofort mit Zitronensaft mischen.",
+   "Apfel, Skyr und Rosinen unterheben.",
+   "Mit gehackten Haselnüssen und Zimt bestreuen."
+  ]
+ },
+ {
+  "id": "french_toast",
+  "name": "French Toast mit Beeren",
+  "mahlzeit": [
+   "fruehstueck"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 15,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "toast",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 75,
+    "max": 125,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 110,
+    "max": 165,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "milch",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "beeren",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "skyr",
+    "min": 40,
+    "standard": 60,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "butter",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "ahornsirup",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "zimt",
+   "vanille"
+  ],
+  "schritte": [
+   "Eier, Milch, Zimt und Vanille in einem tiefen Teller verquirlen.",
+   "Toastscheiben von beiden Seiten einweichen.",
+   "In der Butter bei mittlerer Hitze je Seite 3 Minuten goldbraun braten.",
+   "Mit Beeren, Skyr und Ahornsirup servieren."
+  ]
+ },
+ {
+  "id": "weisswurst_brezel",
+  "name": "Weißwurst mit Brezel und Radieschen",
+  "mahlzeit": [
+   "fruehstueck"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 15,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "weisswurst",
+    "garart": "kochen",
+    "min": 65,
+    "standard": 65,
+    "max": 130,
+    "schritt": 65,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "laugenbrezel",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "senf",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "radieschen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "huettenkaese",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "schnittlauch",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "butter",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer"
+  ],
+  "schritte": [
+   "Wasser aufkochen und vom Herd nehmen. Weißwurst darin 10 Minuten ziehen, aber nicht kochen lassen.",
+   "Radieschen in Scheiben schneiden.",
+   "Körnigen Frischkäse mit Schnittlauch und Pfeffer mischen.",
+   "Wurst mit süßem Senf, Brezel, Butter und Radieschen servieren."
+  ]
+ },
+ {
+  "id": "eggs_benedict",
+  "name": "Eggs Benedict mit Spinat",
+  "mahlzeit": [
+   "fruehstueck"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "broetchen",
+    "min": 60,
+    "standard": 60,
+    "max": 120,
+    "schritt": 60,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "kochen",
+    "min": 55,
+    "standard": 110,
+    "max": 165,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kochschinken",
+    "min": 25,
+    "standard": 40,
+    "max": 70,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "spinat",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "butter",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "eigelb",
+    "min": 20,
+    "standard": 20,
+    "max": 40,
+    "schritt": 20,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "muskat"
+  ],
+  "schritte": [
+   "Spinat kurz dünsten, ausdrücken und mit Muskat würzen. Brötchen halbieren und toasten.",
+   "Eigelb mit Zitronensaft über heißem Dampf schaumig schlagen und die flüssige Butter langsam einrühren.",
+   "Wasser mit Essig sieden lassen, Eier einzeln hineingleiten lassen und 4 Minuten pochieren.",
+   "Brötchen mit Schinken, Spinat und Eiern belegen und mit der Soße überziehen."
+  ]
+ },
+ {
+  "id": "croissant_ruehrei",
+  "name": "Croissant mit Rührei und Schinken",
+  "mahlzeit": [
+   "fruehstueck"
+  ],
+  "kueche": [
+   "mediterran"
+  ],
+  "zeit": 15,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "croissant",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 110,
+    "max": 165,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kochschinken",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomate",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "butter",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "skyr",
+    "min": 40,
+    "standard": 60,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "schnittlauch",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer"
+  ],
+  "schritte": [
+   "Croissant aufschneiden und kurz in der Pfanne anrösten.",
+   "Eier verquirlen und in der Butter bei kleiner Hitze cremig stocken lassen.",
+   "Schinken und Schnittlauch unterheben und pfeffern.",
+   "Croissant damit füllen und mit Tomaten und Skyr servieren."
+  ]
+ },
+ {
+  "id": "bagel_lachs",
+  "name": "Bagel mit Räucherlachs und Frischkäse",
+  "mahlzeit": [
+   "fruehstueck"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 10,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [],
+  "komponenten": [
+   {
+    "zutat": "bagel",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "raeucherlachs",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "frischkaese",
+    "min": 20,
+    "standard": 30,
+    "max": 55,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "gurke",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "kapern",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "dill",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Bagel halbieren und toasten.",
+   "Mit Frischkäse bestreichen und mit Gurkenscheiben und Räucherlachs belegen.",
+   "Zwiebelringe und Kapern darauf verteilen.",
+   "Mit Dill, Pfeffer und Zitronensaft würzen."
+  ]
+ },
+ {
+  "id": "milchreis_himbeeren",
+  "name": "Milchreis mit Himbeeren",
+  "mahlzeit": [
+   "fruehstueck"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "milchreis",
+    "garart": "kochen",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "milch",
+    "min": 175,
+    "standard": 275,
+    "max": 450,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "himbeeren",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "skyr",
+    "min": 50,
+    "standard": 80,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "honig",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "pistazien",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "butter",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   }
+  ],
+  "gewuerze": [
+   "vanille",
+   "zimt"
+  ],
+  "schritte": [
+   "Milch mit Vanille aufkochen und den Reis einrühren.",
+   "Bei kleinster Hitze 30 Minuten quellen lassen und öfter umrühren.",
+   "Vom Herd nehmen und Butter, Skyr und Honig unterziehen.",
+   "Mit Himbeeren, Pistazien und Zimt servieren."
+  ]
+ },
+ {
+  "id": "griessbrei_heidelbeeren",
+  "name": "Grießbrei mit Heidelbeeren",
+  "mahlzeit": [
+   "fruehstueck"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 15,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "griess",
+    "garart": "kochen",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "milch",
+    "min": 175,
+    "standard": 275,
+    "max": 450,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "heidelbeeren",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "skyr",
+    "min": 50,
+    "standard": 80,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "honig",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "mandeln",
+    "min": 5,
+    "standard": 8,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "butter",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   }
+  ],
+  "gewuerze": [
+   "vanille",
+   "zimt"
+  ],
+  "schritte": [
+   "Milch mit Vanille aufkochen.",
+   "Grieß unter Rühren einrieseln lassen und 5 Minuten bei kleiner Hitze quellen lassen.",
+   "Vom Herd nehmen und Butter, Skyr und Honig einrühren.",
+   "Mit Heidelbeeren, gehackten Mandeln und Zimt servieren."
+  ]
+ },
+ {
+  "id": "pfannkuchen_apfel",
+  "name": "Apfelpfannkuchen mit Zimt",
+  "mahlzeit": [
+   "fruehstueck"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 110,
+    "max": 165,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "milch",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "apfel",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "butter",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "magerquark",
+    "min": 40,
+    "standard": 60,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zucker",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "zimt"
+  ],
+  "schritte": [
+   "Mehl, Eier, Milch und eine Prise Salz glatt rühren und 10 Minuten quellen lassen.",
+   "Apfel in dünne Scheiben schneiden.",
+   "Apfelscheiben in der Butter kurz anbraten und den Teig darübergießen. Je Seite goldbraun backen.",
+   "Mit Zucker und Zimt bestreuen und mit Quark servieren."
+  ]
+ },
+ {
+  "id": "english_breakfast",
+  "name": "Englisches Frühstück",
+  "mahlzeit": [
+   "fruehstueck"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 20,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 110,
+    "max": 165,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "speck",
+    "garart": "pfanne",
+    "min": 15,
+    "standard": 25,
+    "max": 45,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "weisse_bohnen",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomaten_passiert",
+    "garart": "kochen",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "tomate",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "champignons",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "toast",
+    "min": 25,
+    "standard": 50,
+    "max": 75,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "paprika_edelsuess"
+  ],
+  "schritte": [
+   "Bohnen mit passierten Tomaten und Paprika erwärmen.",
+   "Speck knusprig braten und warm stellen.",
+   "Tomatenhälften und Pilze im Öl braten.",
+   "Eier als Spiegeleier braten, Toast rösten und alles zusammen servieren."
+  ]
+ },
+ {
+  "id": "smoothie_bowl",
+  "name": "Smoothie-Bowl mit Mango und Kokos",
+  "mahlzeit": [
+   "fruehstueck"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 10,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "mixer"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "skyr",
+    "min": 100,
+    "standard": 175,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "banane",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "mango",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "beeren",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "haferflocken",
+    "min": 15,
+    "standard": 25,
+    "max": 40,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "kokosraspel",
+    "min": 5,
+    "standard": 8,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "chia",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "mandeln",
+    "min": 5,
+    "standard": 8,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "topping"
+   }
+  ],
+  "gewuerze": [
+   "vanille"
+  ],
+  "schritte": [
+   "Gefrorene Banane, die Hälfte der Mango, Skyr und Vanille im Mixer dick und cremig pürieren.",
+   "In eine Schale füllen.",
+   "Mit übriger Mango, Beeren und Haferflocken belegen.",
+   "Kokosraspel, Chiasamen und gehackte Mandeln darüberstreuen."
+  ]
+ },
+ {
+  "id": "menemen",
+  "name": "Menemen, türkisches Rührei",
+  "mahlzeit": [
+   "fruehstueck"
+  ],
+  "kueche": [
+   "orientalisch"
+  ],
+  "zeit": 20,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 110,
+    "max": 165,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomate",
+    "garart": "duensten",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "feta",
+    "min": 10,
+    "standard": 20,
+    "max": 35,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "fladenbrot",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   }
+  ],
+  "gewuerze": [
+   "paprika_edelsuess",
+   "chili",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Zwiebel und Paprika im Öl weich dünsten.",
+   "Tomaten fein würfeln, mit Paprikapulver und Chili zugeben und einkochen lassen.",
+   "Eier leicht verquirlen und unterrühren, bis sie cremig stocken.",
+   "Mit Feta und Petersilie bestreuen und mit Fladenbrot servieren."
+  ]
+ },
+ {
+  "id": "croque_madame",
+  "name": "Croque Madame",
+  "mahlzeit": [
+   "fruehstueck"
+  ],
+  "kueche": [
+   "mediterran"
+  ],
+  "zeit": 20,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "toast",
+    "garart": "ofen",
+    "min": 25,
+    "standard": 50,
+    "max": 75,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "kochschinken",
+    "garart": "ofen",
+    "min": 25,
+    "standard": 40,
+    "max": 70,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "bergkaese",
+    "garart": "ofen",
+    "min": 15,
+    "standard": 25,
+    "max": 45,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "milch",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "butter",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "romana",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   }
+  ],
+  "gewuerze": [
+   "muskat",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Butter und Mehl anschwitzen, Milch einrühren und kurz zu einer dicken Soße kochen. Mit Muskat würzen.",
+   "Toast mit Schinken und der Hälfte des Käses belegen und zusammenklappen.",
+   "Soße und übrigen Käse daraufgeben und im Ofen bei 220 Grad 8 Minuten überbacken.",
+   "Spiegelei braten und daraufsetzen. Mit Salat und Tomaten servieren."
+  ]
+ },
+ {
+  "id": "syrniki",
+  "name": "Syrniki, Quarkpfannkuchen mit Beeren",
+  "mahlzeit": [
+   "fruehstueck"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "magerquark",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 175,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 20,
+    "standard": 35,
+    "max": 55,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "butter",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "beeren",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "zucker",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "vanille"
+  ],
+  "schritte": [
+   "Quark gut abtropfen lassen und mit Ei, Zucker, Vanille und dem größten Teil des Mehls verrühren.",
+   "Mit bemehlten Händen kleine dicke Taler formen.",
+   "In der Butter bei mittlerer Hitze je Seite 4 Minuten goldbraun braten.",
+   "Mit Beeren und Joghurt servieren."
+  ]
+ },
+ {
+  "id": "kaiserschmarrn",
+  "name": "Kaiserschmarrn mit Apfelmus",
+  "mahlzeit": [
+   "fruehstueck"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 110,
+    "max": 165,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "milch",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "butter",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "rosinen",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "apfelmus",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "magerquark",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zucker",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "beeren",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "obst"
+   }
+  ],
+  "gewuerze": [
+   "vanille"
+  ],
+  "schritte": [
+   "Eier trennen. Eigelb mit Mehl, Milch und Vanille glatt rühren.",
+   "Eiweiß mit Zucker steif schlagen und vorsichtig unterheben.",
+   "Teig in der Butter in eine heiße Pfanne geben, Rosinen daraufstreuen und zugedeckt goldbraun backen.",
+   "Wenden, kurz weiterbacken und mit zwei Gabeln zerreißen.",
+   "Mit Apfelmus, Quark und Beeren servieren."
+  ]
+ }
+]

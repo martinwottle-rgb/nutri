@@ -1,0 +1,2709 @@
+[
+ {
+  "id": "tacos_rind",
+  "name": "Tacos mit Rindfleisch und Salsa",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "mexikanisch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "tortilla",
+    "garart": "pfanne",
+    "min": 60,
+    "standard": 120,
+    "max": 180,
+    "schritt": 60,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "hack_rind",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kidneybohnen",
+    "garart": "pfanne",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomate",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "romana",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "skyr",
+    "min": 25,
+    "standard": 40,
+    "max": 70,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "paprika_geraeuchert",
+   "chili",
+   "oregano",
+   "koriander_frisch"
+  ],
+  "schritte": [
+   "Hackfleisch und die Hälfte der Zwiebel im Öl krümelig braten. Gewürze und Bohnen zugeben und kurz mitbraten.",
+   "Tomaten fein würfeln und mit übriger Zwiebel, Limettensaft und Salz{koriander_frisch: sowie Koriander} zur Salsa mischen.",
+   "Tortillas in einer trockenen Pfanne je Seite 30 Sekunden erwärmen.",
+   "Mit Salat, Fleisch, Salsa und Skyr füllen."
+  ]
+ },
+ {
+  "id": "burrito_rind",
+  "name": "Burrito mit Rind, Reis und Bohnen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "mexikanisch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "tortilla",
+    "garart": "pfanne",
+    "min": 60,
+    "standard": 60,
+    "max": 120,
+    "schritt": 60,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "hack_rind",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 20,
+    "standard": 35,
+    "max": 55,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "kidneybohnen",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "mais",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "cheddar",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "paprika_edelsuess",
+   "chili",
+   "oregano"
+  ],
+  "schritte": [
+   "Reis kochen.",
+   "Hackfleisch und Paprika im Öl anbraten, Gewürze, Bohnen und Mais zugeben und 5 Minuten schmoren.",
+   "Tortilla in der Pfanne kurz erwärmen, damit sie biegsam wird.",
+   "Reis, Füllung, Tomaten und Käse in die Mitte geben, Seiten einschlagen und fest aufrollen.",
+   "Mit der Naht nach unten kurz anrösten."
+  ]
+ },
+ {
+  "id": "fajitas_haehnchen",
+  "name": "Hähnchen-Fajitas mit Guacamole",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "mexikanisch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "pfanne",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tortilla",
+    "garart": "pfanne",
+    "min": 60,
+    "standard": 120,
+    "max": 180,
+    "schritt": 60,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "avocado",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "paprika_geraeuchert",
+   "chili",
+   "oregano"
+  ],
+  "schritte": [
+   "Hähnchen in Streifen schneiden und mit der Hälfte des Limettensafts und den Gewürzen marinieren.",
+   "Im heißen Öl scharf anbraten und herausnehmen.",
+   "Paprika und Zwiebeln in Streifen im Bratfett bissfest braten. Hähnchen wieder zugeben.",
+   "Avocado mit übrigem Limettensaft und Salz zerdrücken. Alles in warmen Tortillas servieren."
+  ]
+ },
+ {
+  "id": "fisch_tacos",
+  "name": "Fisch-Tacos mit Krautsalat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "mexikanisch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "kabeljau",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 175,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tortilla",
+    "garart": "pfanne",
+    "min": 60,
+    "standard": 120,
+    "max": 180,
+    "schritt": 60,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "rotkohl",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "mango",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "avocado",
+    "min": 20,
+    "standard": 30,
+    "max": 55,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "paprika_geraeuchert",
+   "chili"
+  ],
+  "schritte": [
+   "Fisch in Streifen schneiden und mit Salz, Kreuzkümmel und Paprika würzen.",
+   "Rotkohl fein hobeln, mit der Hälfte des Limettensafts und Salz kneten und die Mangowürfel untermischen.",
+   "Fisch im Öl je Seite 2 bis 3 Minuten braten. Tortillas erwärmen.",
+   "Joghurt mit übrigem Limettensaft und Chili verrühren. Alles mit Avocado in die Tortillas füllen."
+  ]
+ },
+ {
+  "id": "huevos_rancheros",
+  "name": "Huevos rancheros",
+  "mahlzeit": [
+   "fruehstueck",
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "mexikanisch"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "tortilla",
+    "garart": "pfanne",
+    "min": 60,
+    "standard": 120,
+    "max": 180,
+    "schritt": 60,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 110,
+    "max": 165,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "schmoren",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "kidneybohnen",
+    "garart": "schmoren",
+    "min": 50,
+    "standard": 80,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "duensten",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "avocado",
+    "min": 20,
+    "standard": 30,
+    "max": 55,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   }
+  ],
+  "gewuerze": [
+   "chili",
+   "kreuzkuemmel",
+   "oregano"
+  ],
+  "schritte": [
+   "Zwiebel und Paprika im Öl weich dünsten, Chili und Kreuzkümmel kurz mitrösten.",
+   "Tomaten und Bohnen zugeben und 10 Minuten zu einer dicken Salsa einkochen.",
+   "Eier als Spiegeleier braten, Tortillas in einer trockenen Pfanne erwärmen.",
+   "Tortillas mit Salsa und Eiern belegen und mit Avocado und Oregano servieren."
+  ]
+ },
+ {
+  "id": "tortilla_suppe",
+  "name": "Sopa de tortilla mit Hähnchen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "mexikanisch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "kochen",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "mais",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "kidneybohnen",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tortilla",
+    "garart": "ofen",
+    "min": 60,
+    "standard": 60,
+    "max": 120,
+    "schritt": 60,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "avocado",
+    "min": 25,
+    "standard": 40,
+    "max": 70,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "chili",
+   "oregano",
+   "koriander_frisch"
+  ],
+  "schritte": [
+   "Tortilla in Streifen schneiden, mit der Hälfte des Öls bestreichen und im Ofen bei 200 Grad 8 Minuten rösten.",
+   "Zwiebel, Knoblauch, Chili und Kreuzkümmel im übrigen Öl dünsten. Tomaten und Wasser zugeben.",
+   "Hähnchen darin 15 Minuten gar ziehen lassen, herausnehmen und zerpflücken.",
+   "Mais, Bohnen und Fleisch in der Suppe erhitzen. Mit Limettensaft und Oregano abschmecken.",
+   "Mit Avocado und Tortillastreifen{koriander_frisch: sowie Koriander} servieren."
+  ]
+ },
+ {
+  "id": "tacos_al_pastor",
+  "name": "Tacos al pastor mit Ananas",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "mexikanisch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "schweinefilet",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "ananas",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tortilla",
+    "garart": "pfanne",
+    "min": 60,
+    "standard": 120,
+    "max": 180,
+    "schritt": 60,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "zwiebel",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "romana",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "tomatenmark",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "radieschen",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "paprika_geraeuchert",
+   "kreuzkuemmel",
+   "chili",
+   "oregano",
+   "koriander_frisch"
+  ],
+  "schritte": [
+   "Tomatenmark mit der Hälfte des Limettensafts, Öl, Salz und Gewürzen zur Marinade rühren.",
+   "Schweinefilet in dünne Scheiben schneiden und 20 Minuten marinieren.",
+   "Fleisch sehr heiß braten, Ananaswürfel zugeben und karamellisieren lassen.",
+   "In warmen Tortillas mit Salat, Zwiebel, Radieschen, übrigem Limettensaft{koriander_frisch: und Koriander} servieren."
+  ]
+ },
+ {
+  "id": "quesadilla_haehnchen",
+  "name": "Hähnchen-Quesadilla mit Salsa",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "mexikanisch"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "tortilla",
+    "garart": "pfanne",
+    "min": 60,
+    "standard": 120,
+    "max": 180,
+    "schritt": 60,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "haehnchen",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "cheddar",
+    "min": 20,
+    "standard": 30,
+    "max": 55,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "fruehlingszwiebel",
+    "garart": "pfanne",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "chili",
+   "paprika_edelsuess"
+  ],
+  "schritte": [
+   "Hähnchen in kleinen Stücken mit Paprika und Gewürzen im Öl braten. Frühlingszwiebeln zugeben.",
+   "Eine Tortilla mit Käse und Füllung belegen und die zweite darauflegen.",
+   "In der Pfanne je Seite 3 Minuten goldbraun braten, bis der Käse schmilzt.",
+   "Tomaten würfeln, mit Limettensaft, Salz und Chili mischen und dazu servieren."
+  ]
+ },
+ {
+  "id": "arroz_con_pollo",
+  "name": "Arroz con pollo",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "mexikanisch"
+  ],
+  "zeit": 50,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "haehnchenkeule",
+    "garart": "schmoren",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "erbsen",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "kurkuma",
+   "oregano",
+   "lorbeer",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Hähnchen salzen, pfeffern und im Öl rundum goldbraun anbraten. Herausnehmen.",
+   "Zwiebel, Knoblauch und Paprika im Bratfett dünsten, Reis und Gewürze kurz mitrösten.",
+   "Tomaten und Wasser zugeben, Hähnchen darauflegen und zugedeckt 25 Minuten garen.",
+   "Erbsen in den letzten 5 Minuten zugeben und vor dem Servieren auflockern."
+  ]
+ },
+ {
+  "id": "taco_salat",
+  "name": "Taco-Salat mit Rinderhack",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "mexikanisch"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "hack_rind",
+    "garart": "pfanne",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "romana",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "mais",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "kidneybohnen",
+    "min": 50,
+    "standard": 80,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tortilla",
+    "garart": "pfanne",
+    "min": 60,
+    "standard": 60,
+    "max": 120,
+    "schritt": 60,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "paprika_edelsuess",
+   "chili",
+   "oregano"
+  ],
+  "schritte": [
+   "Tortilla in Streifen schneiden und in der Pfanne ohne Fett knusprig rösten.",
+   "Hackfleisch im Öl krümelig braten und mit den Gewürzen würzen.",
+   "Salat, Tomaten, Mais und Bohnen in eine Schüssel geben.",
+   "Joghurt und Limettensaft verrühren. Alles mischen und mit Tortillastreifen bestreuen."
+  ]
+ },
+ {
+  "id": "falafel_hummus",
+  "name": "Falafel mit Hummus und Salat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "orientalisch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd",
+   "mixer"
+  ],
+  "komponenten": [
+   {
+    "zutat": "kichererbsen",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 175,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kichererbsenmehl",
+    "garart": "pfanne",
+    "min": 15,
+    "standard": 25,
+    "max": 45,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "hummus",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "gurke",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "fladenbrot",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "pfanne",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "koriandersamen",
+   "chili"
+  ],
+  "schritte": [
+   "Kichererbsen abtropfen lassen und gut trocken tupfen.",
+   "Mit Zwiebel, Knoblauch, Petersilie, Kreuzkümmel{koriandersamen:, Koriandersamen} und Salz im Mixer grob zerkleinern.",
+   "Kichererbsenmehl untermischen, 15 Minuten ruhen lassen und Bällchen formen.",
+   "Im heißen Öl rundum knusprig braten.",
+   "Mit Hummus, Joghurt, Gurke, Tomaten und Fladenbrot servieren."
+  ]
+ },
+ {
+  "id": "koefte_bulgur",
+  "name": "Köfte mit Bulgur und Joghurt",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "orientalisch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "hack_rind",
+    "garart": "pfanne",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "bulgur",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomate",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "gurke",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "tomatenmark",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "pfanne",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "paprika_edelsuess",
+   "minze",
+   "chili"
+  ],
+  "schritte": [
+   "Hackfleisch mit geriebener Zwiebel, Knoblauch, Petersilie, Kreuzkümmel und Salz gut verkneten.",
+   "Längliche Röllchen formen und im Öl rundum 8 Minuten braten.",
+   "Tomatenmark und Paprika im Bratfett rösten, Bulgur und Wasser zugeben und 12 Minuten quellen lassen.",
+   "Tomaten und Gurke würfeln. Joghurt mit Minze verrühren und alles zusammen servieren."
+  ]
+ },
+ {
+  "id": "shawarma_haehnchen",
+  "name": "Hähnchen-Schawarma mit Tahinsoße",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "orientalisch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "ofen"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "fladenbrot",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "rotkohl",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "gurke",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tahin",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "paprika_edelsuess",
+   "zimt",
+   "kurkuma",
+   "kardamom"
+  ],
+  "schritte": [
+   "Hähnchen in Streifen mit Öl, der Hälfte des Zitronensafts und den Gewürzen marinieren.",
+   "Auf einem Blech im Ofen bei 220 Grad etwa 15 Minuten rösten.",
+   "Tahin, Joghurt, Knoblauch, übrigen Zitronensaft und etwas Wasser glatt rühren.",
+   "Rotkohl, Gurke und Tomaten schneiden und mit dem Fleisch in das Fladenbrot füllen."
+  ]
+ },
+ {
+  "id": "tajine_aprikosen",
+  "name": "Tajine mit Hähnchen und Aprikosen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "orientalisch"
+  ],
+  "zeit": 60,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchenkeule",
+    "garart": "schmoren",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "aprikosen_getrocknet",
+    "garart": "schmoren",
+    "min": 15,
+    "standard": 25,
+    "max": 40,
+    "schritt": 5,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "schmoren",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "schmoren",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "couscous",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "mandeln",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "schmoren",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "zimt",
+   "kurkuma",
+   "ras_el_hanout",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Hähnchen im Öl rundum anbraten. Zwiebel, Ingwer, Zimt und Kurkuma{ras_el_hanout: sowie Ras el Hanout} zugeben.",
+   "Karotten, Aprikosen und Wasser zugeben und zugedeckt 40 Minuten sanft schmoren.",
+   "Couscous mit kochendem Wasser übergießen und 5 Minuten quellen lassen.",
+   "Mit gerösteten Mandeln bestreuen."
+  ]
+ },
+ {
+  "id": "halloumi_taboule",
+  "name": "Taboulé mit gebratenem Halloumi",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "orientalisch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "halloumi",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 80,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "bulgur",
+    "garart": "kochen",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomate",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "gurke",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "fruehlingszwiebel",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "granatapfel",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "obst"
+   }
+  ],
+  "gewuerze": [
+   "minze",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Bulgur mit kochendem Wasser übergießen, quellen und abkühlen lassen.",
+   "Petersilie und Minze fein hacken, Tomaten und Gurke klein würfeln.",
+   "Alles mit Zitronensaft, Öl und Frühlingszwiebeln mischen.",
+   "Halloumi in Scheiben ohne Fett je Seite 2 Minuten goldbraun braten und mit Granatapfel auf dem Salat anrichten."
+  ]
+ },
+ {
+  "id": "lahmacun",
+  "name": "Lahmacun mit Salat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "orientalisch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": true
+  },
+  "geraete": [
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "pizzateig",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "hack_rind",
+    "garart": "ofen",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomate",
+    "garart": "ofen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "ofen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "ofen",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomatenmark",
+    "garart": "ofen",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "romana",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "paprika_edelsuess",
+   "chili"
+  ],
+  "schritte": [
+   "Ofen mit Blech auf 250 Grad vorheizen.",
+   "Tomate, Paprika und Zwiebel sehr fein hacken und mit Hackfleisch, Tomatenmark, Gewürzen und Salz mischen.",
+   "Teig sehr dünn ausrollen und die Masse hauchdünn aufstreichen.",
+   "8 bis 10 Minuten backen.",
+   "Mit Salat, Petersilie, Joghurt und Zitronensaft belegen und aufrollen."
+  ]
+ },
+ {
+  "id": "mac_and_cheese",
+  "name": "Mac and Cheese mit Brokkoli",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "nudeln",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 70,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "cheddar",
+    "garart": "ofen",
+    "min": 25,
+    "standard": 40,
+    "max": 70,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "milch",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "butter",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "brokkoli",
+    "garart": "duensten",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "paniermehl",
+    "garart": "ofen",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "senf",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "paprika_edelsuess",
+   "muskat",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Kurze Nudeln bissfest kochen. Brokkoli in Röschen dünsten.",
+   "Butter und Mehl anschwitzen, Milch einrühren und 3 Minuten köcheln.",
+   "Cheddar darin schmelzen, mit Senf, Paprika und Muskat würzen.",
+   "Mit Nudeln und Brokkoli mischen, Paniermehl darüberstreuen und im Ofen bei 220 Grad 10 Minuten überbacken."
+  ]
+ },
+ {
+  "id": "pulled_chicken_burger",
+  "name": "Pulled-Chicken-Burger mit Coleslaw",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "broetchen",
+    "min": 60,
+    "standard": 60,
+    "max": 120,
+    "schritt": 60,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ketchup",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "weisskohl",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "karotte",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "mayonnaise",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "honig",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "paprika_geraeuchert",
+   "chili",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Hähnchen in wenig Salzwasser zugedeckt 20 Minuten sanft garen und mit zwei Gabeln zerpflücken.",
+   "Ketchup, Honig, die Hälfte des Essigs und Gewürze im Öl erhitzen und mit dem Fleisch mischen.",
+   "Weißkohl und Karotte fein hobeln und mit Joghurt, Mayonnaise und übrigem Essig mischen.",
+   "Brötchen aufschneiden, anrösten und mit Fleisch und Coleslaw belegen."
+  ]
+ },
+ {
+  "id": "caesar_salad",
+  "name": "Caesar Salad mit Hähnchen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "romana",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "baguette",
+    "garart": "pfanne",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "parmesan",
+    "min": 10,
+    "standard": 20,
+    "max": 35,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "mayonnaise",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "sardellen",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer"
+  ],
+  "schritte": [
+   "Hähnchen pfeffern und in etwas Öl je Seite 5 Minuten braten. Ruhen lassen.",
+   "Baguette würfeln und im übrigen Öl goldbraun rösten.",
+   "Sardellen und Knoblauch fein zerdrücken und mit Joghurt, Mayonnaise, Zitronensaft und der Hälfte des Parmesans verrühren.",
+   "Salat und Tomaten mit dem Dressing mischen, Hähnchen, Croûtons und übrigen Parmesan daraufgeben."
+  ]
+ },
+ {
+  "id": "cobb_salad",
+  "name": "Cobb Salad",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "ei",
+    "garart": "kochen",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "speck",
+    "garart": "pfanne",
+    "min": 15,
+    "standard": 25,
+    "max": 45,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "avocado",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomate",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "romana",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "feta",
+    "min": 10,
+    "standard": 20,
+    "max": 35,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "senf",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "baguette",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "beilage"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer"
+  ],
+  "schritte": [
+   "Ei hart kochen. Speck knusprig braten und im Bratfett das Hähnchen garen.",
+   "Salat in Streifen schneiden und auf einer Platte verteilen.",
+   "Hähnchen, Ei, Avocado, Tomaten, Speck und Feta in Reihen darauflegen.",
+   "Essig, Senf, Öl und Pfeffer verrühren und darüberträufeln. Mit Baguette servieren."
+  ]
+ },
+ {
+  "id": "jambalaya",
+  "name": "Jambalaya mit Garnelen und Wurst",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 45,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "garnelen",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "bratwurst",
+    "garart": "pfanne",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "haehnchen",
+    "garart": "pfanne",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "staudensellerie",
+    "garart": "duensten",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   }
+  ],
+  "gewuerze": [
+   "paprika_geraeuchert",
+   "thymian",
+   "chili",
+   "lorbeer",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Wurst in Scheiben und Hähnchenwürfel im Öl anbraten und herausnehmen.",
+   "Zwiebel, Paprika, Sellerie und Knoblauch im Bratfett dünsten und die Gewürze mitrösten.",
+   "Reis, Tomaten und Wasser zugeben und zugedeckt 18 Minuten garen.",
+   "Garnelen, Wurst und Fleisch unterheben und 5 Minuten ziehen lassen."
+  ]
+ },
+ {
+  "id": "veggie_burger",
+  "name": "Bohnenburger mit Süßkartoffelpommes",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 45,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "kidneybohnen",
+    "garart": "pfanne",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "haferflocken",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "broetchen",
+    "min": 60,
+    "standard": 60,
+    "max": 120,
+    "schritt": 60,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "suesskartoffel",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomate",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "romana",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "cheddar",
+    "min": 5,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "paprika_geraeuchert",
+   "kreuzkuemmel",
+   "chili"
+  ],
+  "schritte": [
+   "Süßkartoffel in Stifte schneiden, mit der Hälfte des Öls und Salz im Ofen bei 220 Grad 25 Minuten backen.",
+   "Bohnen zerdrücken, mit Haferflocken, Ei, Zwiebel und Gewürzen mischen und 10 Minuten quellen lassen.",
+   "Zum Patty formen und im übrigen Öl je Seite 4 Minuten braten. Käse darauf schmelzen.",
+   "Brötchen mit Joghurt, Salat, Tomate und Patty belegen."
+  ]
+ },
+ {
+  "id": "kabsa",
+  "name": "Kabsa, arabischer Gewürzreis mit Hähnchen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "orientalisch"
+  ],
+  "zeit": 55,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "schmoren",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomate",
+    "garart": "schmoren",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "schmoren",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "rosinen",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "mandeln",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kardamom",
+   "zimt",
+   "nelken",
+   "kreuzkuemmel",
+   "lorbeer",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Zwiebel im Öl goldbraun dünsten, Gewürze kurz mitrösten.",
+   "Hähnchen in großen Stücken zugeben und anbraten. Tomaten, Karotten und Wasser zugeben und 10 Minuten schmoren.",
+   "Reis einstreuen und zugedeckt bei kleiner Hitze 18 Minuten garen.",
+   "Mit Rosinen und gerösteten Mandeln bestreuen und mit Joghurt servieren."
+  ]
+ }
+]

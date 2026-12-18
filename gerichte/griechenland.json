@@ -1,0 +1,1371 @@
+[
+ {
+  "id": "moussaka",
+  "name": "Moussaka",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "griechisch"
+  ],
+  "zeit": 90,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "aubergine",
+    "garart": "pfanne",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "hack_rind",
+    "garart": "schmoren",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "schmoren",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "schmoren",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "milch",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "butter",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "ei",
+    "garart": "ofen",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "parmesan",
+    "garart": "ofen",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "zimt",
+   "oregano",
+   "muskat",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Auberginen und Kartoffeln in Scheiben schneiden und im Öl goldbraun braten.",
+   "Hackfleisch mit Zwiebel anbraten, Tomaten, Zimt und Oregano zugeben und 15 Minuten köcheln.",
+   "Butter und Mehl anschwitzen, Milch einrühren, kurz kochen. Vom Herd Ei, Käse und Muskat unterrühren.",
+   "Kartoffeln, Auberginen, Hacksoße und Auberginen schichten, Bechamel darübergeben.",
+   "Im Ofen bei 180 Grad 40 Minuten goldbraun backen und vor dem Schneiden ruhen lassen."
+  ]
+ },
+ {
+  "id": "souvlaki",
+  "name": "Souvlaki mit Tsatsiki und Fladenbrot",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "griechisch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "schweinefilet",
+    "garart": "grillen",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "joghurt_griechisch",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "gurke",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "fladenbrot",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "knoblauch",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "oregano",
+   "thymian",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Fleisch würfeln, mit Öl, Zitronensaft, Oregano und Thymian marinieren und aufspießen.",
+   "Die Hälfte der Gurke reiben, salzen, ausdrücken und mit Joghurt und Knoblauch zu Tsatsiki rühren.",
+   "Spieße in der Grillpfanne rundum etwa 10 Minuten braten.",
+   "Mit Tomaten, übriger Gurke, Zwiebelringen und Fladenbrot servieren."
+  ]
+ },
+ {
+  "id": "gyros_tsatsiki",
+  "name": "Gyros mit Tsatsiki und Krautsalat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "griechisch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "schweinebraten",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "joghurt_griechisch",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "gurke",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weisskohl",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "fladenbrot",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "knoblauch",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "oregano",
+   "paprika_edelsuess",
+   "kreuzkuemmel",
+   "thymian",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Fleisch in feine Streifen schneiden und mit der Hälfte des Öls und den Gewürzen marinieren.",
+   "Weißkohl fein hobeln, mit Salz und Essig kräftig kneten und ziehen lassen.",
+   "Gurke reiben, ausdrücken und mit Joghurt und Knoblauch verrühren.",
+   "Fleisch mit Zwiebeln im übrigen Öl sehr heiß und knusprig braten. Mit Fladenbrot servieren."
+  ]
+ },
+ {
+  "id": "stifado",
+  "name": "Stifado, griechischer Zwiebelschmortopf",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "griechisch"
+  ],
+  "zeit": 120,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "rindergulasch",
+    "garart": "schmoren",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "schmoren",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "schmoren",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "rotwein",
+    "garart": "schmoren",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "nudeln",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "tomatenmark",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "schmoren",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "zimt",
+   "lorbeer",
+   "nelken",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Rindfleisch im Öl portionsweise kräftig anbraten und herausnehmen.",
+   "Kleine Zwiebeln schälen, im Ganzen goldbraun anbraten, Tomatenmark und Knoblauch mitrösten.",
+   "Mit Rotwein ablöschen, Tomaten, Zimt, Lorbeer, Nelken und Fleisch zugeben.",
+   "Zugedeckt etwa 90 Minuten sanft schmoren.",
+   "Reisförmige Nudeln kochen und dazu servieren."
+  ]
+ },
+ {
+  "id": "gemista",
+  "name": "Gemista, gefülltes Gemüse mit Feta",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "griechisch"
+  ],
+  "zeit": 75,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "tomate",
+    "garart": "ofen",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "feta",
+    "garart": "ofen",
+    "min": 50,
+    "standard": 80,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "pinienkerne",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "joghurt_griechisch",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "minze",
+   "oregano",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Tomaten und Paprika aushöhlen, Fruchtfleisch der Tomaten hacken.",
+   "Zwiebel im Öl dünsten, Reis, Tomatenfleisch und etwas Wasser zugeben und 8 Minuten vorgaren.",
+   "Pinienkerne, Feta, Petersilie, Minze und Oregano untermischen und das Gemüse füllen.",
+   "Mit etwas Wasser in eine Form setzen und im Ofen bei 180 Grad 45 Minuten backen.",
+   "Mit Joghurt servieren."
+  ]
+ },
+ {
+  "id": "pastitsio",
+  "name": "Pastitsio, griechischer Nudelauflauf",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "griechisch"
+  ],
+  "zeit": 75,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "nudeln",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "hack_rind",
+    "garart": "schmoren",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomaten_passiert",
+    "garart": "schmoren",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "schmoren",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "milch",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "butter",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "ei",
+    "garart": "ofen",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "parmesan",
+    "garart": "ofen",
+    "min": 5,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "zimt",
+   "muskat",
+   "oregano",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Röhrennudeln knapp bissfest kochen.",
+   "Hackfleisch mit Zwiebel im Öl anbraten, passierte Tomaten, Zimt und Oregano zugeben und 15 Minuten köcheln.",
+   "Butter und Mehl anschwitzen, Milch einrühren und kurz kochen. Ei und Muskat unterziehen.",
+   "Nudeln, Hacksoße und Nudeln schichten, Bechamel und Käse darübergeben.",
+   "Im Ofen bei 180 Grad etwa 35 Minuten goldbraun backen."
+  ]
+ },
+ {
+  "id": "spanakopita",
+  "name": "Spanakopita mit Spinat und Feta",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "griechisch"
+  ],
+  "zeit": 55,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "blaetterteig",
+    "garart": "ofen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "spinat",
+    "garart": "duensten",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "feta",
+    "garart": "ofen",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "ei",
+    "garart": "ofen",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "fruehlingszwiebel",
+    "garart": "duensten",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "joghurt_griechisch",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "tomate",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "huettenkaese",
+    "garart": "ofen",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   }
+  ],
+  "gewuerze": [
+   "dill",
+   "muskat",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Spinat mit Frühlingszwiebeln im Öl zusammenfallen lassen, gut ausdrücken und hacken.",
+   "Mit zerbröckeltem Feta, körnigem Frischkäse, Ei, Dill, Muskat und Pfeffer mischen.",
+   "Füllung auf dem Teig verteilen, einschlagen und die Ränder fest andrücken.",
+   "Im Ofen bei 200 Grad 25 bis 30 Minuten goldbraun backen.",
+   "Mit Joghurt und Tomaten servieren."
+  ]
+ },
+ {
+  "id": "bifteki",
+  "name": "Bifteki mit Feta und Ofenkartoffeln",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "griechisch"
+  ],
+  "zeit": 50,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "hack_rind",
+    "garart": "pfanne",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "feta",
+    "garart": "pfanne",
+    "min": 20,
+    "standard": 30,
+    "max": 55,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "ofen",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "ofen",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "joghurt_griechisch",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "oregano",
+   "kreuzkuemmel",
+   "pfeffer",
+   "thymian"
+  ],
+  "schritte": [
+   "Kartoffeln und Paprika in Spalten mit der Hälfte des Öls, Oregano und Salz im Ofen bei 200 Grad 35 Minuten backen.",
+   "Hackfleisch mit Zwiebel, Petersilie, Kreuzkümmel und Pfeffer gut verkneten.",
+   "Jeweils ein Stück Feta mit Hack umhüllen und flach drücken.",
+   "Im übrigen Öl je Seite 5 Minuten braten. Mit Joghurt und Tomaten servieren."
+  ]
+ },
+ {
+  "id": "garnelen_saganaki",
+  "name": "Garnelen-Saganaki mit Feta",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "griechisch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "garnelen",
+    "garart": "duensten",
+    "min": 100,
+    "standard": 175,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "duensten",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "feta",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "weisswein",
+    "garart": "duensten",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "baguette",
+    "min": 40,
+    "standard": 70,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   }
+  ],
+  "gewuerze": [
+   "oregano",
+   "chili",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Zwiebel und Knoblauch im Öl weich dünsten und mit Weißwein ablöschen.",
+   "Tomaten, Oregano und Chili zugeben und 10 Minuten einkochen.",
+   "Garnelen hineinlegen und 4 Minuten gar ziehen lassen.",
+   "Feta darüberbröckeln und zugedeckt kurz schmelzen lassen. Mit Petersilie und Baguette servieren."
+  ]
+ },
+ {
+  "id": "kleftiko",
+  "name": "Lamm-Kleftiko mit Kartoffeln",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "griechisch"
+  ],
+  "zeit": 150,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "ofen"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "lamm",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 175,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "ofen",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomate",
+    "garart": "ofen",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "ofen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "ofen",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "ofen",
+    "min": 4,
+    "standard": 6,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "oregano",
+   "rosmarin",
+   "lorbeer",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Lamm mit Knoblauch, Zitronensaft, Öl, Oregano, Salz und Pfeffer einreiben und ziehen lassen.",
+   "Kartoffeln, Paprika, Tomaten und Zwiebel grob schneiden und mit den Kräutern mischen.",
+   "Alles fest in Backpapier einschlagen, damit kein Dampf entweicht.",
+   "Im Ofen bei 170 Grad etwa zwei Stunden garen und im Papier servieren."
+  ]
+ },
+ {
+  "id": "fasolada",
+  "name": "Fasolada, griechische Bohnensuppe",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "griechisch"
+  ],
+  "zeit": 45,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "weisse_bohnen",
+    "garart": "kochen",
+    "min": 125,
+    "standard": 225,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "staudensellerie",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "feta",
+    "min": 25,
+    "standard": 40,
+    "max": 70,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "brot_misch",
+    "min": 45,
+    "standard": 45,
+    "max": 90,
+    "schritt": 45,
+    "rolle": "beilage"
+   }
+  ],
+  "gewuerze": [
+   "lorbeer",
+   "oregano",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Zwiebel, Karotte und Sellerie in Scheiben im Öl anschwitzen.",
+   "Bohnen, Tomaten, Lorbeer und Wasser zugeben und 30 Minuten köcheln.",
+   "Einige Bohnen zerdrücken, damit die Suppe sämig wird.",
+   "Mit Oregano und Pfeffer würzen und mit Feta und Brot servieren."
+  ]
+ },
+ {
+  "id": "zitronenhaehnchen_griechisch",
+  "name": "Griechisches Zitronenhähnchen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "griechisch"
+  ],
+  "zeit": 75,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "ofen"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "haehnchenkeule",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 175,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "ofen",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 15,
+    "standard": 25,
+    "max": 40,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "ofen",
+    "min": 4,
+    "standard": 6,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zucchini",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "oregano",
+   "thymian",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Ofen auf 200 Grad vorheizen.",
+   "Kartoffeln in Spalten und Zucchini in Scheiben mit Öl, Zitronensaft, Knoblauch, Oregano und Salz mischen.",
+   "In eine Form geben, etwas Wasser angießen und das Hähnchen darauflegen. Mit Thymian und Pfeffer würzen.",
+   "Etwa 55 Minuten backen, zwischendurch mit dem Saft begießen."
+  ]
+ }
+]

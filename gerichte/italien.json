@@ -1,0 +1,2172 @@
+[
+ {
+  "id": "lasagne",
+  "name": "Lasagne alla bolognese",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 75,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "hack_gemischt",
+    "garart": "schmoren",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "lasagneplatten",
+    "garart": "ofen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "schmoren",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "schmoren",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "staudensellerie",
+    "garart": "schmoren",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "schmoren",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "milch",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "butter",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "parmesan",
+    "garart": "ofen",
+    "min": 10,
+    "standard": 20,
+    "max": 35,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomatenmark",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rotwein",
+    "garart": "schmoren",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "oregano",
+   "muskat",
+   "lorbeer"
+  ],
+  "schritte": [
+   "Hackfleisch kräftig anbraten. Fein gewürfeltes Gemüse und Tomatenmark mitrösten, mit Rotwein ablöschen.",
+   "Tomaten, Lorbeer und Oregano zugeben und mindestens 30 Minuten köcheln.",
+   "Butter und Mehl anschwitzen, Milch einrühren und zu einer Bechamel mit Muskat kochen.",
+   "Ragù, Platten und Bechamel abwechselnd schichten, mit Parmesan abschließen.",
+   "Im Ofen bei 180 Grad etwa 35 Minuten goldbraun backen."
+  ]
+ },
+ {
+  "id": "spaghetti_carbonara",
+  "name": "Spaghetti Carbonara mit Rucolasalat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 20,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "nudeln",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "speck",
+    "garart": "pfanne",
+    "min": 20,
+    "standard": 35,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "eigelb",
+    "min": 20,
+    "standard": 20,
+    "max": 40,
+    "schritt": 20,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "parmesan",
+    "min": 15,
+    "standard": 25,
+    "max": 45,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "rucola",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "balsamico",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer"
+  ],
+  "schritte": [
+   "Nudeln in Salzwasser bissfest kochen. Speck in der Pfanne ohne Fett knusprig braten.",
+   "Ei, Eigelb und geriebenen Parmesan mit viel Pfeffer verrühren.",
+   "Nudeln tropfnass in die Pfanne geben und vom Herd nehmen.",
+   "Eiermischung mit etwas Nudelwasser zügig unterrühren, bis sie cremig bindet.",
+   "Rucola und Tomaten mit Öl und Balsamico dazu servieren."
+  ]
+ },
+ {
+  "id": "pizza_margherita",
+  "name": "Pizza Margherita",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "pizzateig",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 175,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomaten_passiert",
+    "garart": "ofen",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "mozzarella",
+    "garart": "ofen",
+    "min": 50,
+    "standard": 80,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomate",
+    "garart": "ofen",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "basilikum",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "rucola",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "parmesan",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "oregano",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Ofen mit Blech auf 250 Grad vorheizen. Teig dünn ausziehen.",
+   "Passierte Tomaten mit Oregano, Salz und Öl verrühren und aufstreichen.",
+   "Mit Mozzarella und Tomatenscheiben belegen und 10 bis 12 Minuten backen.",
+   "Mit Basilikum, Rucola und Parmesan bestreuen."
+  ]
+ },
+ {
+  "id": "pizza_salami",
+  "name": "Pizza Salami mit Paprika",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "pizzateig",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomaten_passiert",
+    "garart": "ofen",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "mozzarella_light",
+    "garart": "ofen",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "salami",
+    "garart": "ofen",
+    "min": 20,
+    "standard": 30,
+    "max": 55,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "ofen",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "champignons",
+    "garart": "ofen",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   }
+  ],
+  "gewuerze": [
+   "oregano",
+   "pfeffer",
+   "chili"
+  ],
+  "schritte": [
+   "Ofen mit Blech auf 250 Grad vorheizen. Teig dünn ausziehen.",
+   "Passierte Tomaten mit Oregano würzen und aufstreichen.",
+   "Mit Mozzarella, Salami, Paprika und Pilzen belegen und mit Öl beträufeln.",
+   "10 bis 12 Minuten backen, bis der Rand braun ist."
+  ]
+ },
+ {
+  "id": "saltimbocca",
+  "name": "Saltimbocca mit Polenta und Spinat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "kalbsschnitzel",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "parmaschinken",
+    "garart": "pfanne",
+    "min": 15,
+    "standard": 25,
+    "max": 45,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "polenta",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "spinat",
+    "garart": "duensten",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "butter",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "weisswein",
+    "garart": "schmoren",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "parmesan",
+    "min": 5,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "salbei",
+   "muskat"
+  ],
+  "schritte": [
+   "Polenta in kochendes Wasser einrühren und unter Rühren etwa 15 Minuten garen. Parmesan unterziehen.",
+   "Schnitzel flach klopfen, mit Salbei und Schinken belegen und feststecken.",
+   "Im Öl erst auf der Schinkenseite, dann auf der anderen je 2 Minuten braten. Herausnehmen.",
+   "Bratsatz mit Weißwein einkochen und kalte Butter einrühren.",
+   "Spinat mit Knoblauch dünsten, mit Muskat würzen und dazu servieren."
+  ]
+ },
+ {
+  "id": "aglio_olio_garnelen",
+  "name": "Spaghetti aglio e olio mit Garnelen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 20,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "nudeln",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "garnelen",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "pfanne",
+    "min": 4,
+    "standard": 6,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 5,
+    "standard": 15,
+    "max": 40,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "zucchini",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "chili",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Spaghetti in Salzwasser bissfest kochen, etwas Kochwasser aufheben.",
+   "Zucchini in Streifen im Öl kurz braten, Garnelen zugeben und 2 Minuten mitbraten.",
+   "Knoblauch in feinen Scheiben und Chili nur hellgelb anschwitzen.",
+   "Nudeln und Kochwasser zugeben, schwenken und mit Petersilie und Zitronensaft vollenden."
+  ]
+ },
+ {
+  "id": "penne_arrabbiata",
+  "name": "Penne all’arrabbiata mit Ricotta",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "nudeln",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "schmoren",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "pfanne",
+    "min": 4,
+    "standard": 6,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "ricotta",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "parmesan",
+    "min": 5,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "basilikum",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "chili",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Knoblauch und Chili im Öl sanft anschwitzen, nicht braun werden lassen.",
+   "Tomaten zugeben, salzen und 15 Minuten sämig einkochen.",
+   "Penne bissfest kochen und in der Soße schwenken.",
+   "Mit Ricotta, Parmesan und Basilikum servieren."
+  ]
+ },
+ {
+  "id": "bucatini_amatriciana",
+  "name": "Pasta all’amatriciana",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "nudeln",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "speck",
+    "garart": "pfanne",
+    "min": 20,
+    "standard": 35,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "schmoren",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "parmesan",
+    "min": 15,
+    "standard": 25,
+    "max": 45,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "weisswein",
+    "garart": "schmoren",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "rucola",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   }
+  ],
+  "gewuerze": [
+   "chili",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Speck in Streifen langsam knusprig auslassen und herausnehmen.",
+   "Zwiebel im Öl mit Chili anschwitzen und mit Weißwein ablöschen.",
+   "Tomaten zugeben und 15 Minuten einkochen. Speck wieder einrühren.",
+   "Nudeln bissfest kochen, in der Soße schwenken und mit Parmesan und Rucola servieren."
+  ]
+ },
+ {
+  "id": "cacio_pepe",
+  "name": "Cacio e pepe mit Brokkoli",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 20,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "nudeln",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 90,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "parmesan",
+    "min": 25,
+    "standard": 45,
+    "max": 80,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "brokkoli",
+    "garart": "duensten",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer"
+  ],
+  "schritte": [
+   "Spaghetti in wenig Salzwasser kochen, damit das Wasser viel Stärke aufnimmt.",
+   "Reichlich Pfeffer grob mahlen und in der Pfanne ohne Fett anrösten. Mit Kochwasser ablöschen.",
+   "Geriebenen Käse mit etwas lauwarmem Kochwasser zu einer glatten Creme rühren.",
+   "Nudeln in der Pfanne schwenken, vom Herd nehmen und die Creme unterrühren.",
+   "Brokkoli dünsten und mit Öl und Zitronensaft dazu servieren."
+  ]
+ },
+ {
+  "id": "caprese_parmaschinken",
+  "name": "Caprese mit Parmaschinken und Baguette",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 15,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [],
+  "komponenten": [
+   {
+    "zutat": "tomate",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "mozzarella",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "parmaschinken",
+    "min": 20,
+    "standard": 30,
+    "max": 55,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "baguette",
+    "min": 40,
+    "standard": 70,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "rucola",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "basilikum",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "balsamico",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer"
+  ],
+  "schritte": [
+   "Tomaten und Mozzarella in Scheiben schneiden und abwechselnd auf Rucola legen.",
+   "Parmaschinken locker dazwischen verteilen.",
+   "Mit Öl, Balsamico, Pfeffer und Basilikum würzen.",
+   "Mit Baguette servieren."
+  ]
+ },
+ {
+  "id": "vitello_tonnato",
+  "name": "Vitello tonnato mit Baguette",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 50,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd",
+   "mixer"
+  ],
+  "komponenten": [
+   {
+    "zutat": "kalbsschnitzel",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "thunfisch",
+    "min": 40,
+    "standard": 60,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "mayonnaise",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "kapern",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "sardellen",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "baguette",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "romana",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "lorbeer"
+  ],
+  "schritte": [
+   "Kalbfleisch mit Lorbeer in siedendem Wasser gar ziehen und in der Brühe abkühlen lassen.",
+   "Thunfisch, Mayonnaise, Joghurt, Sardellen und Zitronensaft im Mixer fein pürieren.",
+   "Fleisch hauchdünn aufschneiden und mit der Creme überziehen. Kapern und Pfeffer darüberstreuen.",
+   "Salat und Tomaten mit Öl anmachen und mit Baguette servieren."
+  ]
+ },
+ {
+  "id": "parmigiana_melanzane",
+  "name": "Parmigiana di melanzane",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 70,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "aubergine",
+    "garart": "pfanne",
+    "min": 175,
+    "standard": 300,
+    "max": 475,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomaten_passiert",
+    "garart": "schmoren",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "mozzarella",
+    "garart": "ofen",
+    "min": 50,
+    "standard": 80,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "parmesan",
+    "garart": "ofen",
+    "min": 15,
+    "standard": 25,
+    "max": 45,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "schmoren",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "basilikum",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "baguette",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "beilage"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "oregano"
+  ],
+  "schritte": [
+   "Auberginen längs in Scheiben schneiden, salzen, 20 Minuten ziehen lassen und abtupfen.",
+   "Mit Öl bestreichen und in der Pfanne beidseitig braun braten.",
+   "Passierte Tomaten mit Knoblauch und Oregano 15 Minuten köcheln.",
+   "Auberginen, Soße, Mozzarella und Parmesan in einer Form schichten.",
+   "Im Ofen bei 180 Grad 30 Minuten backen. Mit Basilikum und Baguette servieren."
+  ]
+ },
+ {
+  "id": "tagliatelle_funghi",
+  "name": "Tagliatelle ai funghi",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "nudeln",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "champignons",
+    "garart": "pfanne",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "steinpilze",
+    "garart": "pfanne",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "pfanne",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "sahne",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "parmesan",
+    "min": 10,
+    "standard": 20,
+    "max": 35,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "ricotta",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "thymian"
+  ],
+  "schritte": [
+   "Pilze putzen, in Scheiben schneiden und im Öl portionsweise goldbraun braten.",
+   "Knoblauch und Thymian kurz mitbraten, Sahne und Ricotta einrühren.",
+   "Tagliatelle bissfest kochen und mit etwas Kochwasser in der Soße schwenken.",
+   "Mit Petersilie, Pfeffer und Parmesan servieren."
+  ]
+ },
+ {
+  "id": "spaghetti_vongole",
+  "name": "Spaghetti mit Muscheln in Weißwein",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "nudeln",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 90,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "muscheln",
+    "garart": "kochen",
+    "min": 125,
+    "standard": 200,
+    "max": 350,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomate",
+    "garart": "duensten",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "pfanne",
+    "min": 4,
+    "standard": 6,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weisswein",
+    "garart": "schmoren",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   }
+  ],
+  "gewuerze": [
+   "chili",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Muscheln waschen und bürsten. Offene, die sich nicht schließen, wegwerfen.",
+   "Knoblauch und Chili im Öl anschwitzen. Muscheln und Weißwein zugeben und zugedeckt 5 Minuten garen.",
+   "Geschlossene Muscheln aussortieren. Gewürfelte Tomaten kurz im Sud ziehen lassen.",
+   "Spaghetti bissfest kochen, im Sud schwenken und mit Petersilie bestreuen."
+  ]
+ },
+ {
+  "id": "polenta_pilze",
+  "name": "Cremige Polenta mit Pilzen und Ei",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "polenta",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 70,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "milch",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "champignons",
+    "garart": "pfanne",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "pfanne",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "parmesan",
+    "min": 15,
+    "standard": 25,
+    "max": 45,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "butter",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "ei",
+    "garart": "kochen",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "thymian",
+   "muskat"
+  ],
+  "schritte": [
+   "Milch und Wasser aufkochen, Polenta einrühren und bei kleiner Hitze 20 Minuten quellen lassen.",
+   "Pilze im Öl kräftig braun braten, Knoblauch und Thymian zugeben.",
+   "Ei wachsweich kochen und schälen.",
+   "Butter, Parmesan und Muskat unter die Polenta rühren. Mit Pilzen, Ei und Petersilie anrichten."
+  ]
+ },
+ {
+  "id": "piccata_milanese",
+  "name": "Piccata milanese mit Tomatenspaghetti",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "pfanne",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "parmesan",
+    "garart": "pfanne",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "nudeln",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomaten_passiert",
+    "garart": "schmoren",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "schmoren",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "basilikum",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "oregano"
+  ],
+  "schritte": [
+   "Passierte Tomaten mit Knoblauch, Oregano und Salz 15 Minuten köcheln.",
+   "Hähnchen in dünne Scheiben schneiden und in Mehl wenden.",
+   "Ei mit Parmesan verquirlen, Fleisch hindurchziehen und im Öl je Seite 3 Minuten goldgelb braten.",
+   "Spaghetti kochen, mit der Soße mischen und mit Basilikum servieren."
+  ]
+ },
+ {
+  "id": "pollo_cacciatora",
+  "name": "Hähnchen nach Jägerart (alla cacciatora)",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 60,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchenkeule",
+    "garart": "schmoren",
+    "min": 100,
+    "standard": 175,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "schmoren",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "schmoren",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "schmoren",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "champignons",
+    "garart": "schmoren",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "oliven",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "rotwein",
+    "garart": "schmoren",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "baguette",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "schmoren",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "rosmarin",
+   "lorbeer"
+  ],
+  "schritte": [
+   "Hähnchen salzen, pfeffern und im Öl rundum kräftig anbraten. Herausnehmen.",
+   "Zwiebel, Paprika, Pilze und Knoblauch im Bratfett anbraten, mit Rotwein ablöschen.",
+   "Tomaten, Rosmarin und Lorbeer zugeben und das Fleisch hineinlegen.",
+   "Zugedeckt 40 Minuten schmoren, Oliven zum Schluss zugeben. Mit Baguette servieren."
+  ]
+ },
+ {
+  "id": "panzanella",
+  "name": "Panzanella mit Thunfisch",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 20,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "baguette",
+    "garart": "ofen",
+    "min": 50,
+    "standard": 90,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomate",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "gurke",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "thunfisch",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "basilikum",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "kapern",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer"
+  ],
+  "schritte": [
+   "Baguette würfeln und im Ofen bei 180 Grad etwa 8 Minuten rösten.",
+   "Tomaten grob würfeln und kurz ziehen lassen, bis Saft austritt.",
+   "Mit Gurke, Zwiebel, Kapern, Essig und Öl mischen.",
+   "Brot und Thunfisch unterheben, 10 Minuten ziehen lassen und mit Basilikum servieren."
+  ]
+ },
+ {
+  "id": "ribollita",
+  "name": "Ribollita, toskanischer Bohneneintopf",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 60,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "weisse_bohnen",
+    "garart": "kochen",
+    "min": 125,
+    "standard": 200,
+    "max": 350,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "gruenkohl",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "staudensellerie",
+    "garart": "kochen",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "baguette",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "parmesan",
+    "min": 15,
+    "standard": 25,
+    "max": 45,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "rosmarin",
+   "thymian"
+  ],
+  "schritte": [
+   "Zwiebel, Karotte, Sellerie und Knoblauch würfeln und im Öl lange sanft anschwitzen.",
+   "Tomaten, Grünkohl, Kräuter und Wasser zugeben und 30 Minuten köcheln.",
+   "Die Hälfte der Bohnen zerdrücken und mit den übrigen einrühren.",
+   "Brot in Stücken zugeben und 10 Minuten quellen lassen. Mit Parmesan servieren."
+  ]
+ },
+ {
+  "id": "pasta_e_fagioli",
+  "name": "Pasta e fagioli",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "nudeln",
+    "garart": "kochen",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "weisse_bohnen",
+    "garart": "kochen",
+    "min": 125,
+    "standard": 200,
+    "max": 350,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "speck",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "staudensellerie",
+    "garart": "kochen",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "parmesan",
+    "min": 10,
+    "standard": 20,
+    "max": 35,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "rosmarin",
+   "lorbeer"
+  ],
+  "schritte": [
+   "Speck auslassen, Zwiebel, Karotte und Sellerie im Öl darin anschwitzen.",
+   "Tomaten, Bohnen, Rosmarin, Lorbeer und Wasser zugeben und 20 Minuten köcheln.",
+   "Einen Teil der Bohnen zerdrücken, damit die Suppe sämig wird.",
+   "Kurze Nudeln darin gar kochen und mit Parmesan bestreuen."
+  ]
+ }
+]

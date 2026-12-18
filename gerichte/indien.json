@@ -1,0 +1,1820 @@
+[
+ {
+  "id": "butter_chicken",
+  "name": "Butter Chicken mit Reis",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "indisch"
+  ],
+  "zeit": 45,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "schmoren",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "tomaten_passiert",
+    "garart": "schmoren",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "sahne",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "butter",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "duensten",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "cashews",
+    "garart": "schmoren",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "paprika_edelsuess",
+   "kreuzkuemmel",
+   "chili",
+   "garam_masala"
+  ],
+  "schritte": [
+   "Hähnchen würfeln und mit Joghurt, Paprika, Kreuzkümmel und Salz marinieren.",
+   "Zwiebel, Knoblauch und Ingwer in der Butter weich dünsten, gemahlene Cashews zugeben.",
+   "Passierte Tomaten und Chili zugeben und 10 Minuten köcheln. Reis kochen.",
+   "Hähnchen mit der Marinade zugeben und 12 Minuten sanft garen.",
+   "Sahne{garam_masala: und Garam Masala} einrühren und mit Reis servieren."
+  ]
+ },
+ {
+  "id": "chicken_tikka_masala",
+  "name": "Chicken Tikka Masala",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "indisch"
+  ],
+  "zeit": 50,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "schmoren",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "sahne",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "duensten",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "paprika_edelsuess",
+   "kurkuma",
+   "garam_masala",
+   "chili"
+  ],
+  "schritte": [
+   "Hähnchen mit Joghurt, Zitronensaft, Paprika, Kurkuma und Salz mindestens 30 Minuten marinieren.",
+   "Im Ofen bei 230 Grad etwa 12 Minuten rösten, bis die Ränder dunkel werden.",
+   "Zwiebel, Knoblauch und Ingwer im Öl goldbraun dünsten, Kreuzkümmel und Chili mitrösten.",
+   "Tomaten zugeben und 15 Minuten köcheln. Reis kochen.",
+   "Sahne{garam_masala:, Garam Masala} und Hähnchen einrühren und kurz ziehen lassen."
+  ]
+ },
+ {
+  "id": "dal_tadka",
+  "name": "Dal Tadka mit Reis und Joghurt",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "indisch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "linsen_rot",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomate",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 25,
+    "standard": 45,
+    "max": 70,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "butterschmalz",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "pfanne",
+    "min": 4,
+    "standard": 6,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "kochen",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kurkuma",
+   "kreuzkuemmel",
+   "chili",
+   "koriander_frisch"
+  ],
+  "schritte": [
+   "Linsen waschen und mit Ingwer, Kurkuma und Wasser etwa 15 Minuten weich kochen. Reis kochen.",
+   "Tomaten würfeln, zugeben und 10 Minuten mitgaren. Salzen.",
+   "Butterschmalz erhitzen, Kreuzkümmel darin knistern lassen, Zwiebel und Knoblauch goldbraun braten.",
+   "Chili kurz zugeben und alles heiß über das Dal gießen.",
+   "Mit Joghurt{koriander_frisch: und Koriander} servieren."
+  ]
+ },
+ {
+  "id": "palak_paneer",
+  "name": "Palak Paneer mit Reis",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "indisch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd",
+   "mixer"
+  ],
+  "komponenten": [
+   {
+    "zutat": "paneer",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "spinat",
+    "garart": "duensten",
+    "min": 175,
+    "standard": 300,
+    "max": 475,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "duensten",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "kurkuma",
+   "garam_masala",
+   "chili"
+  ],
+  "schritte": [
+   "Spinat kurz blanchieren, kalt abschrecken und im Mixer pürieren. Reis kochen.",
+   "Paneer würfeln und im Öl goldbraun braten. Herausnehmen.",
+   "Zwiebel, Knoblauch, Ingwer und Kreuzkümmel im Bratfett dünsten, Tomate und Kurkuma zugeben.",
+   "Spinat zugeben und 5 Minuten köcheln. Joghurt{garam_masala: und Garam Masala} einrühren.",
+   "Paneer unterheben und mit Reis servieren."
+  ]
+ },
+ {
+  "id": "chana_masala",
+  "name": "Chana Masala mit Fladenbrot",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "indisch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "kichererbsen",
+    "garart": "kochen",
+    "min": 125,
+    "standard": 200,
+    "max": 350,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "schmoren",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "fladenbrot",
+    "min": 40,
+    "standard": 70,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "duensten",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "koriandersamen",
+   "kurkuma",
+   "garam_masala",
+   "chili"
+  ],
+  "schritte": [
+   "Zwiebeln im Öl langsam goldbraun dünsten. Knoblauch und Ingwer zugeben.",
+   "Kreuzkümmel, Kurkuma und Chili{koriandersamen: sowie Koriandersamen} kurz mitrösten.",
+   "Tomaten und Kichererbsen zugeben und 20 Minuten köcheln, einige Kichererbsen zerdrücken.",
+   "{garam_masala:Mit Garam Masala abschmecken. }Joghurt und Fladenbrot dazu reichen."
+  ]
+ },
+ {
+  "id": "tandoori_haehnchen",
+  "name": "Tandoori-Hähnchen mit Raita",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "indisch"
+  ],
+  "zeit": 50,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchenkeule",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 175,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "gurke",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "knoblauch",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "ingwer",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "paprika_edelsuess",
+   "kreuzkuemmel",
+   "kurkuma",
+   "garam_masala",
+   "chili",
+   "minze"
+  ],
+  "schritte": [
+   "Hähnchen einschneiden und mit der Hälfte des Joghurts, Zitronensaft, Knoblauch, Ingwer, Öl und Gewürzen marinieren.",
+   "Mindestens eine Stunde, besser über Nacht kalt stellen.{garam_masala: Garam Masala gehört mit in die Marinade.}",
+   "Im Ofen bei 220 Grad etwa 30 Minuten garen, bis die Ränder dunkel werden.",
+   "Gurke reiben und mit übrigem Joghurt, Minze und Salz zu Raita rühren.",
+   "Mit Reis, Tomaten und Zwiebelringen servieren."
+  ]
+ },
+ {
+  "id": "chicken_biryani",
+  "name": "Chicken Biryani",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "indisch"
+  ],
+  "zeit": 60,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "schmoren",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 70,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "garart": "schmoren",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "butterschmalz",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "cashews",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "rosinen",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "schmoren",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "schmoren",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kardamom",
+   "zimt",
+   "nelken",
+   "kreuzkuemmel",
+   "kurkuma",
+   "koriander_frisch"
+  ],
+  "schritte": [
+   "Hähnchen mit Joghurt, Knoblauch, Ingwer, Kreuzkümmel, Kurkuma und Salz marinieren.",
+   "Zwiebeln im Butterschmalz dunkelbraun rösten und die Hälfte beiseitestellen.",
+   "Hähnchen und Tomaten zugeben und 10 Minuten schmoren. Reis mit Kardamom, Zimt und Nelken halb gar kochen.",
+   "Reis auf das Fleisch schichten und fest verschlossen bei kleinster Hitze 20 Minuten dämpfen.",
+   "Mit Röstzwiebeln, Cashews und Rosinen{koriander_frisch: sowie Koriander} bestreuen."
+  ]
+ },
+ {
+  "id": "chicken_korma",
+  "name": "Chicken Korma",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "indisch"
+  ],
+  "zeit": 45,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "schmoren",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "mandelmus",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "blumenkohl",
+    "garart": "schmoren",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "duensten",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kardamom",
+   "zimt",
+   "kurkuma",
+   "koriandersamen"
+  ],
+  "schritte": [
+   "Zwiebeln im Öl weich dünsten, Knoblauch, Ingwer, Kardamom, Zimt und Kurkuma{koriandersamen: sowie Koriandersamen} zugeben.",
+   "Hähnchenwürfel kurz darin anbraten.",
+   "Joghurt löffelweise einrühren, damit er nicht gerinnt. Mandelmus, Blumenkohl und etwas Wasser zugeben.",
+   "Zugedeckt 15 Minuten sanft garen. Reis kochen und dazu servieren."
+  ]
+ },
+ {
+  "id": "aloo_gobi",
+  "name": "Aloo Gobi mit Paneer",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "indisch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "kartoffel",
+    "garart": "pfanne",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "blumenkohl",
+    "garart": "duensten",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "paneer",
+    "garart": "pfanne",
+    "min": 40,
+    "standard": 70,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomate",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "duensten",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kurkuma",
+   "kreuzkuemmel",
+   "chili",
+   "koriander_frisch"
+  ],
+  "schritte": [
+   "Kartoffeln würfeln und im Öl rundum goldbraun braten.",
+   "Zwiebel, Ingwer, Knoblauch, Kreuzkümmel, Kurkuma und Chili zugeben und kurz mitrösten.",
+   "Blumenkohl, Tomaten und etwas Wasser zugeben und zugedeckt 15 Minuten garen.",
+   "Paneer in Würfeln braten und unterheben.",
+   "Mit Joghurt{koriander_frisch: und Koriander} servieren."
+  ]
+ },
+ {
+  "id": "rogan_josh",
+  "name": "Lamm Rogan Josh",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "indisch"
+  ],
+  "zeit": 110,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "lamm",
+    "garart": "schmoren",
+    "min": 100,
+    "standard": 175,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "schmoren",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "schmoren",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "butterschmalz",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "schmoren",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "schmoren",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "paprika_edelsuess",
+   "kardamom",
+   "zimt",
+   "nelken",
+   "kreuzkuemmel",
+   "chili"
+  ],
+  "schritte": [
+   "Lamm in Würfel schneiden und im Butterschmalz portionsweise braun anbraten.",
+   "Zwiebeln im Bratfett goldbraun braten. Ingwer, Knoblauch und Gewürze kurz mitrösten.",
+   "Joghurt löffelweise einrühren, Tomaten und Wasser zugeben.",
+   "Fleisch zurückgeben und zugedeckt etwa 80 Minuten zart schmoren.",
+   "Reis kochen und dazu servieren."
+  ]
+ },
+ {
+  "id": "vindaloo_schwein",
+  "name": "Schweine-Vindaloo aus Goa",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "indisch"
+  ],
+  "zeit": 80,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "schweinebraten",
+    "garart": "schmoren",
+    "min": 100,
+    "standard": 175,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "schmoren",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "garart": "schmoren",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 15,
+    "standard": 25,
+    "max": 40,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "schmoren",
+    "min": 4,
+    "standard": 6,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "schmoren",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "chili",
+   "kreuzkuemmel",
+   "kurkuma",
+   "zimt",
+   "nelken",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Chili, Kreuzkümmel, Zimt, Nelken, Pfeffer, Knoblauch und Ingwer mit dem Essig zur Paste verrühren.",
+   "Fleisch würfeln und mindestens zwei Stunden darin marinieren.",
+   "Zwiebeln im Öl dunkel braten, Kurkuma und Fleisch zugeben und anbraten.",
+   "Tomaten und Wasser zugeben und etwa 60 Minuten schmoren.",
+   "Mit Reis und Joghurt servieren."
+  ]
+ },
+ {
+  "id": "paneer_tikka",
+  "name": "Paneer Tikka vom Blech",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "indisch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "paneer",
+    "garart": "ofen",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "ofen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "garart": "ofen",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "fladenbrot",
+    "min": 40,
+    "standard": 70,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "gurke",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "paprika_edelsuess",
+   "kreuzkuemmel",
+   "kurkuma",
+   "garam_masala",
+   "chili"
+  ],
+  "schritte": [
+   "Die Hälfte des Joghurts mit Zitronensaft, Öl, Salz und Gewürzen verrühren.",
+   "Paneer, Paprika und Zwiebel in Stücken 30 Minuten darin marinieren.{garam_masala: Garam Masala zugeben.}",
+   "Mit Tomaten auf Spieße stecken und im Ofen bei 230 Grad 15 Minuten rösten.",
+   "Gurke reiben, mit übrigem Joghurt mischen und mit Fladenbrot servieren."
+  ]
+ },
+ {
+  "id": "rajma_masala",
+  "name": "Rajma Masala, Kidneybohnen-Curry",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "indisch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "kidneybohnen",
+    "garart": "kochen",
+    "min": 125,
+    "standard": 200,
+    "max": 350,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomaten_passiert",
+    "garart": "schmoren",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "butterschmalz",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "duensten",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "kurkuma",
+   "garam_masala",
+   "chili",
+   "koriander_frisch"
+  ],
+  "schritte": [
+   "Zwiebeln im Butterschmalz goldbraun dünsten. Ingwer, Knoblauch und Kreuzkümmel zugeben.",
+   "Passierte Tomaten, Kurkuma und Chili zugeben und einkochen, bis sich das Fett absetzt.",
+   "Bohnen und etwas Wasser zugeben und 20 Minuten köcheln. Reis kochen.",
+   "{garam_masala:Garam Masala einrühren. }Mit Joghurt{koriander_frisch: und Koriander} servieren."
+  ]
+ },
+ {
+  "id": "goa_fischcurry",
+  "name": "Goa-Fischcurry mit Kokosmilch",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "indisch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "kabeljau",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 175,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kokosmilch",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "tomate",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "okra",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "duensten",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kurkuma",
+   "kreuzkuemmel",
+   "chili",
+   "koriandersamen"
+  ],
+  "schritte": [
+   "Reis kochen. Zwiebel, Ingwer und Knoblauch im Öl weich dünsten.",
+   "Kurkuma, Kreuzkümmel und Chili{koriandersamen: sowie Koriandersamen} kurz mitrösten.",
+   "Tomaten, Kokosmilch und Okra zugeben und 8 Minuten köcheln.",
+   "Fisch in großen Stücken einlegen und 6 Minuten sanft gar ziehen lassen, nicht rühren.",
+   "Mit Limettensaft abschmecken."
+  ]
+ },
+ {
+  "id": "keema_matar",
+  "name": "Keema Matar mit Fladenbrot",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "indisch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "hack_rind",
+    "garart": "pfanne",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "erbsen",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomaten_dose",
+    "garart": "schmoren",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "fladenbrot",
+    "min": 40,
+    "standard": 70,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "duensten",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "duensten",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "kurkuma",
+   "garam_masala",
+   "chili",
+   "minze"
+  ],
+  "schritte": [
+   "Zwiebel, Ingwer und Knoblauch im Öl goldbraun dünsten.",
+   "Hackfleisch zugeben und krümelig braten. Kreuzkümmel, Kurkuma und Chili mitrösten.",
+   "Tomaten zugeben und 10 Minuten köcheln, dann die Erbsen 5 Minuten mitgaren.",
+   "{garam_masala:Mit Garam Masala abschmecken. }Joghurt mit Minze verrühren und mit Fladenbrot dazu servieren."
+  ]
+ }
+]

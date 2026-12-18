@@ -73,7 +73,7 @@ export function zutatName(vorrat, k) {
   return vorrat.zutaten[k.zutat].name + (k.laktosefrei ? ', laktosefrei' : '');
 }
 
-const GEWUERZ = { paprika_edelsuess: 'Paprika edelsüß', paprika_geraeuchert: 'geräuchertes Paprikapulver', kreuzkuemmel: 'Kreuzkümmel', koriander_frisch: 'frischer Koriander', kuemmel: 'Kümmel', garam_masala: 'Garam Masala', gemuesebruehe: 'Gemüsebrühe' };
+const GEWUERZ = { paprika_edelsuess: 'Paprika edelsüß', paprika_geraeuchert: 'geräuchertes Paprikapulver', kreuzkuemmel: 'Kreuzkümmel', koriander_frisch: 'frischer Koriander', kuemmel: 'Kümmel', garam_masala: 'Garam Masala', gemuesebruehe: 'Gemüsebrühe', ras_el_hanout: 'Ras el Hanout', liebstoeckel: 'Liebstöckel' };
 /** Anzeigename eines Gewürzes. */
 export const gewuerzName = (g) => GEWUERZ[g] || g[0].toUpperCase() + g.slice(1);
 

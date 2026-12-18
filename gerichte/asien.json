@@ -1,0 +1,2406 @@
+[
+ {
+  "id": "pad_thai",
+  "name": "Pad Thai mit Garnelen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "reisnudeln",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 70,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "garnelen",
+    "garart": "pfanne",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "fruehlingszwiebel",
+    "garart": "pfanne",
+    "min": 25,
+    "standard": 45,
+    "max": 70,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "chinakohl",
+    "garart": "pfanne",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "erdnuesse",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "fischsauce",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zucker",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "chili",
+   "koriander_frisch"
+  ],
+  "schritte": [
+   "Reisnudeln in heißem Wasser einweichen, bis sie biegsam sind, und abgießen.",
+   "Fischsauce, Limettensaft, Zucker und Chili verrühren.",
+   "Garnelen im heißen Öl kurz braten und an den Rand schieben. Ei daneben stocken lassen und zerpflücken.",
+   "Gemüse, Nudeln und Soße zugeben und 2 bis 3 Minuten kräftig schwenken.",
+   "Mit gehackten Erdnüssen{koriander_frisch: und Koriander} bestreuen."
+  ]
+ },
+ {
+  "id": "ramen",
+  "name": "Shoyu-Ramen mit Schweinefleisch und Ei",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 50,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "mienudeln",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 70,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "schweinefilet",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "ei",
+    "garart": "kochen",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "pak_choi",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "champignons",
+    "garart": "kochen",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "fruehlingszwiebel",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "nori",
+    "min": 3,
+    "standard": 3,
+    "max": 6,
+    "schritt": 3,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "sojasauce",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "miso",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "kochen",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "sesamoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "mais",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "sternanis"
+  ],
+  "schritte": [
+   "Schweinefilet mit Ingwer, Sternanis, der Hälfte der Sojasauce und Wasser 25 Minuten sanft gar ziehen lassen.",
+   "Ei 7 Minuten kochen, abschrecken und schälen. Fleisch in Scheiben schneiden.",
+   "Brühe mit Miso, übriger Sojasauce und Sesamöl würzen, Pilze und Pak Choi kurz darin garen.",
+   "Nudeln separat kochen. Alles in der Schale mit Ei, Mais, Frühlingszwiebeln und Nori anrichten."
+  ]
+ },
+ {
+  "id": "bibimbap",
+  "name": "Bibimbap mit Rind und Spiegelei",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 70,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "rindersteak",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "spinat",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "pfanne",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "gurke",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "champignons",
+    "garart": "pfanne",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "sojasauce",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "sesamoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "sesam",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "pfanne",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "honig",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "chili"
+  ],
+  "schritte": [
+   "Reis kochen. Fleisch in feine Streifen schneiden und mit Sojasauce, Knoblauch, Honig und etwas Sesamöl marinieren.",
+   "Karotten und Pilze nacheinander kurz braten. Spinat zusammenfallen lassen und ausdrücken.",
+   "Fleisch sehr heiß anbraten, danach das Spiegelei braten.",
+   "Alles in Feldern auf dem Reis anrichten, mit übrigem Sesamöl, Sesam und Chili würzen."
+  ]
+ },
+ {
+  "id": "sommerrollen",
+  "name": "Sommerrollen mit Garnelen und Erdnussdip",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "reispapier",
+    "min": 20,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "garnelen",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "glasnudeln",
+    "garart": "kochen",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "karotte",
+    "min": 40,
+    "standard": 70,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "gurke",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "romana",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "avocado",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "erdnussmus",
+    "min": 10,
+    "standard": 20,
+    "max": 35,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "sojasauce",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "minze",
+   "chili"
+  ],
+  "schritte": [
+   "Garnelen 2 Minuten garen und halbieren. Glasnudeln mit heißem Wasser übergießen und quellen lassen.",
+   "Gemüse und Avocado in feine Streifen schneiden.",
+   "Reispapier kurz in Wasser tauchen, mit Salat, Nudeln, Gemüse, Garnelen und Minze belegen und fest aufrollen.",
+   "Erdnussmus mit Sojasauce, Limettensaft, Chili und warmem Wasser zu einem Dip rühren."
+  ]
+ },
+ {
+  "id": "pho_bo",
+  "name": "Pho Bo, vietnamesische Nudelsuppe",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 45,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "reisnudeln",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "rindersteak",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "kochen",
+    "min": 5,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "fruehlingszwiebel",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "pak_choi",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "fischsauce",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   }
+  ],
+  "gewuerze": [
+   "sternanis",
+   "zimt",
+   "nelken",
+   "koriander_frisch",
+   "chili"
+  ],
+  "schritte": [
+   "Zwiebel und Ingwer im Öl ohne Wenden dunkel rösten.",
+   "Gewürze kurz mitrösten, Wasser angießen und 25 Minuten köcheln. Absieben und mit Fischsauce würzen.",
+   "Reisnudeln garen, Pak Choi 2 Minuten in der Brühe ziehen lassen.",
+   "Rindfleisch hauchdünn roh auf die Nudeln legen und mit kochender Brühe übergießen, so gart es.",
+   "Mit Frühlingszwiebeln, Limettensaft und Chili{koriander_frisch: sowie Koriander} servieren."
+  ]
+ },
+ {
+  "id": "bulgogi",
+  "name": "Bulgogi mit Reis und Kohlsalat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "rindersteak",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "birne",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "chinakohl",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "sojasauce",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "sesamoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "sesam",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "pfanne",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "honig",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "chili"
+  ],
+  "schritte": [
+   "Fleisch leicht anfrieren und hauchdünn schneiden.",
+   "Birne reiben und mit Sojasauce, Honig, Knoblauch, Pfeffer und der Hälfte des Sesamöls zur Marinade rühren.",
+   "Fleisch mindestens 20 Minuten marinieren. Reis kochen.",
+   "Chinakohl fein schneiden und mit Essig, übrigem Sesamöl und Chili mischen.",
+   "Fleisch mit Zwiebeln sehr heiß braten und mit Sesam bestreuen."
+  ]
+ },
+ {
+  "id": "schwein_suess_sauer",
+  "name": "Schweinefleisch süßsauer",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "schweinefilet",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "ananas",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ketchup",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "sojasauce",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "staerke",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "honig",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "ingwerpulver"
+  ],
+  "schritte": [
+   "Fleisch würfeln, mit etwas Sojasauce mischen und in Stärke wenden. Reis kochen.",
+   "Fleisch im heißen Öl knusprig braten und herausnehmen.",
+   "Paprika und Zwiebel kurz braten, Ananas zugeben.",
+   "Ketchup, Essig, Honig, Ingwer, übrige Sojasauce und etwas Wasser einrühren, aufkochen und das Fleisch unterheben."
+  ]
+ },
+ {
+  "id": "kung_pao",
+  "name": "Kung-Pao-Hähnchen mit Reis",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "fruehlingszwiebel",
+    "garart": "pfanne",
+    "min": 25,
+    "standard": 45,
+    "max": 70,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "erdnuesse",
+    "garart": "pfanne",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "sojasauce",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "honig",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "staerke",
+    "garart": "pfanne",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "pfanne",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "pfanne",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   }
+  ],
+  "gewuerze": [
+   "chili",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Hähnchen würfeln und mit Stärke und einem Teil der Sojasauce marinieren. Reis kochen.",
+   "Chili, Knoblauch und Ingwer im heißen Öl kurz anbraten, Hähnchen zugeben und rundum braten.",
+   "Paprika und Frühlingszwiebeln 2 Minuten mitbraten.",
+   "Übrige Sojasauce, Essig, Honig und etwas Wasser zugeben, einkochen und Erdnüsse unterheben."
+  ]
+ },
+ {
+  "id": "haehnchen_satay",
+  "name": "Hähnchen-Satay mit Erdnusssoße",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "grillen",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "erdnussmus",
+    "min": 15,
+    "standard": 25,
+    "max": 45,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kokosmilch",
+    "garart": "kochen",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "gurke",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "karotte",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "sojasauce",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   }
+  ],
+  "gewuerze": [
+   "kurkuma",
+   "kreuzkuemmel",
+   "chili"
+  ],
+  "schritte": [
+   "Hähnchen in Streifen schneiden, mit Öl, Kurkuma, Kreuzkümmel und etwas Sojasauce marinieren und aufspießen.",
+   "Reis kochen. Spieße in der Grillpfanne rundum 8 Minuten braten.",
+   "Erdnussmus, Kokosmilch, Chili und übrige Sojasauce sanft erwärmen und glatt rühren.",
+   "Gurke und Karotte hobeln, mit Limettensaft mischen und dazu servieren."
+  ]
+ },
+ {
+  "id": "gruenes_thai_curry",
+  "name": "Grünes Thai-Curry mit Hähnchen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kokosmilch",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zucchini",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "gruene_bohnen",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "paprika",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "fischsauce",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "basilikum",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   }
+  ],
+  "gewuerze": [
+   "currypaste",
+   "zitronengras"
+  ],
+  "schritte": [
+   "Reis kochen.{currypaste: Grüne Currypaste im Öl 1 Minute anrösten, bis sie duftet.}",
+   "Die Hälfte der Kokosmilch mit Öl und Zitronengras aufkochen und leicht einkochen.",
+   "Hähnchenstreifen, übrige Kokosmilch und etwas Wasser zugeben, 5 Minuten köcheln.",
+   "Gemüse zugeben und 6 Minuten bissfest garen.",
+   "Mit Fischsauce, Limettensaft und Basilikum abschmecken."
+  ]
+ },
+ {
+  "id": "rotes_curry_ente",
+  "name": "Rotes Thai-Curry mit Ente",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "entenbrust",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kokosmilch",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "ananas",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "aubergine",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "fischsauce",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "basilikum",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   }
+  ],
+  "gewuerze": [
+   "currypaste",
+   "zitronengras"
+  ],
+  "schritte": [
+   "Entenbrust im Öl rundum anbraten, ruhen lassen und in Scheiben schneiden. Reis kochen.",
+   "{currypaste:Rote Currypaste im Bratfett anrösten. }Kokosmilch und Zitronengras zugeben und aufkochen.",
+   "Aubergine in Würfeln zugeben und 8 Minuten köcheln.",
+   "Ananas, Tomaten und Ente kurz darin erwärmen.",
+   "Mit Fischsauce und Basilikum abschmecken."
+  ]
+ },
+ {
+  "id": "massaman_curry",
+  "name": "Massaman-Curry mit Rind und Kartoffeln",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 90,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "rindergulasch",
+    "garart": "schmoren",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "schmoren",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "kokosmilch",
+    "garart": "schmoren",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "schmoren",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "schmoren",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "erdnuesse",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "fischsauce",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zucker",
+    "min": 2,
+    "standard": 4,
+    "max": 6,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   }
+  ],
+  "gewuerze": [
+   "zimt",
+   "kardamom",
+   "currypaste"
+  ],
+  "schritte": [
+   "Rindfleisch im Öl kräftig anbraten.{currypaste: Massaman-Currypaste kurz mitrösten.}",
+   "Zwiebel, Zimt, Kardamom, die Hälfte der Kokosmilch und Wasser zugeben und 60 Minuten sanft schmoren.",
+   "Kartoffeln, Karotten und übrige Kokosmilch zugeben und weitere 25 Minuten garen.",
+   "Mit Fischsauce, Limettensaft und Zucker abschmecken und mit Erdnüssen bestreuen."
+  ]
+ },
+ {
+  "id": "nasi_goreng",
+  "name": "Nasi Goreng mit Hähnchen und Ei",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 70,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "haehnchen",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "lauch",
+    "garart": "pfanne",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "erbsen",
+    "garart": "pfanne",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "sojasauce",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "pfanne",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "honig",
+    "min": 2,
+    "standard": 4,
+    "max": 6,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "gurke",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   }
+  ],
+  "gewuerze": [
+   "chili",
+   "kreuzkuemmel"
+  ],
+  "schritte": [
+   "Reis am besten am Vortag kochen und kalt stellen.",
+   "Hähnchen in Streifen im heißen Öl braten, Knoblauch und Chili zugeben.",
+   "Karotte, Lauch und Erbsen mitbraten, dann den Reis zugeben und kräftig rösten.",
+   "Mit Sojasauce, Honig und Kreuzkümmel würzen.",
+   "Ei als Spiegelei braten und mit Gurkenscheiben dazu servieren."
+  ]
+ },
+ {
+  "id": "bami_goreng",
+  "name": "Bami Goreng mit Garnelen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "mienudeln",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "garnelen",
+    "garart": "pfanne",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "chinakohl",
+    "garart": "pfanne",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "fruehlingszwiebel",
+    "garart": "pfanne",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "sojasauce",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "pfanne",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "honig",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "chili",
+   "ingwerpulver"
+  ],
+  "schritte": [
+   "Nudeln nach Packung garen und kalt abspülen.",
+   "Ei verquirlen, in etwas Öl als dünnes Omelett braten und in Streifen schneiden.",
+   "Garnelen, Knoblauch und Gemüse im übrigen Öl bei starker Hitze 4 Minuten braten.",
+   "Nudeln, Sojasauce, Honig, Chili und Ingwer zugeben und schwenken. Mit Omelettstreifen servieren."
+  ]
+ },
+ {
+  "id": "gyudon",
+  "name": "Gyudon, japanische Rindfleischschale",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "rindersteak",
+    "garart": "duensten",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 70,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "kochen",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "sojasauce",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "honig",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "ingwer",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "fruehlingszwiebel",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "gurke",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   }
+  ],
+  "gewuerze": [
+   "chili"
+  ],
+  "schritte": [
+   "Reis kochen. Ei 6 Minuten wachsweich kochen und schälen.",
+   "Zwiebeln in Streifen im Öl anschwitzen, mit Sojasauce, Honig, Ingwer und Wasser 5 Minuten köcheln.",
+   "Hauchdünn geschnittenes Rindfleisch zugeben und nur 2 Minuten ziehen lassen.",
+   "Auf dem Reis anrichten und mit Ei, Gurke, Frühlingszwiebeln und Chili servieren."
+  ]
+ },
+ {
+  "id": "katsu_curry",
+  "name": "Katsu-Curry mit Hähnchen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 45,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd",
+   "mixer"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "pfanne",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "paniermehl",
+    "garart": "pfanne",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "apfel",
+    "garart": "kochen",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "sojasauce",
+    "min": 5,
+    "standard": 8,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "kurkuma",
+   "currypulver",
+   "ingwerpulver"
+  ],
+  "schritte": [
+   "Zwiebel, Karotte und Apfel würfeln und in etwas Öl anschwitzen. Kurkuma{currypulver:, Currypulver} und Ingwer mitrösten.",
+   "Wasser und Sojasauce zugeben, 15 Minuten köcheln und im Mixer glatt pürieren. Reis kochen.",
+   "Hähnchen flach klopfen und in Mehl, Ei und Paniermehl wenden.",
+   "Im übrigen Öl je Seite 4 Minuten goldbraun braten, aufschneiden und mit Soße und Reis servieren."
+  ]
+ },
+ {
+  "id": "udon_suppe",
+  "name": "Udon-Suppe mit Tofu und Pilzen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "udon",
+    "garart": "kochen",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tofu",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "champignons",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "pak_choi",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "fruehlingszwiebel",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "miso",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "kochen",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "sesamoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "ei",
+    "garart": "kochen",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   }
+  ],
+  "gewuerze": [
+   "chili"
+  ],
+  "schritte": [
+   "Ingwer und Pilze im Sesamöl kurz anbraten und mit Wasser aufgießen.",
+   "Aufkochen, Tofuwürfel und Pak Choi zugeben und 3 Minuten ziehen lassen.",
+   "Udon und Ei zugeben und 3 Minuten sanft garen, bis das Ei wachsweich ist.",
+   "Vom Herd nehmen, Miso mit etwas Brühe glatt rühren und einrühren.",
+   "Mit Frühlingszwiebeln und Chili servieren."
+  ]
+ },
+ {
+  "id": "poke_bowl",
+  "name": "Poke Bowl mit Thunfisch und Avocado",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "thunfisch_frisch",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "avocado",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "gurke",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "edamame",
+    "garart": "kochen",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "mango",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "radieschen",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "sojasauce",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "sesamoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "sesam",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "chili",
+   "ingwerpulver"
+  ],
+  "schritte": [
+   "Reis kochen und mit etwas Limettensaft lauwarm abkühlen lassen. Edamame garen.",
+   "Nur Thunfisch in Sushi-Qualität verwenden, würfeln und mit Sojasauce, Sesamöl, Ingwer und Chili mischen.",
+   "Avocado, Mango, Gurke und Radieschen schneiden.",
+   "Alles auf dem Reis anrichten und mit Sesam bestreuen."
+  ]
+ },
+ {
+  "id": "mapo_tofu",
+  "name": "Mapo Tofu mit Hackfleisch",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "tofu",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "hack_gemischt",
+    "garart": "pfanne",
+    "min": 40,
+    "standard": 60,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "pak_choi",
+    "garart": "duensten",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "fruehlingszwiebel",
+    "garart": "pfanne",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "miso",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "sojasauce",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "staerke",
+    "garart": "kochen",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "knoblauch",
+    "garart": "pfanne",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "pfanne",
+    "min": 3,
+    "standard": 5,
+    "max": 9,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   }
+  ],
+  "gewuerze": [
+   "chili",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Reis kochen. Tofu würfeln und in heißem Salzwasser ziehen lassen.",
+   "Hackfleisch im Öl krümelig braten, Knoblauch, Ingwer, Chili und Miso mitrösten.",
+   "Mit Wasser und Sojasauce aufgießen, Tofu abgetropft zugeben und 5 Minuten sanft köcheln.",
+   "Stärke mit kaltem Wasser anrühren und die Soße damit binden. Pak Choi dünsten.",
+   "Mit viel Pfeffer und Frühlingszwiebeln servieren."
+  ]
+ },
+ {
+  "id": "tom_kha_gai",
+  "name": "Tom Kha Gai mit Reis",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "asiatisch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kokosmilch",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "champignons",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ingwer",
+    "garart": "kochen",
+    "min": 5,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "fischsauce",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "fruehlingszwiebel",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "gemuese"
+   }
+  ],
+  "gewuerze": [
+   "zitronengras",
+   "chili",
+   "koriander_frisch"
+  ],
+  "schritte": [
+   "Reis kochen.",
+   "Kokosmilch mit Wasser, Ingwerscheiben, Zitronengras und Chili 10 Minuten sanft köcheln.",
+   "Hähnchen in dünnen Streifen und Pilze zugeben und 6 Minuten garen. Tomaten kurz mitziehen lassen.",
+   "Vom Herd nehmen und mit Fischsauce und Limettensaft abschmecken.",
+   "Mit Frühlingszwiebeln{koriander_frisch: und Koriander} bestreuen."
+  ]
+ }
+]

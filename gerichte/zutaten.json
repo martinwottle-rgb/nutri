@@ -1505,6 +1505,728 @@
     "alkohol"
    ]
   },
+  "spaetzle": {
+   "name": "Spätzle",
+   "code": "X711512",
+   "markt": "kuehl",
+   "packung": 500,
+   "tags": [
+    "gluten",
+    "ei"
+   ]
+  },
+  "maultaschen": {
+   "name": "Maultaschen",
+   "code": "X760112",
+   "markt": "kuehl",
+   "packung": 300,
+   "tags": [
+    "gluten",
+    "ei",
+    "fleisch",
+    "schwein",
+    "rind",
+    "spinat",
+    "zwiebeln"
+   ]
+  },
+  "blaetterteig": {
+   "name": "Blätterteig",
+   "code": "D072000",
+   "markt": "kuehl",
+   "packung": 270,
+   "tags": [
+    "gluten"
+   ]
+  },
+  "pizzateig": {
+   "name": "Pizzateig",
+   "code": "D079000",
+   "markt": "kuehl",
+   "packung": 400,
+   "tags": [
+    "gluten"
+   ]
+  },
+  "laugenbrezel": {
+   "name": "Laugenbrezel",
+   "code": "B723100",
+   "markt": "brot",
+   "packung": 80,
+   "tags": [
+    "gluten"
+   ],
+   "stueck": 80
+  },
+  "croissant": {
+   "name": "Croissant",
+   "code": "D771600",
+   "markt": "brot",
+   "packung": 60,
+   "tags": [
+    "gluten",
+    "ei",
+    "milch",
+    "laktose"
+   ],
+   "stueck": 60
+  },
+  "toast": {
+   "name": "Toastbrot",
+   "code": "B314000",
+   "markt": "brot",
+   "packung": 500,
+   "tags": [
+    "gluten",
+    "milch",
+    "laktose"
+   ],
+   "stueck": 25
+  },
+  "fladenbrot": {
+   "name": "Fladenbrot",
+   "code": "B782100",
+   "markt": "brot",
+   "packung": 400,
+   "tags": [
+    "gluten",
+    "sesam"
+   ]
+  },
+  "baguette": {
+   "name": "Baguette",
+   "code": "B781200",
+   "markt": "brot",
+   "packung": 250,
+   "tags": [
+    "gluten"
+   ]
+  },
+  "bagel": {
+   "name": "Bagel",
+   "code": "B511000",
+   "markt": "brot",
+   "packung": 340,
+   "tags": [
+    "gluten",
+    "sesam"
+   ],
+   "stueck": 85
+  },
+  "milchreis": {
+   "name": "Milchreis",
+   "code": "C352000",
+   "markt": "trocken",
+   "packung": 500,
+   "tags": []
+  },
+  "griess": {
+   "name": "Weichweizengrieß",
+   "code": "C218000",
+   "markt": "trocken",
+   "packung": 500,
+   "tags": [
+    "gluten"
+   ]
+  },
+  "semmelknoedel": {
+   "name": "Semmelknödel",
+   "code": "E606000",
+   "markt": "kuehl",
+   "packung": 450,
+   "tags": [
+    "gluten",
+    "ei",
+    "milch",
+    "laktose"
+   ],
+   "stueck": 75
+  },
+  "kloesse": {
+   "name": "Kartoffelklöße",
+   "code": "K241200",
+   "markt": "kuehl",
+   "packung": 750,
+   "tags": [],
+   "stueck": 75
+  },
+  "pommes": {
+   "name": "Pommes frites",
+   "code": "K130200",
+   "markt": "tiefkuehl",
+   "packung": 750,
+   "tags": []
+  },
+  "schupfnudeln": {
+   "name": "Schupfnudeln",
+   "code": "E605200",
+   "markt": "kuehl",
+   "packung": 500,
+   "tags": [
+    "gluten",
+    "ei"
+   ]
+  },
+  "lasagneplatten": {
+   "name": "Lasagneplatten",
+   "code": "E401000",
+   "markt": "trocken",
+   "packung": 500,
+   "tags": [
+    "gluten"
+   ]
+  },
+  "mienudeln": {
+   "name": "Mie-Nudeln",
+   "code": "E432000",
+   "markt": "trocken",
+   "packung": 250,
+   "tags": [
+    "gluten",
+    "ei"
+   ]
+  },
+  "udon": {
+   "name": "Udon-Nudeln",
+   "code": "E811000",
+   "markt": "kuehl",
+   "packung": 400,
+   "tags": [
+    "gluten"
+   ]
+  },
+  "glasnudeln": {
+   "name": "Glasnudeln",
+   "code": "H030400",
+   "markt": "trocken",
+   "packung": 200,
+   "tags": []
+  },
+  "reispapier": {
+   "name": "Reispapier",
+   "code": "C559000",
+   "markt": "trocken",
+   "packung": 200,
+   "tags": [],
+   "stueck": 10
+  },
+  "polenta": {
+   "name": "Polenta",
+   "code": "C346000",
+   "markt": "trocken",
+   "packung": 500,
+   "tags": []
+  },
+  "schweineschnitzel": {
+   "name": "Schweineschnitzel",
+   "code": "U541100",
+   "markt": "fleisch",
+   "packung": 400,
+   "tags": [
+    "fleisch",
+    "schwein"
+   ]
+  },
+  "schweinebraten": {
+   "name": "Schweinebraten",
+   "code": "U576100",
+   "markt": "fleisch",
+   "packung": 1000,
+   "tags": [
+    "fleisch",
+    "schwein"
+   ]
+  },
+  "kalbsschnitzel": {
+   "name": "Kalbsschnitzel",
+   "code": "U342100",
+   "markt": "fleisch",
+   "packung": 300,
+   "tags": [
+    "fleisch",
+    "rind"
+   ]
+  },
+  "rinderroulade": {
+   "name": "Rinderroulade",
+   "code": "U163100",
+   "markt": "fleisch",
+   "packung": 500,
+   "tags": [
+    "fleisch",
+    "rind"
+   ]
+  },
+  "rinderbrust": {
+   "name": "Rinderbrust",
+   "code": "U255100",
+   "markt": "fleisch",
+   "packung": 1000,
+   "tags": [
+    "fleisch",
+    "rind"
+   ]
+  },
+  "haehnchenkeule": {
+   "name": "Hähnchenschenkel",
+   "code": "V4A5100",
+   "markt": "fleisch",
+   "packung": 800,
+   "tags": [
+    "fleisch",
+    "gefluegel"
+   ]
+  },
+  "entenbrust": {
+   "name": "Entenbrust",
+   "code": "V463000",
+   "markt": "fleisch",
+   "packung": 350,
+   "tags": [
+    "fleisch",
+    "gefluegel"
+   ]
+  },
+  "lamm": {
+   "name": "Lammfleisch",
+   "code": "U817100",
+   "markt": "fleisch",
+   "packung": 400,
+   "tags": [
+    "fleisch"
+   ]
+  },
+  "leberkaese": {
+   "name": "Leberkäse",
+   "code": "W256100",
+   "markt": "fleisch",
+   "packung": 250,
+   "tags": [
+    "fleisch",
+    "schwein",
+    "rind"
+   ]
+  },
+  "weisswurst": {
+   "name": "Weißwurst",
+   "code": "W224000",
+   "markt": "fleisch",
+   "packung": 260,
+   "tags": [
+    "fleisch",
+    "schwein",
+    "rind"
+   ],
+   "stueck": 65
+  },
+  "bratwurst": {
+   "name": "Bratwurst",
+   "code": "W222600",
+   "markt": "fleisch",
+   "packung": 400,
+   "tags": [
+    "fleisch",
+    "schwein"
+   ],
+   "stueck": 100
+  },
+  "kasseler": {
+   "name": "Kasseler",
+   "code": "W510000",
+   "markt": "fleisch",
+   "packung": 400,
+   "tags": [
+    "fleisch",
+    "schwein"
+   ]
+  },
+  "parmaschinken": {
+   "name": "Parmaschinken",
+   "code": "W441000",
+   "markt": "kuehl",
+   "packung": 80,
+   "tags": [
+    "fleisch",
+    "schwein"
+   ],
+   "stueck": 15
+  },
+  "salami": {
+   "name": "Salami",
+   "code": "W140000",
+   "markt": "kuehl",
+   "packung": 80,
+   "tags": [
+    "fleisch",
+    "schwein"
+   ],
+   "stueck": 10
+  },
+  "matjes": {
+   "name": "Matjesfilet",
+   "code": "T103100",
+   "markt": "kuehl",
+   "packung": 240,
+   "tags": [
+    "fisch"
+   ],
+   "stueck": 80
+  },
+  "thunfisch_frisch": {
+   "name": "Thunfischsteak",
+   "code": "T121100",
+   "markt": "fisch",
+   "packung": 250,
+   "tags": [
+    "fisch"
+   ]
+  },
+  "muscheln": {
+   "name": "Miesmuscheln",
+   "code": "T792100",
+   "markt": "fisch",
+   "packung": 500,
+   "tags": [
+    "meeresfruechte"
+   ]
+  },
+  "tintenfisch": {
+   "name": "Tintenfisch",
+   "code": "T020100",
+   "markt": "tiefkuehl",
+   "packung": 400,
+   "tags": [
+    "meeresfruechte"
+   ]
+  },
+  "sardellen": {
+   "name": "Sardellen",
+   "code": "T104400",
+   "markt": "konserve",
+   "packung": 50,
+   "tags": [
+    "fisch"
+   ]
+  },
+  "sauerkraut": {
+   "name": "Sauerkraut",
+   "code": "G345100",
+   "markt": "konserve",
+   "packung": 500,
+   "tags": []
+  },
+  "rotkohl": {
+   "name": "Rotkohl",
+   "code": "G341100",
+   "markt": "gemuese",
+   "packung": 1000,
+   "tags": []
+  },
+  "rosenkohl": {
+   "name": "Rosenkohl",
+   "code": "G332100",
+   "markt": "gemuese",
+   "packung": 500,
+   "tags": []
+  },
+  "gruenkohl": {
+   "name": "Grünkohl",
+   "code": "G322200",
+   "markt": "tiefkuehl",
+   "packung": 750,
+   "tags": []
+  },
+  "kohlrabi": {
+   "name": "Kohlrabi",
+   "code": "G331100",
+   "markt": "gemuese",
+   "packung": 250,
+   "tags": [],
+   "stueck": 250
+  },
+  "wirsing": {
+   "name": "Wirsing",
+   "code": "G343100",
+   "markt": "gemuese",
+   "packung": 1000,
+   "tags": []
+  },
+  "chinakohl": {
+   "name": "Chinakohl",
+   "code": "G321100",
+   "markt": "gemuese",
+   "packung": 700,
+   "tags": []
+  },
+  "pfifferlinge": {
+   "name": "Pfifferlinge",
+   "code": "K713100",
+   "markt": "gemuese",
+   "packung": 200,
+   "tags": [
+    "pilze"
+   ]
+  },
+  "staudensellerie": {
+   "name": "Staudensellerie",
+   "code": "G220100",
+   "markt": "gemuese",
+   "packung": 400,
+   "tags": [
+    "sellerie"
+   ]
+  },
+  "fenchel": {
+   "name": "Fenchel",
+   "code": "G430100",
+   "markt": "gemuese",
+   "packung": 300,
+   "tags": []
+  },
+  "okra": {
+   "name": "Okra",
+   "code": "G530100",
+   "markt": "gemuese",
+   "packung": 400,
+   "tags": []
+  },
+  "artischocken": {
+   "name": "Artischocken (Dose)",
+   "code": "G410902",
+   "markt": "konserve",
+   "packung": 240,
+   "tags": []
+  },
+  "mascarpone": {
+   "name": "Mascarpone",
+   "code": "M7A6800",
+   "markt": "kuehl",
+   "packung": 250,
+   "tags": [
+    "milch",
+    "laktose"
+   ],
+   "laktosefrei": true
+  },
+  "ricotta": {
+   "name": "Ricotta",
+   "code": "M741600",
+   "markt": "kuehl",
+   "packung": 250,
+   "tags": [
+    "milch",
+    "laktose"
+   ],
+   "laktosefrei": true
+  },
+  "halloumi": {
+   "name": "Halloumi",
+   "code": "M524500",
+   "markt": "kuehl",
+   "packung": 250,
+   "tags": [
+    "milch",
+    "laktose"
+   ]
+  },
+  "paneer": {
+   "name": "Paneer",
+   "code": "M032100",
+   "markt": "kuehl",
+   "packung": 200,
+   "tags": [
+    "milch",
+    "laktose"
+   ]
+  },
+  "frischkaese": {
+   "name": "Frischkäse",
+   "code": "M710700",
+   "markt": "kuehl",
+   "packung": 200,
+   "tags": [
+    "milch",
+    "laktose"
+   ],
+   "laktosefrei": true
+  },
+  "schmand": {
+   "name": "Schmand",
+   "code": "M172700",
+   "markt": "kuehl",
+   "packung": 200,
+   "tags": [
+    "milch",
+    "laktose"
+   ],
+   "laktosefrei": true
+  },
+  "camembert": {
+   "name": "Camembert",
+   "code": "M602700",
+   "markt": "kuehl",
+   "packung": 250,
+   "tags": [
+    "milch",
+    "laktose"
+   ],
+   "laktosefrei": true
+  },
+  "butterschmalz": {
+   "name": "Butterschmalz",
+   "code": "Q683000",
+   "markt": "kuehl",
+   "packung": 250,
+   "tags": [
+    "milch"
+   ]
+  },
+  "zucker": {
+   "name": "Zucker",
+   "code": "S111000",
+   "markt": "trocken",
+   "packung": 1000,
+   "tags": []
+  },
+  "backpulver": {
+   "name": "Backpulver",
+   "code": "R421100",
+   "markt": "trocken",
+   "packung": 15,
+   "tags": []
+  },
+  "apfelmus": {
+   "name": "Apfelmus ungesüßt",
+   "code": "Y864112",
+   "markt": "konserve",
+   "packung": 360,
+   "tags": []
+  },
+  "ananas": {
+   "name": "Ananas",
+   "code": "F501100",
+   "markt": "obst",
+   "packung": 500,
+   "tags": []
+  },
+  "mango": {
+   "name": "Mango",
+   "code": "F516100",
+   "markt": "obst",
+   "packung": 250,
+   "tags": [],
+   "stueck": 250
+  },
+  "granatapfel": {
+   "name": "Granatapfelkerne",
+   "code": "F506100",
+   "markt": "obst",
+   "packung": 150,
+   "tags": []
+  },
+  "himbeeren": {
+   "name": "Himbeeren",
+   "code": "F302100",
+   "markt": "obst",
+   "packung": 125,
+   "tags": []
+  },
+  "trauben": {
+   "name": "Weintrauben",
+   "code": "F310100",
+   "markt": "obst",
+   "packung": 500,
+   "tags": []
+  },
+  "preiselbeeren": {
+   "name": "Preiselbeeren (Glas)",
+   "code": "F4A1900",
+   "markt": "konserve",
+   "packung": 200,
+   "tags": []
+  },
+  "cranberries": {
+   "name": "Getrocknete Cranberrys",
+   "code": "F414400",
+   "markt": "trocken",
+   "packung": 150,
+   "tags": []
+  },
+  "kokosraspel": {
+   "name": "Kokosraspel",
+   "code": "H150400",
+   "markt": "trocken",
+   "packung": 200,
+   "tags": []
+  },
+  "pistazien": {
+   "name": "Pistazien",
+   "code": "H250100",
+   "markt": "trocken",
+   "packung": 150,
+   "tags": [
+    "nuesse"
+   ]
+  },
+  "popcornmais": {
+   "name": "Popcornmais",
+   "code": "C533000",
+   "markt": "trocken",
+   "packung": 500,
+   "tags": []
+  },
+  "kichererbsenmehl": {
+   "name": "Kichererbsenmehl",
+   "code": "H720400",
+   "markt": "trocken",
+   "packung": 400,
+   "tags": [
+    "huelsenfrucht"
+   ]
+  },
+  "nori": {
+   "name": "Nori-Blätter",
+   "code": "G995000",
+   "markt": "trocken",
+   "packung": 25,
+   "tags": [],
+   "stueck": 3
+  },
+  "ketchup": {
+   "name": "Tomatenketchup",
+   "code": "R141100",
+   "markt": "gewuerz",
+   "packung": 500,
+   "tags": [
+    "tomate",
+    "sellerie"
+   ]
+  },
+  "fischsauce": {
+   "name": "Fischsauce",
+   "code": "R143000",
+   "markt": "gewuerz",
+   "packung": 200,
+   "tags": [
+    "fisch"
+   ]
+  },
+  "meerrettich": {
+   "name": "Meerrettich",
+   "code": "G630100",
+   "markt": "gemuese",
+   "packung": 100,
+   "tags": []
+  },
+  "rotwein": {
+   "name": "Trockener Rotwein",
+   "code": "P2A3000",
+   "markt": "sonstiges",
+   "packung": 750,
+   "tags": [
+    "alkohol"
+   ]
+  },
   "salz": {
    "name": "Jodsalz",
    "code": "R114000",
@@ -1554,6 +2276,22 @@
   "gemuesebruehe": [
    "sellerie",
    "gluten"
-  ]
+  ],
+  "currypaste": [
+   "krebstiere",
+   "zwiebeln"
+  ],
+  "sternanis": [],
+  "nelken": [],
+  "kardamom": [],
+  "zitronengras": [],
+  "sumach": [],
+  "ras_el_hanout": [
+   "koriander",
+   "kurkuma"
+  ],
+  "estragon": [],
+  "wacholder": [],
+  "liebstoeckel": []
  }
 }

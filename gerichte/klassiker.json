@@ -1,0 +1,3494 @@
+[
+ {
+  "id": "schnitzel_pommes",
+  "name": "Schnitzel mit Pommes und Gurkensalat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "schweineschnitzel",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "paniermehl",
+    "garart": "pfanne",
+    "min": 15,
+    "standard": 25,
+    "max": 40,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "pommes",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 5,
+    "standard": 15,
+    "max": 40,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "gurke",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "dill",
+   "paprika_edelsuess"
+  ],
+  "schritte": [
+   "Pommes nach Packung im Ofen goldbraun backen.",
+   "Schnitzel flach klopfen, salzen, pfeffern und in Mehl, verquirltem Ei und Paniermehl wenden.",
+   "In heißem Öl bei mittlerer Hitze von jeder Seite etwa 3 Minuten goldbraun braten.",
+   "Gurke hobeln und mit Joghurt, Zitronensaft, Dill und etwas Salz mischen."
+  ]
+ },
+ {
+  "id": "wiener_schnitzel",
+  "name": "Wiener Schnitzel mit Kartoffelsalat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 50,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "kalbsschnitzel",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "paniermehl",
+    "garart": "pfanne",
+    "min": 15,
+    "standard": 25,
+    "max": 40,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "butterschmalz",
+    "min": 5,
+    "standard": 15,
+    "max": 40,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "kochen",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "gurke",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "senf",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "preiselbeeren",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "gemuesebruehe"
+  ],
+  "schritte": [
+   "Kartoffeln in der Schale kochen, pellen und noch warm in Scheiben schneiden.",
+   "Zwiebel würfeln, mit Essig, Senf, Öl und{gemuesebruehe: heißer Brühe und} etwas Wasser über die Kartoffeln geben. Gurke hobeln und untermischen.",
+   "Schnitzel dünn klopfen, salzen und in Mehl, Ei und Paniermehl wenden. Panade nicht andrücken.",
+   "Im heißen Butterschmalz schwimmend je Seite 2 Minuten goldgelb braten. Mit Preiselbeeren servieren."
+  ]
+ },
+ {
+  "id": "rinderroulade_rotkohl",
+  "name": "Rinderroulade mit Rotkohl und Klößen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 120,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "rinderroulade",
+    "garart": "schmoren",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "speck",
+    "garart": "schmoren",
+    "min": 5,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "cornichons",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "senf",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "schmoren",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "rotkohl",
+    "garart": "duensten",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "apfel",
+    "garart": "duensten",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "kloesse",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 150,
+    "max": 225,
+    "schritt": 75,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "rotwein",
+    "garart": "schmoren",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "tomatenmark",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "lorbeer",
+   "nelken"
+  ],
+  "schritte": [
+   "Fleisch mit Senf bestreichen, mit Speck, Cornichon und etwas Zwiebel belegen, aufrollen und feststecken.",
+   "Roulade im Öl rundum kräftig anbraten. Übrige Zwiebel und Tomatenmark mitrösten, mit Rotwein ablöschen.",
+   "Wasser angießen, Lorbeer zugeben und zugedeckt etwa 90 Minuten sanft schmoren.",
+   "Rotkohl und Apfel fein schneiden und mit Nelken und wenig Wasser 45 Minuten dünsten.",
+   "Klöße in siedendem Wasser gar ziehen lassen. Soße einkochen und alles zusammen servieren."
+  ]
+ },
+ {
+  "id": "kaesespaetzle_salat",
+  "name": "Käsespätzle mit Röstzwiebeln und Salat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "spaetzle",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "bergkaese",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "butter",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "romana",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tomate",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "muskat"
+  ],
+  "schritte": [
+   "Zwiebeln in Ringe schneiden und in der Butter bei mittlerer Hitze 15 Minuten goldbraun rösten.",
+   "Spätzle in Salzwasser garen und tropfnass abwechselnd mit dem geriebenen Käse schichten, bis er schmilzt.",
+   "Mit Pfeffer und Muskat würzen und die Röstzwiebeln daraufgeben.",
+   "Salat und Tomaten mit Essig und Öl anmachen und dazu servieren."
+  ]
+ },
+ {
+  "id": "maultaschen_geroestet",
+  "name": "Geröstete Maultaschen mit Ei und Salat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 20,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "maultaschen",
+    "garart": "pfanne",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 110,
+    "max": 165,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "butter",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "feldsalat",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "radieschen",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "schnittlauch",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "muskat"
+  ],
+  "schritte": [
+   "Maultaschen in Streifen schneiden, Zwiebel in Ringe.",
+   "Beides in der Butter goldbraun braten.",
+   "Eier mit Pfeffer und Muskat verquirlen, darübergießen und stocken lassen. Mit Schnittlauch bestreuen.",
+   "Feldsalat und Radieschen mit Essig und Öl anmachen."
+  ]
+ },
+ {
+  "id": "koenigsberger_klopse",
+  "name": "Königsberger Klopse mit Roter Bete",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 45,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "hack_gemischt",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "paniermehl",
+    "garart": "kochen",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "kochen",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "kochen",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "milch",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "butter",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "kapern",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "rote_bete",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "lorbeer",
+   "muskat"
+  ],
+  "schritte": [
+   "Hackfleisch mit Paniermehl, der Hälfte der Zwiebel und Pfeffer verkneten und zu Klopsen formen.",
+   "Klopse in leicht gesalzenem Wasser mit Lorbeer und übriger Zwiebel 15 Minuten gar ziehen lassen.",
+   "Butter und Mehl anschwitzen, mit Kochsud aufgießen. Milch, Kapern und Zitronensaft einrühren.",
+   "Kartoffeln kochen. Klopse in der Soße erwärmen und mit Roter Bete servieren."
+  ]
+ },
+ {
+  "id": "sauerbraten_rotkohl",
+  "name": "Sauerbraten mit Rotkohl und Klößen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 150,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "rinderbrust",
+    "garart": "schmoren",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "schmoren",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "schmoren",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "rotkohl",
+    "garart": "duensten",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "kloesse",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 150,
+    "max": 225,
+    "schritt": 75,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "rotwein",
+    "garart": "schmoren",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rosinen",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "tomatenmark",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "lorbeer",
+   "wacholder",
+   "nelken"
+  ],
+  "schritte": [
+   "Fleisch mit Rotwein, Essig, Zwiebel, Karotte und Gewürzen zwei bis vier Tage im Kühlschrank marinieren.",
+   "Fleisch abtrocknen und im Öl kräftig anbraten. Gemüse und Tomatenmark mitrösten, mit der Marinade ablöschen.",
+   "Zugedeckt etwa zwei Stunden sanft schmoren, bis das Fleisch zart ist. Rosinen in der Soße ziehen lassen.",
+   "Rotkohl fein schneiden und mit wenig Wasser weich dünsten.",
+   "Klöße gar ziehen lassen. Fleisch aufschneiden und mit der Soße servieren."
+  ]
+ },
+ {
+  "id": "schweinebraten_knoedel",
+  "name": "Schweinebraten mit Knödel und Sauerkraut",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 120,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "schweinebraten",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 175,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "semmelknoedel",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 150,
+    "max": 225,
+    "schritt": 75,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "sauerkraut",
+    "garart": "duensten",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weisskohl",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "ofen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "ofen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "butterschmalz",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "kuemmel",
+   "majoran",
+   "lorbeer"
+  ],
+  "schritte": [
+   "Ofen auf 180 Grad vorheizen. Braten mit Pfeffer, Kümmel und Majoran einreiben und in Öl anbraten.",
+   "Mit Zwiebel und Karotte in einen Bräter geben, Wasser angießen und rund 90 Minuten garen. Öfter begießen.",
+   "Weißkohl fein hobeln und mit Sauerkraut, Butterschmalz und Lorbeer 30 Minuten dünsten.",
+   "Knödel in siedendem Wasser gar ziehen lassen. Bratensaft abgießen und als Soße servieren."
+  ]
+ },
+ {
+  "id": "currywurst_pommes",
+  "name": "Currywurst mit Pommes und Krautsalat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "bratwurst",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 100,
+    "max": 200,
+    "schritt": 100,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "pommes",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 175,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ketchup",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "tomatenmark",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "weisskohl",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "karotte",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "paprika_edelsuess",
+   "currypulver",
+   "chili",
+   "kuemmel"
+  ],
+  "schritte": [
+   "Pommes nach Packung im Ofen knusprig backen.",
+   "Weißkohl und Karotte fein hobeln, kräftig kneten und mit Essig, Joghurt und Kümmel mischen.",
+   "Ketchup und Tomatenmark mit etwas Wasser, Paprika, Chili{currypulver: und Currypulver} aufkochen.",
+   "Bratwurst im Öl rundum braun braten, in Scheiben schneiden und mit der Soße übergießen."
+  ]
+ },
+ {
+  "id": "bratwurst_sauerkraut",
+  "name": "Bratwurst mit Sauerkraut und Püree",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "bratwurst",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 100,
+    "max": 200,
+    "schritt": 100,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "sauerkraut",
+    "garart": "duensten",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weisskohl",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "kochen",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "milch",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "butter",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "senf",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "skyr",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "kuemmel",
+   "lorbeer",
+   "muskat"
+  ],
+  "schritte": [
+   "Kartoffeln schälen, würfeln und in Wasser weich kochen.",
+   "Zwiebel anschwitzen, Sauerkraut, gehobelten Weißkohl, Kümmel und Lorbeer zugeben und 20 Minuten dünsten.",
+   "Bratwurst im Öl bei mittlerer Hitze rundum braun braten.",
+   "Kartoffeln mit heißer Milch, Butter und Muskat stampfen, Skyr unterziehen. Mit Senf servieren."
+  ]
+ },
+ {
+  "id": "leberkaese_spiegelei",
+  "name": "Leberkäse mit Spiegelei und Kartoffelsalat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "leberkaese",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 80,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "kochen",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "gurke",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "radieschen",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "zwiebel",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "senf",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "magerquark",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "gemuesebruehe"
+  ],
+  "schritte": [
+   "Kartoffeln in der Schale kochen, pellen und in Scheiben schneiden.",
+   "Mit Essig, Senf, Quark, Zwiebel{gemuesebruehe:, etwas heißer Brühe} und einem Schuss Wasser mischen.",
+   "Gurke und Radieschen hobeln und unterheben.",
+   "Leberkäse im Öl beidseitig braun braten, Spiegelei daneben braten und darauflegen."
+  ]
+ },
+ {
+  "id": "kohlrouladen",
+  "name": "Kohlrouladen mit Kartoffeln",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 90,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "weisskohl",
+    "garart": "schmoren",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "hack_gemischt",
+    "garart": "schmoren",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "ei",
+    "garart": "schmoren",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "paniermehl",
+    "garart": "schmoren",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "schmoren",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "kochen",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomatenmark",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "schmand",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "kuemmel",
+   "paprika_edelsuess"
+  ],
+  "schritte": [
+   "Kohlblätter in kochendem Salzwasser 3 Minuten blanchieren und die dicken Rippen flach schneiden.",
+   "Hackfleisch mit Ei, Paniermehl, der Hälfte der Zwiebel, Salz und Pfeffer verkneten.",
+   "Füllung in die Blätter wickeln und festbinden. Im Öl rundum kräftig anbraten.",
+   "Übrige Zwiebel und Tomatenmark mitrösten, Wasser und Kümmel zugeben und zugedeckt 50 Minuten schmoren.",
+   "Kartoffeln kochen. Schmand in die Soße rühren."
+  ]
+ },
+ {
+  "id": "gruenkohl_kasseler",
+  "name": "Grünkohl mit Kasseler und Kartoffeln",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 70,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "gruenkohl",
+    "garart": "duensten",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "kasseler",
+    "garart": "duensten",
+    "min": 40,
+    "standard": 60,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "bratwurst",
+    "garart": "duensten",
+    "min": 40,
+    "standard": 60,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "kochen",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "duensten",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "butterschmalz",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "senf",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "haferflocken",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "muskat"
+  ],
+  "schritte": [
+   "Zwiebel im Butterschmalz glasig dünsten, Grünkohl und etwas Wasser zugeben.",
+   "Zugedeckt 30 Minuten garen. Haferflocken zum Binden einrühren.",
+   "Kasseler und Bratwurst auf den Kohl legen und weitere 25 Minuten mitgaren.",
+   "Kartoffeln kochen. Kohl mit Senf, Pfeffer und Muskat abschmecken."
+  ]
+ },
+ {
+  "id": "zuercher_geschnetzeltes",
+  "name": "Zürcher Geschnetzeltes mit Rösti",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 45,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "kalbsschnitzel",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "champignons",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "sahne",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "weisswein",
+    "garart": "schmoren",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "pfanne",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "butterschmalz",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer"
+  ],
+  "schritte": [
+   "Kartoffeln grob reiben, ausdrücken und salzen. In der Hälfte des Butterschmalzes als Fladen beidseitig braun braten.",
+   "Fleisch in Streifen schneiden, mit Mehl bestäuben und portionsweise kurz und heiß anbraten. Herausnehmen.",
+   "Zwiebel und Pilze im Bratfett braten, mit Weißwein ablöschen und einkochen lassen.",
+   "Sahne zugeben, kurz köcheln, Fleisch darin nur noch erwärmen. Mit Petersilie bestreuen."
+  ]
+ },
+ {
+  "id": "jaegerschnitzel_spaetzle",
+  "name": "Jägerschnitzel mit Spätzle",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "schweineschnitzel",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "champignons",
+    "garart": "pfanne",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "spaetzle",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "sahne",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomatenmark",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "paprika_edelsuess",
+   "thymian"
+  ],
+  "schritte": [
+   "Schnitzel salzen, pfeffern und leicht mehlieren. Im Öl beidseitig braten und herausnehmen.",
+   "Zwiebel und Pilze im Bratfett goldbraun braten, Tomatenmark und Paprika kurz mitrösten.",
+   "Mit etwas Wasser und Sahne aufgießen, Thymian zugeben und 5 Minuten köcheln.",
+   "Spätzle in Salzwasser garen. Schnitzel mit Soße und Petersilie servieren."
+  ]
+ },
+ {
+  "id": "linsen_spaetzle_wuerstchen",
+  "name": "Linsen mit Spätzle und Würstchen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 50,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "linsen",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "spaetzle",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "wiener",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 50,
+    "max": 100,
+    "schritt": 50,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "lauch",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "tomatenmark",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "lorbeer",
+   "majoran"
+  ],
+  "schritte": [
+   "Karotte, Lauch und Zwiebel fein würfeln und im Öl anschwitzen. Tomatenmark kurz mitrösten.",
+   "Linsen, Lorbeer und Wasser zugeben und etwa 35 Minuten weich köcheln.",
+   "Mit Essig, Majoran, Salz und Pfeffer kräftig abschmecken. Würstchen darin erwärmen.",
+   "Spätzle in Salzwasser garen und dazu servieren."
+  ]
+ },
+ {
+  "id": "tafelspitz_meerrettich",
+  "name": "Tafelspitz mit Meerrettichsoße",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 150,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "rinderbrust",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "kochen",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "kochen",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "knollensellerie",
+    "garart": "kochen",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "lauch",
+    "garart": "kochen",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "milch",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "butter",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "meerrettich",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "lorbeer",
+   "muskat"
+  ],
+  "schritte": [
+   "Fleisch mit Lorbeer in siedendem Salzwasser zugedeckt etwa zwei Stunden sanft ziehen lassen.",
+   "Gemüse putzen und in der letzten halben Stunde mitgaren. Kartoffeln separat kochen.",
+   "Butter schmelzen, Mehl anschwitzen, mit Milch und Kochbrühe glatt rühren und 5 Minuten köcheln.",
+   "Frisch geriebenen Meerrettich und Muskat einrühren. Fleisch quer zur Faser aufschneiden."
+  ]
+ },
+ {
+  "id": "flammkuchen",
+  "name": "Elsässer Flammkuchen mit Salat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "pizzateig",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "creme_fraiche",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "magerquark",
+    "min": 40,
+    "standard": 60,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "speck",
+    "garart": "ofen",
+    "min": 30,
+    "standard": 50,
+    "max": 90,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "ofen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "lauch",
+    "garart": "ofen",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "feldsalat",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "muskat"
+  ],
+  "schritte": [
+   "Ofen mit Blech auf 250 Grad vorheizen. Teig hauchdünn ausrollen.",
+   "Crème fraîche und Quark mit Pfeffer und Muskat verrühren und aufstreichen.",
+   "Mit Zwiebelringen, Lauch und Speckstreifen belegen.",
+   "10 bis 12 Minuten knusprig backen. Feldsalat mit Essig und Öl dazu servieren."
+  ]
+ },
+ {
+  "id": "kartoffelpuffer_apfelmus",
+  "name": "Kartoffelpuffer mit Apfelmus und Quark",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "kartoffel",
+    "garart": "pfanne",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 5,
+    "standard": 15,
+    "max": 40,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "apfelmus",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "apfel",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "magerquark",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "muskat",
+   "zimt"
+  ],
+  "schritte": [
+   "Kartoffeln, Karotte und Zwiebel fein reiben und in einem Tuch gut ausdrücken.",
+   "Mit Ei, Mehl, Salz, Pfeffer und Muskat vermengen.",
+   "Kleine Fladen im heißen Öl je Seite etwa 4 Minuten knusprig braten.",
+   "Quark mit Zimt glatt rühren und mit Apfelmus und Apfelspalten dazu reichen."
+  ]
+ },
+ {
+  "id": "matjes_pellkartoffeln",
+  "name": "Matjes Hausfrauenart mit Pellkartoffeln",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 30,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "matjes",
+    "min": 20,
+    "standard": 35,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "ei",
+    "garart": "kochen",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "kochen",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "schmand",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "apfel",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "gurke",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "rote_bete",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "skyr",
+    "min": 50,
+    "standard": 80,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "dill"
+  ],
+  "schritte": [
+   "Kartoffeln in der Schale weich kochen.",
+   "Joghurt, Skyr, Schmand und Zitronensaft mit Pfeffer und Dill glatt rühren.",
+   "Apfel, Zwiebel und Gurke fein schneiden und mit den Matjes in der Soße ziehen lassen.",
+   "Mit Pellkartoffeln, gekochtem Ei und Roter Bete servieren."
+  ]
+ },
+ {
+  "id": "backfisch_kartoffelsalat",
+  "name": "Backfisch mit Kartoffelsalat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 45,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "seelachs",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 175,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 5,
+    "standard": 15,
+    "max": 40,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "kochen",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "gurke",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "senf",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zwiebel",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "dill"
+  ],
+  "schritte": [
+   "Kartoffeln in der Schale kochen, pellen und in Scheiben schneiden.",
+   "Mit Joghurt, Senf, Zwiebel, gehobelter Gurke und Dill mischen.",
+   "Mehl und Ei mit einem Schuss kaltem Wasser zu einem dicken Teig rühren.",
+   "Fisch trocken tupfen, salzen, durch den Teig ziehen und im heißen Öl goldbraun ausbacken. Mit Zitronensaft servieren."
+  ]
+ },
+ {
+  "id": "cordon_bleu",
+  "name": "Cordon bleu mit Erbsen und Karotten",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "schweineschnitzel",
+    "garart": "pfanne",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kochschinken",
+    "garart": "pfanne",
+    "min": 10,
+    "standard": 20,
+    "max": 35,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "bergkaese",
+    "garart": "pfanne",
+    "min": 10,
+    "standard": 20,
+    "max": 35,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "paniermehl",
+    "garart": "pfanne",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "erbsen",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "duensten",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "butter",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "muskat"
+  ],
+  "schritte": [
+   "In das Schnitzel eine Tasche schneiden, mit Schinken und Käse füllen und zustecken.",
+   "In Mehl, Ei und Paniermehl wenden.",
+   "Im heißen Öl bei mittlerer Hitze je Seite etwa 5 Minuten goldbraun braten.",
+   "Kartoffeln kochen. Karotten und Erbsen in Butter und wenig Wasser dünsten und mit Muskat würzen."
+  ]
+ },
+ {
+  "id": "huehnerfrikassee",
+  "name": "Hühnerfrikassee mit Reis",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 45,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "haehnchen",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "champignons",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "erbsen",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "spargel",
+    "garart": "duensten",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "duensten",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "reis",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "butter",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "sahne",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "lorbeer",
+   "muskat"
+  ],
+  "schritte": [
+   "Hähnchen mit Lorbeer in siedendem Salzwasser 15 Minuten gar ziehen lassen, dann würfeln. Brühe aufheben.",
+   "Butter schmelzen, Mehl hell anschwitzen und mit der Brühe glatt rühren.",
+   "Gemüse zugeben und 8 Minuten sanft garen.",
+   "Hähnchen, Sahne und Zitronensaft einrühren und mit Muskat abschmecken. Mit Reis servieren."
+  ]
+ },
+ {
+  "id": "spargel_schinken",
+  "name": "Spargel mit Schinken und Kartoffeln",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "spargel",
+    "garart": "kochen",
+    "min": 200,
+    "standard": 350,
+    "max": 550,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "kochschinken",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "kochen",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "butter",
+    "min": 5,
+    "standard": 15,
+    "max": 40,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "eigelb",
+    "min": 20,
+    "standard": 20,
+    "max": 40,
+    "schritt": 20,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "ei",
+    "garart": "kochen",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer"
+  ],
+  "schritte": [
+   "Spargel unten schälen und in leicht gesalzenem Wasser 10 Minuten bissfest garen. Kartoffeln und Ei kochen.",
+   "Butter zerlassen. Eigelb mit Zitronensaft und einem Löffel Spargelwasser über heißem Dampf schaumig schlagen.",
+   "Flüssige Butter in dünnem Strahl unterrühren, bis die Soße bindet. Pfeffern.",
+   "Mit Schinken, Kartoffeln, Ei und Petersilie servieren."
+  ]
+ },
+ {
+  "id": "schupfnudeln_sauerkraut",
+  "name": "Schupfnudeln mit Sauerkraut und Speck",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 25,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "schupfnudeln",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 175,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "sauerkraut",
+    "garart": "duensten",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weisskohl",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "schweinefilet",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "speck",
+    "garart": "pfanne",
+    "min": 5,
+    "standard": 10,
+    "max": 20,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "butterschmalz",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "schnittlauch",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "kuemmel",
+   "majoran"
+  ],
+  "schritte": [
+   "Schupfnudeln im Butterschmalz goldbraun braten und herausnehmen.",
+   "Speck, Filetwürfel und Zwiebel in derselben Pfanne anbraten.",
+   "Gehobelten Weißkohl, Sauerkraut, Kümmel und Majoran zugeben und 10 Minuten mitbraten.",
+   "Schupfnudeln unterheben, pfeffern und mit Schnittlauch bestreuen."
+  ]
+ },
+ {
+  "id": "semmelknoedel_pilzrahm",
+  "name": "Semmelknödel mit Pilzrahm",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "komponenten": [
+   {
+    "zutat": "semmelknoedel",
+    "garart": "kochen",
+    "min": 150,
+    "standard": 225,
+    "max": 375,
+    "schritt": 75,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "champignons",
+    "garart": "pfanne",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "pfifferlinge",
+    "garart": "pfanne",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "sahne",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "skyr",
+    "min": 50,
+    "standard": 80,
+    "max": 140,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "butter",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "thymian",
+   "muskat"
+  ],
+  "schritte": [
+   "Knödel in siedendem Salzwasser etwa 20 Minuten gar ziehen lassen.",
+   "Pilze putzen und in der Butter kräftig braten, Zwiebel mitbraten.",
+   "Sahne und etwas Wasser angießen, mit Thymian, Pfeffer und Muskat einkochen.",
+   "Vom Herd nehmen, Skyr und Petersilie unterrühren. Mit den Knödeln servieren."
+  ]
+ },
+ {
+  "id": "erbseneintopf_wuerstchen",
+  "name": "Erbseneintopf mit Würstchen",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "erbsen",
+    "garart": "kochen",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "karotte",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "lauch",
+    "garart": "kochen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "knollensellerie",
+    "garart": "kochen",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "wiener",
+    "garart": "kochen",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 50,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "majoran",
+   "lorbeer",
+   "liebstoeckel"
+  ],
+  "schritte": [
+   "Lauch, Karotte und Sellerie würfeln und im Öl anschwitzen.",
+   "Kartoffelwürfel, Erbsen, Lorbeer und Wasser zugeben und 20 Minuten weich kochen.",
+   "Einen Teil zerdrücken, damit der Eintopf sämig wird.",
+   "Würstchen in Scheiben darin erwärmen und mit Majoran und Liebstöckel würzen."
+  ]
+ },
+ {
+  "id": "strammer_max",
+  "name": "Strammer Max mit Gurkensalat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 15,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "brot_misch",
+    "min": 45,
+    "standard": 90,
+    "max": 135,
+    "schritt": 45,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "kochschinken",
+    "garart": "pfanne",
+    "min": 40,
+    "standard": 60,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 110,
+    "max": 165,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "butter",
+    "min": 5,
+    "standard": 10,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "gurke",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "cornichons",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "schnittlauch",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "dill"
+  ],
+  "schritte": [
+   "Brot in der Hälfte der Butter auf beiden Seiten anrösten.",
+   "Schinken kurz in der Pfanne erwärmen und auf das Brot legen.",
+   "Eier in der übrigen Butter als Spiegeleier braten und daraufsetzen. Mit Schnittlauch und Pfeffer bestreuen.",
+   "Gurke hobeln, mit Joghurt und Dill mischen. Mit Cornichons servieren."
+  ]
+ },
+ {
+  "id": "hackbraten",
+  "name": "Hackbraten mit Bohnen und Kartoffeln",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 75,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "herd",
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "hack_gemischt",
+    "garart": "ofen",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "ei",
+    "garart": "ofen",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "paniermehl",
+    "garart": "ofen",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "ofen",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "gruene_bohnen",
+    "garart": "kochen",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "kartoffel",
+    "garart": "kochen",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "senf",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "tomatenmark",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "majoran",
+   "paprika_edelsuess"
+  ],
+  "schritte": [
+   "Ofen auf 180 Grad vorheizen.",
+   "Hackfleisch mit Ei, Paniermehl, Zwiebel, Senf, Salz und Gewürzen verkneten und zu einem Laib formen.",
+   "Mit Öl und Tomatenmark bestreichen, etwas Wasser angießen und etwa 55 Minuten backen.",
+   "Kartoffeln und Bohnen in Salzwasser garen und mit dem Bratensaft servieren."
+  ]
+ },
+ {
+  "id": "bauernfruehstueck",
+  "name": "Bauernfrühstück mit Tomatensalat",
+  "mahlzeit": [
+   "mittag",
+   "abend"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "kartoffel",
+    "garart": "pfanne",
+    "min": 150,
+    "standard": 250,
+    "max": 400,
+    "schritt": 25,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "pfanne",
+    "min": 55,
+    "standard": 110,
+    "max": 165,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "speck",
+    "garart": "pfanne",
+    "min": 15,
+    "standard": 25,
+    "max": 45,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "kochschinken",
+    "garart": "pfanne",
+    "min": 25,
+    "standard": 40,
+    "max": 70,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "zwiebel",
+    "garart": "pfanne",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "cornichons",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "schnittlauch",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "tomate",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "weinessig",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "wuerze"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "majoran"
+  ],
+  "schritte": [
+   "Gekochte Kartoffeln vom Vortag in Scheiben schneiden. Frische vorher kochen und abkühlen lassen.",
+   "Speck auslassen, Kartoffeln im Öl goldbraun braten, Zwiebel und Schinken zugeben.",
+   "Eier mit Majoran und Pfeffer verquirlen, darübergießen und stocken lassen.",
+   "Mit Schnittlauch, Cornichons und Tomaten in Essig servieren."
+  ]
+ }
+]

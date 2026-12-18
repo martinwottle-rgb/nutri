@@ -18,7 +18,7 @@ import { liesRezept, ordneZu, schaetzePortionen } from '../kern/rezepttext.js';
 import { FILTER_LEER, GERAETE, GERAETE_START, preisVon, sucheGerichte } from '../kern/alltag.js';
 import { lies, schreibe, tausche } from './speicher.js';
 
-const DATEIEN = ['fruehstueck', 'fleisch', 'vegetarisch', 'fisch_kalt_snacks', 'fruehstueck2', 'schnell', 'onepot', 'ofen_und_klassiker', 'kitchen_stories'];
+const DATEIEN = ['fruehstueck', 'fleisch', 'vegetarisch', 'fisch_kalt_snacks', 'fruehstueck2', 'schnell', 'onepot', 'ofen_und_klassiker', 'kitchen_stories', 'klassiker', 'italien', 'asien', 'indien', 'griechenland', 'mexiko_orient_usa', 'fruehstueck3', 'snacks2'];
 let quelle = null;
 const json = async (pfad) => {
   const a = await fetch(new URL(pfad, import.meta.url));

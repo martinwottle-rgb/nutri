@@ -1,0 +1,1102 @@
+[
+ {
+  "id": "energiebaellchen",
+  "name": "Energiebällchen mit Datteln und Kakao",
+  "mahlzeit": [
+   "snack"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 15,
+  "mealprep": {
+   "tage": 4,
+   "einfrieren": true
+  },
+  "geraete": [
+   "mixer"
+  ],
+  "komponenten": [
+   {
+    "zutat": "dattel",
+    "min": 15,
+    "standard": 25,
+    "max": 40,
+    "schritt": 5,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "haferflocken",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "mandeln",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "kakao",
+    "min": 2,
+    "standard": 4,
+    "max": 6,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "kokosraspel",
+    "min": 2,
+    "standard": 4,
+    "max": 6,
+    "schritt": 1,
+    "rolle": "topping"
+   }
+  ],
+  "gewuerze": [
+   "vanille"
+  ],
+  "schritte": [
+   "Datteln, Mandeln, Kakao und Vanille im Mixer zu einer klebrigen Masse zerkleinern.",
+   "Haferflocken unterkneten.",
+   "Mit feuchten Händen kleine Kugeln formen und in Kokosraspeln wälzen.",
+   "Mindestens 30 Minuten kalt stellen."
+  ]
+ },
+ {
+  "id": "guacamole_sticks",
+  "name": "Guacamole mit Gemüsesticks",
+  "mahlzeit": [
+   "snack"
+  ],
+  "kueche": [
+   "mexikanisch"
+  ],
+  "zeit": 10,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [],
+  "komponenten": [
+   {
+    "zutat": "avocado",
+    "min": 40,
+    "standard": 70,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomate",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "zwiebel",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "paprika",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "karotte",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "gurke",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   }
+  ],
+  "gewuerze": [
+   "chili",
+   "koriander_frisch"
+  ],
+  "schritte": [
+   "Avocado mit Limettensaft grob zerdrücken.",
+   "Tomate und Zwiebel sehr fein würfeln und mit Chili{koriander_frisch: und Koriander} unterheben.",
+   "Paprika, Karotte und Gurke in Stifte schneiden und dazu servieren."
+  ]
+ },
+ {
+  "id": "bananenbrot",
+  "name": "Bananenbrot mit Walnüssen",
+  "mahlzeit": [
+   "snack"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 65,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": true
+  },
+  "geraete": [
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "banane",
+    "garart": "ofen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "mehl",
+    "garart": "ofen",
+    "min": 10,
+    "standard": 20,
+    "max": 30,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "ei",
+    "garart": "ofen",
+    "min": 55,
+    "standard": 55,
+    "max": 110,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "walnuesse",
+    "garart": "ofen",
+    "min": 5,
+    "standard": 8,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "zucker",
+    "min": 2,
+    "standard": 4,
+    "max": 6,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "backpulver",
+    "min": 2,
+    "standard": 2,
+    "max": 2,
+    "schritt": 1,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "zimt"
+  ],
+  "schritte": [
+   "Ofen auf 175 Grad vorheizen. Reife Banane mit einer Gabel zerdrücken.",
+   "Ei, Öl und Zucker unterrühren.",
+   "Mehl, Backpulver, Zimt und gehackte Walnüsse kurz untermischen.",
+   "In einer kleinen Form backen, bis an einem Holzstäbchen nichts mehr klebt."
+  ]
+ },
+ {
+  "id": "tsatsiki_gurke",
+  "name": "Tsatsiki mit Gemüse und Fladenbrot",
+  "mahlzeit": [
+   "snack"
+  ],
+  "kueche": [
+   "griechisch"
+  ],
+  "zeit": 10,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [],
+  "komponenten": [
+   {
+    "zutat": "joghurt_griechisch",
+    "min": 50,
+    "standard": 100,
+    "max": 175,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "gurke",
+    "min": 50,
+    "standard": 100,
+    "max": 150,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "knoblauch",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "paprika",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "fladenbrot",
+    "min": 20,
+    "standard": 30,
+    "max": 50,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "dill",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Die Hälfte der Gurke raspeln, leicht salzen und fest ausdrücken.",
+   "Mit Joghurt, gepresstem Knoblauch, Öl, Zitronensaft und Dill verrühren.",
+   "Kurz durchziehen lassen.",
+   "Mit übriger Gurke, Paprika und Fladenbrot servieren."
+  ]
+ },
+ {
+  "id": "popcorn_salz",
+  "name": "Popcorn mit Meersalz",
+  "mahlzeit": [
+   "snack"
+  ],
+  "kueche": [
+   "amerikanisch"
+  ],
+  "zeit": 8,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "popcornmais",
+    "garart": "pfanne",
+    "min": 20,
+    "standard": 35,
+    "max": 55,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "rapsoel",
+    "min": 3,
+    "standard": 8,
+    "max": 21,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "salz",
+    "min": 1,
+    "standard": 1,
+    "max": 1,
+    "schritt": 1,
+    "rolle": "eiweiss"
+   }
+  ],
+  "gewuerze": [
+   "paprika_edelsuess"
+  ],
+  "schritte": [
+   "Öl in einem großen Topf mit Deckel erhitzen.",
+   "Mais hineingeben, sodass der Boden nur knapp bedeckt ist, und den Deckel schließen.",
+   "Topf öfter rütteln, bis kaum noch etwas ploppt.",
+   "Mit Salz und Paprika bestreuen."
+  ]
+ },
+ {
+  "id": "caprese_spiesse",
+  "name": "Caprese-Spieße mit Balsamico",
+  "mahlzeit": [
+   "snack"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 10,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [],
+  "komponenten": [
+   {
+    "zutat": "mozzarella",
+    "min": 40,
+    "standard": 60,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "tomate",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "basilikum",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "balsamico",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 4,
+    "max": 10,
+    "schritt": 1,
+    "rolle": "fett"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "oregano"
+  ],
+  "schritte": [
+   "Mozzarella in mundgerechte Würfel schneiden, kleine Tomaten halbieren.",
+   "Abwechselnd mit Basilikum auf Spieße stecken.",
+   "Mit Öl und Balsamico beträufeln und mit Pfeffer und Oregano würzen."
+  ]
+ },
+ {
+  "id": "obatzda_brezel",
+  "name": "Obatzda mit Brezel",
+  "mahlzeit": [
+   "snack"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 10,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [],
+  "komponenten": [
+   {
+    "zutat": "camembert",
+    "min": 20,
+    "standard": 30,
+    "max": 55,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "frischkaese",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "laugenbrezel",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "zwiebel",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "radieschen",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "butter",
+    "min": 1,
+    "standard": 3,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "fett"
+   }
+  ],
+  "gewuerze": [
+   "paprika_edelsuess",
+   "kuemmel",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Camembert bei Zimmertemperatur weich werden lassen und mit einer Gabel zerdrücken.",
+   "Mit Frischkäse, Butter, Paprika und Kümmel verrühren.",
+   "Fein gewürfelte Zwiebel unterheben.",
+   "Mit Brezel und Radieschen servieren."
+  ]
+ },
+ {
+  "id": "bruschetta",
+  "name": "Bruschetta mit Tomate und Basilikum",
+  "mahlzeit": [
+   "snack"
+  ],
+  "kueche": [
+   "italienisch"
+  ],
+  "zeit": 12,
+  "mealprep": {
+   "tage": 0,
+   "einfrieren": false
+  },
+  "geraete": [
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "baguette",
+    "garart": "ofen",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "tomate",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "basilikum",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   }
+  ],
+  "gewuerze": [
+   "pfeffer",
+   "oregano"
+  ],
+  "schritte": [
+   "Baguette in Scheiben im Ofen bei 220 Grad 5 Minuten goldbraun rösten.",
+   "Tomaten entkernen, fein würfeln und mit Öl, Basilikum und Pfeffer mischen.",
+   "Heißes Brot mit einer Knoblauchzehe einreiben.",
+   "Tomaten erst kurz vor dem Essen daraufgeben."
+  ]
+ },
+ {
+  "id": "geroestete_kichererbsen",
+  "name": "Geröstete Kichererbsen",
+  "mahlzeit": [
+   "snack"
+  ],
+  "kueche": [
+   "orientalisch"
+  ],
+  "zeit": 40,
+  "mealprep": {
+   "tage": 2,
+   "einfrieren": false
+  },
+  "geraete": [
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "kichererbsen",
+    "garart": "ofen",
+    "min": 75,
+    "standard": 125,
+    "max": 225,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 2,
+    "standard": 5,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "fett"
+   }
+  ],
+  "gewuerze": [
+   "paprika_geraeuchert",
+   "kreuzkuemmel",
+   "chili"
+  ],
+  "schritte": [
+   "Ofen auf 200 Grad vorheizen. Kichererbsen abspülen und sehr gut trocken tupfen.",
+   "Mit Öl und Gewürzen mischen und auf einem Blech verteilen.",
+   "Etwa 30 Minuten knusprig rösten und dabei öfter wenden.",
+   "Abkühlen lassen, dann werden sie noch knuspriger."
+  ]
+ },
+ {
+  "id": "mango_lassi",
+  "name": "Mango-Lassi",
+  "mahlzeit": [
+   "snack"
+  ],
+  "kueche": [
+   "indisch"
+  ],
+  "zeit": 5,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "mixer"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "mango",
+    "min": 75,
+    "standard": 125,
+    "max": 200,
+    "schritt": 25,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "joghurt_mager",
+    "min": 100,
+    "standard": 150,
+    "max": 275,
+    "schritt": 25,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "milch",
+    "min": 30,
+    "standard": 50,
+    "max": 80,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "honig",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "limettensaft",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "kardamom"
+  ],
+  "schritte": [
+   "Mango schälen und in Stücke schneiden.",
+   "Mit Joghurt, Milch, Honig, Limettensaft und Kardamom im Mixer schaumig pürieren.",
+   "Gut gekühlt servieren."
+  ]
+ },
+ {
+  "id": "bratapfel",
+  "name": "Bratapfel mit Nüssen und Quark",
+  "mahlzeit": [
+   "snack"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 35,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "apfel",
+    "garart": "ofen",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "haselnuesse",
+    "garart": "ofen",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "rosinen",
+    "garart": "ofen",
+    "min": 5,
+    "standard": 8,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "magerquark",
+    "min": 40,
+    "standard": 60,
+    "max": 110,
+    "schritt": 10,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "honig",
+    "min": 2,
+    "standard": 4,
+    "max": 6,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "butter",
+    "garart": "ofen",
+    "min": 1,
+    "standard": 3,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "fett"
+   }
+  ],
+  "gewuerze": [
+   "zimt",
+   "vanille"
+  ],
+  "schritte": [
+   "Ofen auf 180 Grad vorheizen. Kerngehäuse großzügig ausstechen.",
+   "Gehackte Haselnüsse, Rosinen, Honig, Butter und Zimt mischen und in den Apfel füllen.",
+   "In einer Form mit etwas Wasser etwa 25 Minuten backen.",
+   "Quark mit Vanille glatt rühren und dazu servieren."
+  ]
+ },
+ {
+  "id": "gefuellte_eier",
+  "name": "Gefüllte Eier",
+  "mahlzeit": [
+   "snack"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 15,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "ei",
+    "garart": "kochen",
+    "min": 55,
+    "standard": 110,
+    "max": 165,
+    "schritt": 55,
+    "rolle": "eiweiss"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 10,
+    "standard": 15,
+    "max": 25,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "senf",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "mayonnaise",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "schnittlauch",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "radieschen",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "topping"
+   }
+  ],
+  "gewuerze": [
+   "paprika_edelsuess",
+   "pfeffer"
+  ],
+  "schritte": [
+   "Eier 10 Minuten hart kochen, abschrecken und schälen.",
+   "Längs halbieren und das Eigelb herauslösen.",
+   "Eigelb mit Joghurt, Mayonnaise, Senf und Pfeffer glatt rühren und wieder einfüllen.",
+   "Mit Paprika und Schnittlauch bestreuen und mit Radieschen servieren."
+  ]
+ },
+ {
+  "id": "rote_gruetze",
+  "name": "Rote Grütze mit Vanillejoghurt",
+  "mahlzeit": [
+   "snack"
+  ],
+  "kueche": [
+   "deutsch"
+  ],
+  "zeit": 15,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": false
+  },
+  "geraete": [
+   "herd"
+  ],
+  "onepot": true,
+  "komponenten": [
+   {
+    "zutat": "beeren",
+    "garart": "kochen",
+    "min": 100,
+    "standard": 150,
+    "max": 250,
+    "schritt": 25,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "joghurt",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "staerke",
+    "garart": "kochen",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zucker",
+    "min": 5,
+    "standard": 8,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "vanille"
+  ],
+  "schritte": [
+   "Beeren mit Zucker und etwas Wasser aufkochen.",
+   "Stärke in kaltem Wasser glatt rühren, einrühren und 1 Minute köcheln.",
+   "Abkühlen lassen.",
+   "Joghurt mit Vanille verrühren und daraufgeben."
+  ]
+ },
+ {
+  "id": "baba_ganoush",
+  "name": "Baba Ganoush mit Fladenbrot",
+  "mahlzeit": [
+   "snack"
+  ],
+  "kueche": [
+   "orientalisch"
+  ],
+  "zeit": 50,
+  "mealprep": {
+   "tage": 3,
+   "einfrieren": false
+  },
+  "geraete": [
+   "ofen"
+  ],
+  "komponenten": [
+   {
+    "zutat": "aubergine",
+    "garart": "ofen",
+    "min": 125,
+    "standard": 200,
+    "max": 325,
+    "schritt": 25,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "tahin",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 5,
+    "standard": 10,
+    "max": 15,
+    "schritt": 5,
+    "rolle": "sosse"
+   },
+   {
+    "zutat": "olivenoel",
+    "min": 1,
+    "standard": 3,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "fett"
+   },
+   {
+    "zutat": "knoblauch",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "gemuese"
+   },
+   {
+    "zutat": "fladenbrot",
+    "min": 25,
+    "standard": 40,
+    "max": 65,
+    "schritt": 5,
+    "rolle": "beilage"
+   },
+   {
+    "zutat": "petersilie",
+    "min": 2,
+    "standard": 3,
+    "max": 5,
+    "schritt": 1,
+    "rolle": "topping"
+   }
+  ],
+  "gewuerze": [
+   "kreuzkuemmel",
+   "paprika_geraeuchert"
+  ],
+  "schritte": [
+   "Ofen auf 220 Grad vorheizen. Aubergine einstechen und etwa 40 Minuten rösten, bis sie zusammenfällt.",
+   "Fruchtfleisch herauslösen und abtropfen lassen.",
+   "Mit Tahin, Zitronensaft, Knoblauch und Kreuzkümmel zerdrücken und salzen.",
+   "Mit Öl, Paprika und Petersilie anrichten und mit Fladenbrot servieren."
+  ]
+ },
+ {
+  "id": "obstsalat",
+  "name": "Obstsalat mit Minze und Nüssen",
+  "mahlzeit": [
+   "snack"
+  ],
+  "kueche": [
+   "mediterran"
+  ],
+  "zeit": 10,
+  "mealprep": {
+   "tage": 1,
+   "einfrieren": false
+  },
+  "geraete": [],
+  "komponenten": [
+   {
+    "zutat": "orange",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "apfel",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "kiwi",
+    "min": 50,
+    "standard": 80,
+    "max": 130,
+    "schritt": 10,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "trauben",
+    "min": 40,
+    "standard": 60,
+    "max": 100,
+    "schritt": 10,
+    "rolle": "obst"
+   },
+   {
+    "zutat": "walnuesse",
+    "min": 5,
+    "standard": 8,
+    "max": 13,
+    "schritt": 1,
+    "rolle": "topping"
+   },
+   {
+    "zutat": "zitronensaft",
+    "min": 3,
+    "standard": 5,
+    "max": 8,
+    "schritt": 1,
+    "rolle": "sosse"
+   }
+  ],
+  "gewuerze": [
+   "minze"
+  ],
+  "schritte": [
+   "Orange schälen und in Stücke schneiden.",
+   "Apfel, Kiwi und Weintrauben klein schneiden und sofort mit Zitronensaft mischen.",
+   "Gehackte Minze unterheben.",
+   "Mit gehackten Walnüssen bestreuen."
+  ]
+ }
+]
