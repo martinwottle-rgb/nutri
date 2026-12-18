@@ -46,11 +46,9 @@ function kachel(symbol, name, klasse, aktion) {
   return b;
 }
 
-/** Suchtreffer oder Produkt: 10 bis 800 g, Start Packung (bis 800 g) oder 150 g. */
+/** Suchtreffer oder Produkt: 10 bis 800 g, Start immer 100 g. */
 function gegenstandTreffer(z, t) {
-  const packung = t.zutat ? z.zutat(t.zutat)?.packung : null;
-  const start = packung > 0 && packung <= 800 ? runde(packung) : 150;
-  return { titel: t.name, symbol: SYMBOL, ort: t.zutat ? { zutat: t.zutat } : { code: t.code }, min: 10, max: 800, start };
+  return { titel: t.name, symbol: SYMBOL, ort: t.zutat ? { zutat: t.zutat } : { code: t.code }, min: 10, max: 800, start: 100 };
 }
 
 /**

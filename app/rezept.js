@@ -1,4 +1,4 @@
-// Rezeptblatt: Bild und Werte, Variante, Mitkochen, Portionen, Zutaten oder meine Portion, Schritte, Knopf unten.
+// Rezeptblatt: Bild und Werte, Variante, Mitkochen, Portionen, Teller je Person, Zutaten (roh), Anpassen, Schritte, Knopf unten.
 // Gezeichnet wird abschnittweise. Was gerade gegriffen oder fokussiert ist, bleibt im DOM, damit Ziehen und Tippen nicht abbrechen.
 import { bildFeld, foto } from './fotos.js';
 import { euro } from './alltag.js';
@@ -10,6 +10,7 @@ import { oeffneBlatt } from './blatt.js';
 import { oeffneMitesser } from './mitesser.js';
 import { gewuerzName } from '../kern/gerichte.js';
 
+const GAST = '\u0000gast';
 const WERTE = [['kcal', 'kcal', ''], ['eiweiss', 'Eiweiß', ' g'], ['fett', 'Fett', ' g'], ['kh', 'KH', ' g']];
 
 const zahl = (v) => Math.round(v).toLocaleString('de-DE');
@@ -48,15 +49,18 @@ export function oeffneRezept(z, platzId, tag = z.datum) {
   const anfang = z.rezept(platzId, tag);
   if (!anfang) return;
   const gerichtId = anfang.id;
-  let blatt = null, inhalt = null, ab = null, vorbei = false, ansicht = 'kochen';
+  let blatt = null, inhalt = null, ab = null, vorbei = false, anpassen = false;
   const schliesse = () => blatt?.schliesse();
 
   // Feste Behälter in fester Reihenfolge. Sie werden ersetzt, nur die Balkenzeilen bleiben einzeln.
   const bild = bildFeld(anfang, 'r-bild'); bild.hidden = !foto(anfang).name;
   const werte = el('dl', 'werte4');
-  const paare = el('div', 'r-paare'), ganz = el('div'), offen = new Set(); // offen: aufgeklappte Kombinationen
+  const paare = el('div', 'r-paare'), ganz = el('div', 'r-abschnitt'), offen = new Set(); // offen: aufgeklappte Kombinationen
   const vorne = el('div', 'r-abschnitt');
-  const balken = el('div', 'r-abschnitt');
+  const balkenKopf = el('span', 'r-label', 'Deine Portion');
+  const balken = el('div', 'r-abschnitt'), aufKnopf = el('button', 'knopf zweit r-anpassen', 'Anpassen');
+  aufKnopf.type = 'button'; aufKnopf.dataset.schluessel = 'anpassen'; aufKnopf.setAttribute('aria-expanded', 'false');
+  aufKnopf.addEventListener('click', () => { anpassen = !anpassen; aufKnopf.setAttribute('aria-expanded', String(anpassen)); zeichne(); });
   const kochen = el('div', 'r-abschnitt');
   const schritte = el('ol', 'r-schritte r-abschnitt');
   const herkunft = el('div', 'r-abschnitt');
@@ -81,7 +85,7 @@ export function oeffneRezept(z, platzId, tag = z.datum) {
     if (!o) return;
     drossel.offen = null;
     drossel.zuletzt = performance.now();
-    if (o.zutat) z.setzeMenge(platzId, o.zutat, o.menge); else z.setzePortion(platzId, o.menge);
+    if (o.zutat === GAST) z.setzeGast(platzId, o.menge); else if (o.zutat) z.setzeMenge(platzId, o.zutat, o.menge); else z.setzePortion(platzId, o.menge);
   }
   /** Beim Ziehen höchstens alle 120 ms an den Zustand, der letzte Wert kommt sicher an. */
   function sendeMenge(zutat, menge) {
@@ -105,10 +109,28 @@ export function oeffneRezept(z, platzId, tag = z.datum) {
     zeig(c, teile.length > 0);
   };
 
-  /** Ganze Mahlzeit im gleichen Verhältnis. Was gerade gezogen wird, bleibt stehen. */
+  /**
+   * Teller je Person in g fertig. Meiner geht über die ganze Mahlzeit im gleichen Verhältnis, der des Gasts über seine Menge.
+   * kcal wandert beim Ziehen im gleichen Verhältnis mit. Was gerade gezogen wird, bleibt stehen.
+   */
   const zeigeGanz = (r) => {
-    const an = r.status === 'gewaehlt' && r.portion != null; if (an && !ganz.contains(document.activeElement)) ganz.replaceChildren(dickerBalken({ name: 'Ganze Portion', wert: r.portion, min: Math.min(50, Math.floor(r.portion / 5) * 5), max: Math.max(200, Math.ceil(r.portion / 5) * 5), schritt: 5, einheit: '%', beiAenderung: (v) => sendeMenge(null, v) }));
-    zeig(ganz, an);
+    if (ganz.contains(document.activeElement)) return;
+    const teile = [], mitGast = !!r.gastTeller, kc = (g, basisG, basisK) => (basisG > 0 ? (basisK * g) / basisG : 0);
+    const regler = (name, wert, lo, hi, schritt, kcal, beiAenderung) => dickerBalken({
+      name, wert: Math.round(wert / schritt) * schritt, min: Math.min(lo, Math.round(wert / schritt) * schritt), max: Math.max(hi, Math.round(wert / schritt) * schritt), schritt, einheit: 'g',
+      format: (v) => `${zahl(v)} g · ${zahl(kc(v, wert, kcal))} kcal`, beiAenderung,
+    });
+    const ich = r.zutaten.reduce((a, x) => a + x.ich, 0), offen = r.status === 'gewaehlt';
+    if (offen && r.portion != null && ich > 0) {
+      const schritt = ich >= 200 ? 10 : 5, lo = (ich * Math.min(50, r.portion)) / r.portion, hi = (ich * Math.max(200, r.portion)) / r.portion;
+      teile.push(regler(mitGast ? 'Du' : 'Portion', ich, Math.round(lo / schritt) * schritt, Math.round(hi / schritt) * schritt, schritt, r.werte.kcal, (v) => sendeMenge(null, (r.portion * v) / ich)));
+    }
+    if (offen && mitGast && (!r.topfInfo || r.topfInfo.kochtag)) {
+      const g = r.gastTeller, schritt = g.basis >= 200 ? 10 : 5;
+      teile.push(regler(r.gastName ?? 'Gast', g.wert, Math.round((g.basis * 0.5) / schritt) * schritt, Math.round((g.basis * 2) / schritt) * schritt, schritt, g.kcal, (v) => sendeMenge(GAST, v)));
+    }
+    if (teile.length) ganz.replaceChildren(...teile);
+    zeig(ganz, teile.length > 0);
   };
   const portionen = (wert, min, max) => {
     const zeile = el('div', 'r-zeile');
@@ -200,13 +222,13 @@ export function oeffneRezept(z, platzId, tag = z.datum) {
   });
   const balkenListe = (r) => {
     if (r.status === 'offen') return r.zutaten.filter((x) => x.roh > 0).map((x) => ({ zutat: x.zutat, baue: () => zeile(x) }));
-    if (r.topfInfo || r.status === 'gegessen') return [];
+    if (r.topfInfo || r.status === 'gegessen' || !anpassen) return [];
     return r.zutaten.filter((x) => x.roh > 0 || x.max > x.min)
       .map((x) => ({ zutat: x.zutat, baue: () => (x.max > x.min && x.rolle !== 'wuerze' ? balkenZeile(x) : zeile(x)) }));
   };
 
   /** Zeilen je Zutat. Die gerade gegriffene oder fokussierte bleibt unverändert im DOM. */
-  const zeigeReihen = (liste) => {
+  const zeigeReihen = (liste, kopf = null) => {
     const haelt = (zu) => reihen.get(zu)?.contains(document.activeElement) ?? false;
     const gehalten = [...reihen.values()].some((e) => e.contains(document.activeElement));
     const reihenfolge = [], wanted = new Set();
@@ -220,34 +242,31 @@ export function oeffneRezept(z, platzId, tag = z.datum) {
     for (const [zu, reihe] of [...reihen]) {
       if (!wanted.has(zu) && !haelt(zu)) { reihe.remove(); reihen.delete(zu); }
     }
+    if (kopf && reihenfolge.length) reihenfolge.unshift(kopf);
     if (gehalten) {
       for (const reihe of reihenfolge) if (reihe.parentNode !== balken) balken.append(reihe);
+      if (!kopf) balkenKopf.remove();
     } else {
       balken.replaceChildren(...reihenfolge);
     }
     zeig(balken, reihenfolge.length > 0 || gehalten);
   };
 
+  /** Zutaten immer roh, für alle zusammen. Nur bei einer Box aus dem Topf zählt das fertige Gewicht der Portion. */
   const kochenTeile = (r) => {
-    const box = r.topfInfo, nurBox = box && !box.kochtag, teller = nurBox || ansicht === 'teller', mitGast = teller && !!r.gast;
-    const optionen = [{ id: 'kochen', text: 'Zutaten' }, { id: 'teller', text: 'Meine Portion' }];
-    const seg = schluesselSeg(auswahl({
-      name: 'Ansicht', optionen, wert: ansicht, klasse: 'seg',
-      beiAenderung: (id) => { ansicht = id; zeichne(); },
-    }), 'modus-', optionen);
+    const box = r.topfInfo, nurBox = box && !box.kochtag, mitGast = nurBox && !!r.gast;
     const tab = el('div', mitGast ? 'r-tab' : 'r-tab zwei');
     if (mitGast) tab.append(el('span'), el('span', 'r-kopf', 'Du'), el('span', 'r-kopf', r.gastName ?? 'Gast'));
-    // Aus dem Topf zählt das Gewicht der Portion, die Zutaten sind darin nicht mehr zu trennen
-    const zeilen = teller && box ? [{ name: 'Portion', ich: r.gegart, gast: box.portionGast }] : r.zutaten;
+    const zeilen = nurBox ? [{ name: 'Portion', kochen: r.gegart, gast: box.portionGast }] : r.zutaten;
     for (const x of zeilen) {
-      const a = rundeG(teller ? x.ich : x.kochen);
-      const b = mitGast ? rundeG(x.gast ?? 0) : 0;
+      const a = rundeG(x.kochen), b = mitGast ? rundeG(x.gast ?? 0) : 0;
       if (a <= 0 && b <= 0) continue;
       tab.append(el('span', null, x.name), el('span', 'r-zahl', gramm(a)));
       if (mitGast) tab.append(el('span', 'r-zahl', gramm(b)));
     }
-    const teile = nurBox ? [tab] : [seg, tab];
-    if (r.gewuerze.length && !teller) teile.push(el('p', 'r-gewuerz', `${r.gewuerze.map(gewuerzName).join(', ')}`));
+    const teile = [el('span', 'r-label', nurBox ? 'Portion' : 'Zutaten'), tab];
+    if (r.gewuerze.length && !nurBox) teile.push(el('p', 'r-gewuerz', `${r.gewuerze.map(gewuerzName).join(', ')}`));
+    if (!nurBox && r.status === 'gewaehlt' && !box && r.zutaten.some((x) => x.max > x.min && x.rolle !== 'wuerze')) teile.push(aufKnopf);
     return teile;
   };
 
@@ -270,7 +289,7 @@ export function oeffneRezept(z, platzId, tag = z.datum) {
     setze(paare, paarTeile(r));
     setze(vorne, vorneTeile(r));
     zeigeGanz(r);
-    zeigeReihen(balkenListe(r));
+    zeigeReihen(balkenListe(r), anpassen && r.gast && r.status === 'gewaehlt' ? balkenKopf : null);
     setze(kochen, r.status === 'offen' ? [] : kochenTeile(r));
     setze(schritte, (r.topfInfo && !r.topfInfo.kochtag ? [] : r.schritte).map((s) => el('li', null, s)));
     if (r.quelle && !herkunft.childElementCount) { const a = el('a', 'knopf zweit r-original', 'Original'); a.href = r.quelle; a.target = '_blank'; a.rel = 'noopener noreferrer'; herkunft.append(a); }
@@ -284,7 +303,7 @@ export function oeffneRezept(z, platzId, tag = z.datum) {
     titel: anfang.titel,
     fuelle: (box) => {
       inhalt = box;
-      box.append(bild, werte, preis, paare, vorne, ganz, balken, kochen, schritte, herkunft, fuss);
+      box.append(bild, werte, preis, paare, vorne, ganz, kochen, balken, schritte, herkunft, fuss);
       zeichne();
     },
     beiZu: () => {

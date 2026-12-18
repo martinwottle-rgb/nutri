@@ -95,3 +95,7 @@
     transition: none;
   }
 }
+
+.l-online { display: flex; flex-direction: column; gap: 8px; }
+.l-online[hidden] { display: none; }
+.l-online-kopf { margin: 12px 0 0; font-size: var(--klein); color: var(--leise); }

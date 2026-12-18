@@ -60,7 +60,7 @@ export function oeffneTeller(z, { titel = '', symbol = 'teller', teile: start = 
         const zeichneChips = () => {
           const bekannt = Object.values(BAUSTEINE).filter((b) => b.gruppe === id), fremd = hier().filter((t) => !bekannt.some((b) => b.name === t.name));
           chips.replaceChildren(...[...fremd, ...bekannt.map((b) => teilVon(b.id))].map((t) => { const b = knopf('a-chip', t.name, () => nimm(t)); b.setAttribute('aria-pressed', String(hier().some((x) => x.name === t.name))); return b; }),
-            (() => { const b = knopf('a-chip t-suche', zeichen('lupe'), () => oeffneSuche(z, { titel: text, art: 'gericht', beiWahl: (t) => nimm({ gruppe: id, name: t.name, ...(t.zutat ? { zutat: t.zutat } : { code: t.code }), gramm: id === 'haupt' || id === 'beilage' ? 150 : 40 }) })); b.setAttribute('aria-label', `${text} suchen`); return b; })());
+            (() => { const b = knopf('a-chip t-suche', zeichen('lupe'), () => oeffneSuche(z, { titel: text, art: 'gericht', beiWahl: (t) => nimm({ gruppe: id, name: t.name, ...(t.zutat ? { zutat: t.zutat } : { code: t.code }), gramm: 100 }) })); b.setAttribute('aria-label', `${text} suchen`); return b; })());
         };
         mengen(); sage(); zeichneChips(); return { g, mengen };
       });

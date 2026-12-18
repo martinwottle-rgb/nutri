@@ -480,14 +480,34 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
     return (gesamtbedarf({ sport: [], ...gast }) * ANTEIL[plaetze.get(platzId).art]) / alle.reduce((a, b) => a + b, 0);
   };
   /** Portion des Gasts: übliche Mischung des Gerichts, auf seinen Bedarf für diese Mahlzeit gebracht. */
-  const gastGramm = (karte, gastId, platzId) => {
+  const gastGramm = (karte, gastId, platzId, faktor = 1) => {
     const v = varianteVon(karte, gastId), f = gastAnteil(gastVon(gastId), platzId) / werteVon(db, vorrat, v).kcal;
     return Object.fromEntries(v.komponenten.map((x) => {
       if (x.rolle === 'wuerze') return [x.zutat, x.standard];
-      return [x.zutat, Math.max(x.min * 0.5, Math.min(x.max * 1.3, Math.round((x.standard * f) / x.schritt) * x.schritt))];
+      const g = Math.max(x.min * 0.5, Math.min(x.max * 1.3, Math.round((x.standard * f) / x.schritt) * x.schritt));
+      return [x.zutat, faktor === 1 || g <= 0 ? g : Math.max(x.schritt, Math.round((g * faktor) / x.schritt) * x.schritt)];
     }));
   };
   const gegart = (x, g) => komponente(db, { code: vorrat.zutaten[x.zutat].code, garart: x.garart, gramm: g }).grammGegart;
+  /** Fertiges Gewicht einer Mischung {zutat: g roh} */
+  const masseVon = (v, m) => v.komponenten.reduce((s, x) => s + gegart(x, m[x.zutat] || 0), 0);
+  /** Von Hand verschobene Gastmenge, gilt nur für dasselbe Gericht */
+  const faktorVon = (p) => (p.gastMenge && p.gastMenge.gericht === p.karte?.gericht ? p.gastMenge.faktor : 1);
+  /** Teller des Gasts in g fertig: {wert, basis (ohne Verschieben), kcal} oder null */
+  const gastTeller = (p, platzId, k) => {
+    const t = p.topf ? topfVon(p.topf, k) : null, karte = t ? { gericht: t.gericht, variante: t.variante, gramm: t.gramm } : p.karte, gastId = t ? t.gast : p.gast;
+    if (!gastId || !karte?.gericht) return null;
+    const v = varianteVon(karte, gastId), basis = masseVon(v, gastGramm(karte, gastId, platzId));
+    const m = t ? t.gastGramm : gastGramm(karte, gastId, platzId, faktorVon(p));
+    return { wert: masseVon(v, m), basis, kcal: werteVon(db, vorrat, v, m).kcal };
+  };
+  /** Gastmenge eines Topfs neu, faktor zur geschätzten Menge. Verändert topf. */
+  const setzeGastTopf = (topf, faktor, platzId) => {
+    if (!topf.gast) return;
+    const karte = { gericht: topf.gericht, variante: topf.variante, gramm: topf.gramm }, v = varianteVon(karte, topf.gast);
+    topf.gastGramm = gastGramm(karte, topf.gast, platzId, faktor); topf.gastFaktor = faktor;
+    topf.schaetz = { ...topf.schaetz, gast: masseVon(v, topf.gastGramm) * topf.portionen };
+  };
 
   /**
    * Zutatenzeilen zum Kochen und Anrichten. Bei Boxen gelten die Mengen des ganzen Topfs.
@@ -496,7 +516,7 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
   const zutaten = (p, platzId, k) => {
     const topf = p.topf ? topfVon(p.topf, k) : null;
     const gastId = topf ? topf.gast : p.gast, gramm = topf ? topf.gramm : p.karte.gramm, n = topf ? topf.portionen : 1;
-    const gast = topf ? topf.gastGramm : gastId ? gastGramm(p.karte, gastId, platzId) : null;
+    const gast = topf ? topf.gastGramm : gastId ? gastGramm(p.karte, gastId, platzId, faktorVon(p)) : null;
     const teil = topf ? p.karte.gegart / (topfIch(topf) / n) : 1;
     return varianteVon(p.karte, gastId).komponenten.map((x) => ({
       zutat: x.zutat, name: zutatName(vorrat, x), rolle: x.rolle, laktosefrei: !!x.laktosefrei, min: Math.min(x.min, gramm[x.zutat] ?? x.min), max: Math.max(x.max, gramm[x.zutat] || 0), schritt: x.schritt, roh: gramm[x.zutat] || 0,
@@ -539,10 +559,10 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
     if (alt && belegt(alt, k.tage).length > n) throw new Error('Es sind schon mehr Portionen verplant');
     if (alt) k.toepfe.splice(k.toepfe.indexOf(alt), 1);
     if (n <= 1) { p.topf = null; p.karte = { gericht: karte.gericht, variante: karte.variante, gramm: { ...karte.gramm } }; return null; }
-    const v = varianteVon(karte, gastId), g = nachId.get(karte.gericht), gast = gastId ? (alt ? alt.gastGramm : gastGramm(karte, gastId, platzId)) : null;
-    const masse = (m) => v.komponenten.reduce((s, x) => s + gegart(x, m[x.zutat]), 0);
+    const v = varianteVon(karte, gastId), g = nachId.get(karte.gericht), gast = gastId ? (alt ? alt.gastGramm : gastGramm(karte, gastId, platzId, faktorVon(p))) : null;
+    const masse = (m) => masseVon(v, m);
     const topf = {
-      id: alt ? alt.id : id, gericht: g.id, variante: v.id, portionen: n, gramm: { ...karte.gramm }, gast: gastId, gastGramm: gast,
+      id: alt ? alt.id : id, gericht: g.id, variante: v.id, portionen: n, gramm: { ...karte.gramm }, gast: gastId, gastGramm: gast, gastFaktor: alt ? alt.gastFaktor ?? 1 : faktorVon(p),
       gekocht: alt ? alt.gekocht : tag.datum, gebucht: alt?.gebucht || null, tage: g.mealprep.tage, einfrieren: g.mealprep.einfrieren, gewogen: null,
       schaetz: { ich: masse(karte.gramm) * n, gast: gast ? masse(gast) * n : 0 }, werte: mal(werteVon(db, vorrat, v, karte.gramm), n),
     };
@@ -572,5 +592,5 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
     return true;
   };
 
-  return { plaetze, gericht: (id) => nachId.get(id), gewuerze: (id, gastId) => passendFuer(id, gastId).gewuerze, stapel, legeVor, schneller, kosten, schlageVor, rechneMengen, uebersicht, luecke, snackDazu, snackWeg, portion, skaliere, zutaten, unterschied, beschreibe, kocheVor, legeBox, saeubere, topfStand, topfGeht, werteSlot, teile, makroDetail, makrosVon, bilanzTag, bilanzWoche, kombinationen, erklaere: (x) => naehrstoffe.erklaere(x), quellen: (l, id) => naehrstoffe.quellen(l, id), reich: (id) => naehrstoffe.reich(id, profil, gerichte) };
+  return { plaetze, gericht: (id) => nachId.get(id), gewuerze: (id, gastId) => passendFuer(id, gastId).gewuerze, stapel, legeVor, schneller, kosten, schlageVor, rechneMengen, uebersicht, luecke, snackDazu, snackWeg, portion, skaliere, zutaten, gastTeller, setzeGastTopf, unterschied, beschreibe, kocheVor, legeBox, saeubere, topfStand, topfGeht, werteSlot, teile, makroDetail, makrosVon, bilanzTag, bilanzWoche, kombinationen, erklaere: (x) => naehrstoffe.erklaere(x), quellen: (l, id) => naehrstoffe.quellen(l, id), reich: (id) => naehrstoffe.reich(id, profil, gerichte) };
 }

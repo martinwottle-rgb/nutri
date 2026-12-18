@@ -27,6 +27,39 @@ function feld(name, modus, wert, beiEingabe) {
 }
 
 /**
+ * Treffer von Open Food Facts unter der eigenen Suche. Kommt nach einer Tipppause, alte Anfragen werden abgebrochen.
+ * beiTipp(produkt) kommt mit dem Produkt aus der Suche.
+ * @returns {{box: HTMLElement, suche: (text: string) => void, stop: () => void}}
+ */
+export function onlineTreffer(z, beiTipp) {
+  const box = baue('div', 'l-online'); box.hidden = true;
+  let uhr = 0, ab = null;
+  const stop = () => { clearTimeout(uhr); ab?.abort(); ab = null; };
+  const suche = (text) => {
+    stop(); box.replaceChildren(); box.hidden = true;
+    const t = text.trim(); if (t.length < 3) return;
+    uhr = setTimeout(async () => {
+      const mein = new AbortController(); ab = mein;
+      const l = await z.sucheOnline(t, mein.signal);
+      if (ab !== mein || !l.length) return;
+      ab = null;
+      box.replaceChildren(baue('p', 'l-online-kopf', 'Produkte'), ...l.map((p) => {
+        const b = baue('button', 'l-zeile'); b.type = 'button';
+        b.append(baue('span', 'l-zeile-name', p.name), baue('span', 'l-zeile-kcal', `${Math.round(p.werte.kcal).toLocaleString('de-DE')} kcal / 100\u00a0g`));
+        b.addEventListener('click', () => beiTipp(p));
+        return b;
+      }));
+      zeig(box, true);
+      box.parentElement?.querySelector(':scope > .l-leer')?.remove();
+    }, 450);
+  };
+  return { box, suche, stop };
+}
+
+/** Produkt aus der Namenssuche prüfen und sichern, dann beiWahl wie beim Scannen. */
+export function oeffneProdukt(z, produkt, { beiWahl }) { oeffneScanner(z, { beiWahl, vorab: produkt }); }
+
+/**
  * Suche nach Zutaten (art 'zutat') oder Gerichten (art 'gericht'). Eine Wahl schließt das Blatt,
  * danach kommt beiWahl(treffer) genau einmal. Abbruch ruft nichts.
  * @param {object} z Zustand aus zustand.js
@@ -56,15 +89,14 @@ export function oeffneSuche(z, { titel, art = 'zutat', start = '', beiWahl }) {
   kamera.addEventListener('click', () => oeffneScanner(z, { beiWahl: wahl }));
 
   const liste = baue('div', 'l-treffer');
+  const online = onlineTreffer(z, (p) => oeffneProdukt(z, p, { beiWahl: wahl }));
   const zeige = (text) => {
     liste.replaceChildren();
     const s = text.trim();
+    online.suche(art === 'zutat' ? s : '');
     if (!s) { liste.append(baueZuletzt('lebensmittel', (t) => { input.value = t; zeige(t); })); return; }
     const treffer = z.suche(s, art);
-    if (treffer.length === 0) {
-      liste.append(baue('p', 'leise l-leer', 'Nichts gefunden'));
-      return;
-    }
+    if (treffer.length === 0) liste.append(baue('p', 'leise l-leer', 'Nichts gefunden'));
     for (const t of treffer) {
       const b = baue('button', 'l-zeile');
       b.type = 'button';
@@ -72,6 +104,7 @@ export function oeffneSuche(z, { titel, art = 'zutat', start = '', beiWahl }) {
       b.addEventListener('click', () => wahl(t));
       liste.append(b);
     }
+    liste.append(online.box);
   };
   input.addEventListener('input', () => {
     clearTimeout(timer);
@@ -80,7 +113,7 @@ export function oeffneSuche(z, { titel, art = 'zutat', start = '', beiWahl }) {
 
   blatt = oeffneBlatt({
     titel,
-    beiZu: () => { offen = false; clearTimeout(timer); },
+    beiZu: () => { offen = false; clearTimeout(timer); online.stop(); },
     fuelle: (inhalt) => {
       const zeile = baue('div', 'l-suchzeile');
       zeile.append(label, kamera);
@@ -95,9 +128,9 @@ export function oeffneSuche(z, { titel, art = 'zutat', start = '', beiWahl }) {
  * Blatt "Scannen": die Kamera liest einen Strichcode, sonst wird die Nummer von Hand eingetragen.
  * Unbekannte Produkte zeigen die Produktansicht im selben Blatt.
  * @param {object} z Zustand aus zustand.js
- * @param {{beiWahl: (treffer: {zutat: string, code: null, name: string, kcal: number}) => void}} p
+ * @param {{beiWahl: (treffer: {zutat: string, code: null, name: string, kcal: number}) => void, vorab?: object}} p vorab: Produkt aus der Namenssuche, dann ohne Kamera
  */
-export function oeffneScanner(z, { beiWahl }) {
+export function oeffneScanner(z, { beiWahl, vorab = null }) {
   let offen = true, fertig = false, strom = null, timer = null, ean = null, blatt = null, inhalt = null;
   const aktiv = () => offen && !fertig;
 
@@ -275,7 +308,7 @@ export function oeffneScanner(z, { beiWahl }) {
   nummer.addEventListener('keydown', (e) => { if (e.key === 'Enter') suche(); });
 
   blatt = oeffneBlatt({
-    titel: 'Scannen',
+    titel: vorab ? 'Produkt' : 'Scannen',
     beiZu: () => {
       offen = false;
       stopKamera();
@@ -283,9 +316,10 @@ export function oeffneScanner(z, { beiWahl }) {
     },
     fuelle: (i) => {
       inhalt = i;
-      inhalt.append(rahmen, fehler, nummerFeld, suchen, lade);
+      if (!vorab) inhalt.append(rahmen, fehler, nummerFeld, suchen, lade);
     },
   });
+  if (vorab) { ean = vorab.ean; zeigeProdukt({ produkt: vorab, fehler: null }); return; }
   document.addEventListener('visibilitychange', beiSicht);
   startKamera();
 }

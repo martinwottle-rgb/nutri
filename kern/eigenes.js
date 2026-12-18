@@ -96,9 +96,31 @@ export function produktAusOff(antwort, ean) {
   const kj = zahl(n['energy-kj_100g']) ?? zahl(n.energy_100g);
   const salz = zahl(n.salt_100g);
   const werte = { kcal: zahl(n['energy-kcal_100g']) ?? (kj === null ? null : Math.round(kj / 4.184)), eiweiss: zahl(n.proteins_100g), fett: zahl(n.fat_100g), kh: zahl(n.carbohydrates_100g), ballaststoffe: zahl(n.fiber_100g), zucker: zahl(n.sugars_100g), fs_ges: zahl(n['saturated-fat_100g']), natrium: salz === null ? null : Math.round(salz * 400) };
-  const titel = [marke && !flach(name).includes(flach(marke)) ? marke : '', name].filter(Boolean).join(' ');
+  const titel = [marke && !flach(name).includes(flach(marke)) && !flach(name).split(/\s+/).includes(flach(marke).split(/\s+/)[0]) ? marke : '', name].filter(Boolean).join(' ');
   const menge = zahl(p.product_quantity), tags = new Set(['ungeprueft', ...(p.allergens_tags || []).flatMap((a) => OFF_TAG[a] || []), ...tagsAusName(titel)]);
   return { ean, name: titel, packung: menge && ['g', 'ml', undefined, ''].includes(p.product_quantity_unit) ? menge : null, werte, tags: [...tags], pruefen: !titel || !stimmig(werte) };
+}
+
+/** Adresse der Namenssuche bei Open Food Facts. Längere Wörter dürfen einen Tippfehler haben. */
+export function suchAdresse(text, n = 20) {
+  const woerter = String(text).toLocaleLowerCase('de-DE').split(/[^\p{L}\p{N}]+/u).filter(Boolean).slice(0, 6);
+  if (!woerter.length) return null;
+  const q = woerter.map((w) => (w.length >= 4 ? `${w}~1` : w)).join(' ');
+  return `https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=${n}&fields=code,${OFF_FELDER}`;
+}
+
+/** Treffer der Namenssuche als Produkte, nur solche mit kcal, jeder Name einmal. */
+export function produkteAusSuche(antwort) {
+  const gross = (t) => (t === t.toLocaleLowerCase('de-DE') ? t.replace(/(^|\s)\p{L}/gu, (b) => b.toLocaleUpperCase('de-DE')) : t);
+  const l = [], namen = new Set();
+  for (const h of antwort?.hits || []) {
+    if (!/^\d{6,14}$/.test(String(h.code || ''))) continue;
+    const marken = (Array.isArray(h.brands) ? h.brands : String(h.brands || '').split(',')).map((b) => gross(String(b).replace(/^[a-z]{2}:/, '').trim())).filter(Boolean);
+    const p = produktAusOff({ product: { ...h, brands: marken.join(',') } }, String(h.code));
+    if (!p || !p.name || p.werte.kcal === null || namen.has(flach(p.name))) continue;
+    namen.add(flach(p.name)); l.push(p);
+  }
+  return l;
 }
 
 /** Passen die Kalorien zu Eiweiß, Fett und Kohlenhydraten? Toleranz für Ballaststoffe, Alkohol und Rundung. */
@@ -114,9 +136,65 @@ export function zutatAusProdukt(p) {
   return { id: `p_${p.ean}`, zutat: { name: p.name, code: `ean:${p.ean}`, markt: 'sonstiges', packung: p.packung || null, tags: p.tags } };
 }
 
-/** Legt Produkte in die Datenbank, damit sie wie BLS-Einträge rechnen. Fehlende Werte zählen als 0. */
+// ---------- Fehlende Werte von Produkten schätzen ----------
+const AMINOS = new Set(['his', 'ile', 'leu', 'lys', 'met', 'cys', 'phe', 'tyr', 'thr', 'trp', 'val']);
+const vorrats = new WeakMap(); // db -> vollständige Einträge mit Merkmalen
+
+/** Anteile der Energie und Dichte: so ähnlich sehen sich zwei Lebensmittel. null ohne kcal. */
+function merkmale(w) {
+  if (!(w.kcal > 0)) return null;
+  const e = (n, f) => (Number.isFinite(w[n]) ? (w[n] * f) / w.kcal : null);
+  return { eiweiss: e('eiweiss', 4), fett: e('fett', 9), kh: e('kh', 4), zucker: e('zucker', 4), ballaststoffe: e('ballaststoffe', 20), dichte: Math.log(w.kcal) };
+}
+const GEWICHT = { eiweiss: 3, fett: 3, kh: 3, zucker: 1.5, ballaststoffe: 1, dichte: 0.4 };
+function abstand(a, b) { let d = 0; for (const [n, g] of Object.entries(GEWICHT)) if (a[n] !== null && b[n] !== null) d += g * (a[n] - b[n]) ** 2; return d; }
+
+/** Vollständige Einträge der Tabelle mit Merkmalen, einmal je Datenbank */
+function vollstaendige(db) {
+  let l = vorrats.get(db); if (l) return l;
+  l = [];
+  for (const x of db.index.values()) {
+    if (x.code.includes(':') || x.werte.some((v) => Number.isNaN(v))) continue;
+    const w = Object.fromEntries(db.namen.map((n, i) => [n, x.werte[i]])), m = merkmale(w);
+    if (m && w.eiweiss > 0) { const t = flach(x.name).split(/[^a-z0-9]+/).filter(Boolean); l.push({ x, w, m, erstes: t[0] || '', woerter: new Set(t) }); }
+  }
+  vorrats.set(db, l); return l;
+}
+
+/**
+ * Ähnlichstes vollständiges Lebensmittel der Tabelle zu den Werten eines Produkts: nach Verteilung der Energie, Zucker, Ballaststoffen und Dichte, gleiche Wörter im Namen helfen etwas.
+ * @returns {{code, name, werte: object}|null}
+ */
+export function aehnlichstes(db, werte, name = '') {
+  const m = merkmale(werte); if (!m) return null;
+  const woerter = flach(name).split(/[^a-z0-9]+/).filter((t) => t.length >= 4);
+  let best = null, bestD = Infinity;
+  for (const c of vollstaendige(db)) {
+    // Steckt das erste Wort des Lebensmittels in einem Wort des Produkts, zählt das viel („Haferdrink“ → Hafer), ein gleiches Wort sonst wenig
+    const name = woerter.reduce((s, t) => s + (c.erstes.length >= 4 && t.includes(c.erstes) ? 0.12 : c.woerter.has(t) ? 0.04 : 0), 0);
+    const d = abstand(m, c.m) - Math.min(0.2, name);
+    if (d < bestD) { bestD = d; best = c; }
+  }
+  return best ? { code: best.x.code, name: best.x.name, werte: best.w } : null;
+}
+
+/** Werte je 100 g mit geschätzten Lücken: Aminosäuren nach Eiweiß, alles andere nach kcal des ähnlichsten Lebensmittels. Angegebenes bleibt. */
+export function schaetzeLuecken(db, werte, name = '') {
+  const r = aehnlichstes(db, werte, name); if (!r) return { werte: { ...werte }, quelle: null };
+  const fk = werte.kcal / r.werte.kcal, fe = Number.isFinite(werte.eiweiss) && r.werte.eiweiss > 0 ? werte.eiweiss / r.werte.eiweiss : fk, aus = { ...werte };
+  for (const n of db.namen) {
+    if (typeof werte[n] === 'number' && Number.isFinite(werte[n])) continue;
+    aus[n] = n === 'wasser' ? r.werte[n] : r.werte[n] * (AMINOS.has(n) ? fe : fk);
+  }
+  return { werte: aus, quelle: r.name };
+}
+
+/** Legt Produkte in die Datenbank, damit sie wie BLS-Einträge rechnen. Fehlende Werte kommen geschätzt vom ähnlichsten Lebensmittel, sonst zählen sie als 0. */
 export function ergaenzeDb(db, produkte) {
-  for (const p of produkte) db.index.set(`ean:${p.ean}`, { code: `ean:${p.ean}`, name: p.name, werte: Float64Array.from(db.namen, (n) => (typeof p.werte[n] === 'number' ? p.werte[n] : NaN)), zusatz: {} });
+  for (const p of produkte) {
+    const { werte, quelle } = schaetzeLuecken(db, p.werte, p.name);
+    db.index.set(`ean:${p.ean}`, { code: `ean:${p.ean}`, name: p.name, werte: Float64Array.from(db.namen, (n) => (typeof werte[n] === 'number' ? werte[n] : NaN)), zusatz: quelle ? { geschaetzt: quelle } : {} });
+  }
   return db;
 }
 

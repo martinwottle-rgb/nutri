@@ -2,7 +2,7 @@
 // Die Oberfläche liest über die Sichten, ändert nur über die Aktionen und zeichnet neu, wenn beiAenderung ruft.
 import { baueDb } from '../kern/naehrwerte.js';
 import { schritte, titel, werteVon, varianten } from '../kern/gerichte.js';
-import { alsEntwurf, AUSWAERTS, baueGericht, ergaenzeDb, OFF_FELDER, istLink, produktAusOff, stimmig, suche, zutatAusBls, zutatAusProdukt } from '../kern/eigenes.js';
+import { alsEntwurf, AUSWAERTS, baueGericht, ergaenzeDb, OFF_FELDER, istLink, produktAusOff, produkteAusSuche, stimmig, suchAdresse, suche, zutatAusBls, zutatAusProdukt } from '../kern/eigenes.js';
 import { ablauf, bedarf, buche, fehlt, haltbar, MAERKTE, mengenVon, nameVon, reste, schluessel, zutatVon } from '../kern/einkauf.js';
 import { AMINO, baueNaehrstoffe } from '../kern/naehrstoffe.js';
 import { baueLernen } from '../kern/lernen.js';
@@ -246,7 +246,7 @@ export async function ladeZustand(profil) {
       const da = new Set([...info.vorhanden]);
       return {
         ...info, portion: t ? null : Math.round(planer.portion(p.karte, p.gast)), kosten: profil.budget ? planer.kosten(p, k(d)) : null, kombinationen: planer.kombinationen(p, k(d)).map((x) => ({ ...x, mehr: planer.erklaere(x) })), platz: id, status: p.status, gast: gastId, gastName: gastId ? (s.mitesser.find((m) => m.id === gastId)?.name ?? 'Gast') : null, hand: p.hand || {}, varianteId: p.karte.variante,
-        zutaten: planer.zutaten(p, id, k(d)), gewuerze: planer.gewuerze(p.karte.gericht, gastId), schritte: schritte(planer.gericht(p.karte.gericht), da), quelle: planer.gericht(p.karte.gericht).quelle || null,
+        gastTeller: planer.gastTeller(p, id, k(d)), zutaten: planer.zutaten(p, id, k(d)), gewuerze: planer.gewuerze(p.karte.gericht, gastId), schritte: schritte(planer.gericht(p.karte.gericht), da), quelle: planer.gericht(p.karte.gericht).quelle || null,
         vorkochen: info.mealprep.tage > 0, topfInfo: t ? { ...planer.topfStand(t, s.tage), id: t.id, portionen: t.portionen, gekocht: t.gekocht, gewogen: t.gewogen, geschaetzt: Math.round(t.schaetz.ich + t.schaetz.gast), kochtag: t.gekocht === d, mindestens: Object.values(s.tage).flatMap((x) => x.plaetze).filter((x) => x.topf === t.id && x.status !== 'offen').length } : null,
       };
     },
@@ -322,9 +322,16 @@ export async function ladeZustand(profil) {
       if (!basis || basis.hand !== p.hand) basis = { gramm: { ...p.karte.gramm }, portion: planer.portion(p.karte, p.gast) };
       p.hand = basis.hand = { ...Object.fromEntries(Object.keys(basis.gramm).map((x) => [x, 0])), ...planer.skaliere(p.karte, p.gast, basis.gramm, prozent / basis.portion) }; rechne(); melde('portion');
     },
+    /** Teller des Gasts in g fertig. Gilt für dieses Gericht, beim Topf für den ganzen Topf. */
+    setzeGast(id, gramm) {
+      rueck = null; const p = platz(id), info = planer.gastTeller(p, id, k()); if (!info || !(info.basis > 0)) return;
+      const faktor = Math.min(3, Math.max(0.3, gramm / info.basis)), t = p.topf ? s.toepfe.find((x) => x.id === p.topf) : null;
+      if (t) planer.setzeGastTopf(t, faktor, id); else p.gastMenge = { gericht: p.karte.gericht, faktor };
+      rechne(); melde('menge');
+    },
     /** Mitesser setzen oder mit null entfernen. Passt das Gericht nicht für beide, wird der Platz wieder offen. @returns {boolean} true, wenn das Gericht bleibt */
     mitkochen(id, gastId) {
-      rueck = null; const p = platz(id); p.gast = gastId; merke('mitkochen', { platz: id, an: !!gastId }); planer.saeubere(tag(), k());
+      rueck = null; const p = platz(id); p.gast = gastId; delete p.gastMenge; merke('mitkochen', { platz: id, an: !!gastId }); planer.saeubere(tag(), k());
       const bleibt = !!platz(id).karte; rechne(); if (!bleibt) platzId = id; melde('rezept'); return bleibt;
     },
     /** Für n Portionen kochen, heute eingeschlossen. n = 1 löst den Topf auf. */
@@ -504,6 +511,17 @@ export async function ladeZustand(profil) {
         if (!a.ok) return { produkt: null, bekannt: false, fehler: 'netz' };
         const p = produktAusOff(await a.json(), ean); return { produkt: p, bekannt: false, fehler: p ? null : 'unbekannt' };
       } catch { return { produkt: null, bekannt: false, fehler: 'netz' }; } finally { clearTimeout(uhr2); }
+    },
+    /**
+     * Produkte bei Open Food Facts nach Namen, ohne schon gespeicherte. Nur der Suchtext geht ins Netz. Ohne Netz leer.
+     * @returns {Promise<object[]>} Produkte wie bei produkt()
+     */
+    async sucheOnline(text, signal) {
+      const url = suchAdresse(text); if (!url || String(text).trim().length < 3) return [];
+      try {
+        const a = await fetch(url, { signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+        return a.ok ? produkteAusSuche(await a.json()).filter((p) => !s.eigene.produkte[p.ean]).slice(0, 8) : [];
+      } catch { return []; }
     },
     stimmig,
     /** Speichert ein geprüftes Produkt {ean, name, packung, werte, tags}. @returns {string} Zutat-Id */
