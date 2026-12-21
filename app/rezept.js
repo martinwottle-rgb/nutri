@@ -9,6 +9,7 @@ import { umbau, zeig } from './wachsen.js';
 import { oeffneBlatt } from './blatt.js';
 import { oeffneMitesser } from './mitesser.js';
 import { gewuerzName } from '../kern/gerichte.js';
+import { mitStueck, stueckRegler } from '../kern/stueck.js';
 
 const GAST = '\u0000gast';
 const WERTE = [['kcal', 'kcal', ''], ['eiweiss', 'Eiweiß', ' g'], ['fett', 'Fett', ' g'], ['kh', 'KH', ' g']];
@@ -213,13 +214,16 @@ export function oeffneRezept(z, platzId, tag = z.datum) {
 
   const zeile = (x) => {
     const e = el('div', 'r-zeile');
-    e.append(el('span', null, x.name), el('span', 'r-zahl', gramm(x.roh)));
+    e.append(el('span', null, x.name), el('span', 'r-zahl', mitStueck(z.zutat(x.zutat), x.roh)));
     return e;
   };
-  const balkenZeile = (x) => dickerBalken({
-    name: x.name, wert: x.roh, min: x.min, max: x.max, schritt: x.schritt, einheit: 'g', format: gramm,
-    beiAenderung: (v) => sendeMenge(x.zutat, v),
-  });
+  const balkenZeile = (x) => {
+    const st = stueckRegler(z.zutat(x.zutat), { wert: x.roh, min: x.min, max: x.max });
+    return dickerBalken({
+      name: x.name, wert: x.roh, min: x.min, max: x.max, schritt: x.schritt, einheit: 'g', format: (v) => mitStueck(z.zutat(x.zutat), v), ...(st || {}),
+      beiAenderung: (v) => sendeMenge(x.zutat, v),
+    });
+  };
   const balkenListe = (r) => {
     if (r.status === 'offen') return r.zutaten.filter((x) => x.roh > 0).map((x) => ({ zutat: x.zutat, baue: () => zeile(x) }));
     if (r.topfInfo || r.status === 'gegessen' || !anpassen) return [];
@@ -261,7 +265,7 @@ export function oeffneRezept(z, platzId, tag = z.datum) {
     for (const x of zeilen) {
       const a = rundeG(x.kochen), b = mitGast ? rundeG(x.gast ?? 0) : 0;
       if (a <= 0 && b <= 0) continue;
-      tab.append(el('span', null, x.name), el('span', 'r-zahl', gramm(a)));
+      tab.append(el('span', null, x.name), el('span', 'r-zahl', x.zutat ? mitStueck(z.zutat(x.zutat), a) : gramm(a)));
       if (mitGast) tab.append(el('span', 'r-zahl', gramm(b)));
     }
     const teile = [el('span', 'r-label', nurBox ? 'Portion' : 'Zutaten'), tab];

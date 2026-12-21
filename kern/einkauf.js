@@ -24,11 +24,12 @@ const menge = (g, id) => { const [k, gr] = FLUESSIG.has(id) ? ['ml', 'l'] : ['g'
 
 /** Kaufmenge für einen Fehlbetrag: auf Packungen gerundet. @returns {{gramm: number, text: string}} */
 export function packe(id, z, fehlt) {
+  if (!z.packung && z.stueck) { const n = Math.max(1, Math.ceil(fehlt / z.stueck - 0.05)); return { gramm: n * z.stueck, text: `${n} Stück` }; }
   if (!z.packung) { const g = Math.ceil(fehlt / 10) * 10; return { gramm: g, text: menge(g, id) }; }
   // Ein paar Gramm Überhang lohnen keine zweite Packung
   const n = Math.max(1, Math.ceil(fehlt / z.packung - 0.05)), gramm = n * z.packung;
   if (id === 'ei') return { gramm, text: `${n * 10} Stück` };
-  if (STUECK.has(id)) return { gramm, text: `${n} Stück` };
+  if (STUECK.has(id) || (z.stueck && z.packung === z.stueck)) return { gramm, text: `${n} Stück` };
   if (BUND.has(id)) return { gramm, text: `${n} Bund` };
   return { gramm, text: n > 1 ? `${n} × ${menge(z.packung, id)}` : menge(z.packung, id) };
 }

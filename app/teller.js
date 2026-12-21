@@ -5,6 +5,7 @@ import { dickerBalken, schalter } from './bauteile.js';
 import { zeig } from './wachsen.js';
 import { oeffneBlatt } from './blatt.js';
 import { oeffneSuche } from './lebensmittel.js';
+import { mitStueck, startGramm, stueckRegler } from '../kern/stueck.js';
 import { BAUSTEINE, frage, GRUPPEN, liesAntwort, nameAus, teileAus, teilVon } from '../kern/teller.js';
 
 const WERTE = [['kcal', 'kcal', ''], ['eiweiss', 'Eiweiß', ' g'], ['fett', 'Fett', ' g'], ['kh', 'KH', ' g']];
@@ -45,7 +46,7 @@ export function oeffneTeller(z, { titel = '', symbol = 'teller', teile: start = 
         const g = el('section', 't-gruppe'), gewaehlt = el('span', 't-wahl'), kopf = knopf('t-kopf', undefined, () => { const an = innen.hidden; kopf.setAttribute('aria-expanded', String(an)); zeig(innen, an); }), innen = el('div', 't-innen'), chips = el('div', 'a-chips'), balken = el('div', 't-mengen');
         kopf.append(el('span', null, text), gewaehlt, zeichen('klapp')); innen.hidden = !(i === 0 && !start.length); kopf.setAttribute('aria-expanded', String(!innen.hidden)); innen.append(balken, chips); g.append(kopf, innen);
         const hier = () => teile.filter((t) => t.gruppe === id);
-        const mengen = () => balken.replaceChildren(...hier().map((t) => dickerBalken({ name: t.name, wert: runde(t.gramm * f), min: 5, max: Math.max(id === 'sosse' || id === 'extra' ? 200 : 500, Math.ceil((t.gramm * f) / 50) * 50), schritt: 5, einheit: 'g', beiAenderung: (v) => { t.gramm = v / f; rechne(); } })));
+        const mengen = () => balken.replaceChildren(...hier().map((t) => { const wert = runde(t.gramm * f), max = Math.max(id === 'sosse' || id === 'extra' ? 200 : 500, Math.ceil((t.gramm * f) / 50) * 50), info = z.stueckInfo(t), st = stueckRegler(info, { wert, min: 5, max }); if (st) t.gramm = st.wert / f; return dickerBalken({ name: t.name, wert, min: 5, max, schritt: 5, einheit: 'g', format: (v) => mitStueck(info, v), ...(st || {}), beiAenderung: (v) => { t.gramm = v / f; rechne(); } }); }));
         const sage = () => { gewaehlt.textContent = hier().map((t) => t.name).join(', '); balken.hidden = !hier().length; };
         const nimm = (t) => {
           const da = teile.findIndex((x) => x.gruppe === id && x.name === t.name);
@@ -60,7 +61,7 @@ export function oeffneTeller(z, { titel = '', symbol = 'teller', teile: start = 
         const zeichneChips = () => {
           const bekannt = Object.values(BAUSTEINE).filter((b) => b.gruppe === id), fremd = hier().filter((t) => !bekannt.some((b) => b.name === t.name));
           chips.replaceChildren(...[...fremd, ...bekannt.map((b) => teilVon(b.id))].map((t) => { const b = knopf('a-chip', t.name, () => nimm(t)); b.setAttribute('aria-pressed', String(hier().some((x) => x.name === t.name))); return b; }),
-            (() => { const b = knopf('a-chip t-suche', zeichen('lupe'), () => oeffneSuche(z, { titel: text, art: 'gericht', beiWahl: (t) => nimm({ gruppe: id, name: t.name, ...(t.zutat ? { zutat: t.zutat } : { code: t.code }), gramm: 100 }) })); b.setAttribute('aria-label', `${text} suchen`); return b; })());
+            (() => { const b = knopf('a-chip t-suche', zeichen('lupe'), () => oeffneSuche(z, { titel: text, art: 'gericht', beiWahl: (t) => nimm({ gruppe: id, name: t.name, ...(t.zutat ? { zutat: t.zutat } : { code: t.code }), gramm: startGramm(z.stueckInfo(t)) }) })); b.setAttribute('aria-label', `${text} suchen`); return b; })());
         };
         mengen(); sage(); zeichneChips(); return { g, mengen };
       });

@@ -139,7 +139,8 @@
     "vollkorn",
     "sauerteig"
    ],
-   "stueck": 50
+   "stueck": 50,
+   "ganz": true
   },
   "brot_misch": {
    "name": "Weizenmischbrot",
@@ -149,7 +150,8 @@
    "tags": [
     "gluten"
    ],
-   "stueck": 45
+   "stueck": 45,
+   "ganz": true
   },
   "brot_eiweiss": {
    "name": "Eiweißbrot",
@@ -165,7 +167,8 @@
     "sesam",
     "nuesse"
    ],
-   "stueck": 45
+   "stueck": 45,
+   "ganz": true
   },
   "broetchen": {
    "name": "Brötchen",
@@ -175,7 +178,8 @@
    "tags": [
     "gluten"
    ],
-   "stueck": 60
+   "stueck": 60,
+   "ganz": true
   },
   "tortilla": {
    "name": "Weizentortilla",
@@ -185,7 +189,8 @@
    "tags": [
     "gluten"
    ],
-   "stueck": 60
+   "stueck": 60,
+   "ganz": true
   },
   "knaeckebrot": {
    "name": "Vollkornknäckebrot",
@@ -196,7 +201,8 @@
     "gluten",
     "vollkorn"
    ],
-   "stueck": 10
+   "stueck": 10,
+   "ganz": true
   },
   "reiswaffel": {
    "name": "Reiswaffeln",
@@ -204,7 +210,8 @@
    "markt": "trocken",
    "packung": 100,
    "tags": [],
-   "stueck": 8
+   "stueck": 8,
+   "ganz": true
   },
   "haehnchen": {
    "name": "Hähnchenbrust",
@@ -214,7 +221,8 @@
    "tags": [
     "fleisch",
     "gefluegel"
-   ]
+   ],
+   "stueck": 150
   },
   "pute": {
    "name": "Putenbrust",
@@ -255,7 +263,8 @@
    "tags": [
     "fleisch",
     "rind"
-   ]
+   ],
+   "stueck": 200
   },
   "rindergulasch": {
    "name": "Rindergulasch",
@@ -316,7 +325,8 @@
    "packung": 400,
    "tags": [
     "fisch"
-   ]
+   ],
+   "stueck": 125
   },
   "kabeljau": {
    "name": "Kabeljaufilet",
@@ -325,7 +335,8 @@
    "packung": 400,
    "tags": [
     "fisch"
-   ]
+   ],
+   "stueck": 125
   },
   "forelle": {
    "name": "Forellenfilet",
@@ -334,7 +345,8 @@
    "packung": 250,
    "tags": [
     "fisch"
-   ]
+   ],
+   "stueck": 125
   },
   "raeucherlachs": {
    "name": "Räucherlachs",
@@ -372,7 +384,8 @@
    "tags": [
     "ei"
    ],
-   "stueck": 55
+   "stueck": 55,
+   "ganz": true
   },
   "milch": {
    "name": "Milch 1,5 %",
@@ -711,14 +724,16 @@
    "code": "G312100",
    "markt": "gemuese",
    "packung": 500,
-   "tags": []
+   "tags": [],
+   "stueck": 500
   },
   "blumenkohl": {
    "name": "Blumenkohl",
    "code": "G311100",
    "markt": "gemuese",
    "packung": 800,
-   "tags": []
+   "tags": [],
+   "stueck": 800
   },
   "karotte": {
    "name": "Karotten",
@@ -811,7 +826,8 @@
    "code": "G107100",
    "markt": "gemuese",
    "packung": 250,
-   "tags": []
+   "tags": [],
+   "stueck": 250
   },
   "feldsalat": {
    "name": "Feldsalat",
@@ -872,14 +888,16 @@
    "packung": 250,
    "tags": [
     "pilze"
-   ]
+   ],
+   "stueck": 20
   },
   "kuerbis": {
    "name": "Hokkaidokürbis",
    "code": "G581000",
    "markt": "gemuese",
    "packung": 1000,
-   "tags": []
+   "tags": [],
+   "stueck": 1000
   },
   "suesskartoffel": {
    "name": "Süßkartoffeln",
@@ -909,7 +927,8 @@
    "code": "G342100",
    "markt": "gemuese",
    "packung": 1000,
-   "tags": []
+   "tags": [],
+   "stueck": 1000
   },
   "rote_bete": {
    "name": "Rote Bete (gegart)",
@@ -927,7 +946,8 @@
    "packung": 600,
    "tags": [
     "sellerie"
-   ]
+   ],
+   "stueck": 600
   },
   "gruene_bohnen": {
    "name": "Grüne Bohnen",
@@ -950,7 +970,8 @@
    "code": "G324100",
    "markt": "gemuese",
    "packung": 250,
-   "tags": []
+   "tags": [],
+   "stueck": 150
   },
   "avocado": {
    "name": "Avocado",
@@ -1032,7 +1053,8 @@
    "code": "F301100",
    "markt": "obst",
    "packung": 500,
-   "tags": []
+   "tags": [],
+   "stueck": 15
   },
   "orange": {
    "name": "Orange",
@@ -1078,7 +1100,8 @@
    "markt": "trocken",
    "packung": 200,
    "tags": [],
-   "stueck": 8
+   "stueck": 8,
+   "ganz": true
   },
   "walnuesse": {
    "name": "Walnüsse",
@@ -1327,7 +1350,8 @@
     "schwein",
     "rind"
    ],
-   "stueck": 50
+   "stueck": 50,
+   "ganz": true
   },
   "speck": {
    "name": "Bacon",
@@ -1381,7 +1405,8 @@
    "tags": [
     "ei"
    ],
-   "stueck": 20
+   "stueck": 20,
+   "ganz": true
   },
   "paniermehl": {
    "name": "Panko-Paniermehl",
@@ -1406,7 +1431,8 @@
    "code": "G691100",
    "markt": "gemuese",
    "packung": 150,
-   "tags": []
+   "tags": [],
+   "stueck": 15
   },
   "spargel": {
    "name": "Grüner Spargel",
@@ -1528,7 +1554,9 @@
     "rind",
     "spinat",
     "zwiebeln"
-   ]
+   ],
+   "stueck": 50,
+   "ganz": true
   },
   "blaetterteig": {
    "name": "Blätterteig",
@@ -1556,7 +1584,8 @@
    "tags": [
     "gluten"
    ],
-   "stueck": 80
+   "stueck": 80,
+   "ganz": true
   },
   "croissant": {
    "name": "Croissant",
@@ -1569,7 +1598,8 @@
     "milch",
     "laktose"
    ],
-   "stueck": 60
+   "stueck": 60,
+   "ganz": true
   },
   "toast": {
    "name": "Toastbrot",
@@ -1581,7 +1611,8 @@
     "milch",
     "laktose"
    ],
-   "stueck": 25
+   "stueck": 25,
+   "ganz": true
   },
   "fladenbrot": {
    "name": "Fladenbrot",
@@ -1591,7 +1622,8 @@
    "tags": [
     "gluten",
     "sesam"
-   ]
+   ],
+   "stueck": 400
   },
   "baguette": {
    "name": "Baguette",
@@ -1600,7 +1632,8 @@
    "packung": 250,
    "tags": [
     "gluten"
-   ]
+   ],
+   "stueck": 250
   },
   "bagel": {
    "name": "Bagel",
@@ -1611,7 +1644,8 @@
     "gluten",
     "sesam"
    ],
-   "stueck": 85
+   "stueck": 85,
+   "ganz": true
   },
   "milchreis": {
    "name": "Milchreis",
@@ -1640,7 +1674,8 @@
     "milch",
     "laktose"
    ],
-   "stueck": 75
+   "stueck": 75,
+   "ganz": true
   },
   "kloesse": {
    "name": "Kartoffelklöße",
@@ -1648,7 +1683,8 @@
    "markt": "kuehl",
    "packung": 750,
    "tags": [],
-   "stueck": 75
+   "stueck": 75,
+   "ganz": true
   },
   "pommes": {
    "name": "Pommes frites",
@@ -1674,7 +1710,9 @@
    "packung": 500,
    "tags": [
     "gluten"
-   ]
+   ],
+   "stueck": 20,
+   "ganz": true
   },
   "mienudeln": {
    "name": "Mie-Nudeln",
@@ -1708,7 +1746,8 @@
    "markt": "trocken",
    "packung": 200,
    "tags": [],
-   "stueck": 10
+   "stueck": 10,
+   "ganz": true
   },
   "polenta": {
    "name": "Polenta",
@@ -1725,7 +1764,8 @@
    "tags": [
     "fleisch",
     "schwein"
-   ]
+   ],
+   "stueck": 150
   },
   "schweinebraten": {
    "name": "Schweinebraten",
@@ -1745,7 +1785,8 @@
    "tags": [
     "fleisch",
     "rind"
-   ]
+   ],
+   "stueck": 120
   },
   "rinderroulade": {
    "name": "Rinderroulade",
@@ -1755,7 +1796,8 @@
    "tags": [
     "fleisch",
     "rind"
-   ]
+   ],
+   "stueck": 180
   },
   "rinderbrust": {
    "name": "Rinderbrust",
@@ -1775,7 +1817,8 @@
    "tags": [
     "fleisch",
     "gefluegel"
-   ]
+   ],
+   "stueck": 250
   },
   "entenbrust": {
    "name": "Entenbrust",
@@ -1785,7 +1828,8 @@
    "tags": [
     "fleisch",
     "gefluegel"
-   ]
+   ],
+   "stueck": 300
   },
   "lamm": {
    "name": "Lammfleisch",
@@ -1817,7 +1861,8 @@
     "schwein",
     "rind"
    ],
-   "stueck": 65
+   "stueck": 65,
+   "ganz": true
   },
   "bratwurst": {
    "name": "Bratwurst",
@@ -1828,7 +1873,8 @@
     "fleisch",
     "schwein"
    ],
-   "stueck": 100
+   "stueck": 100,
+   "ganz": true
   },
   "kasseler": {
    "name": "Kasseler",
@@ -1879,7 +1925,8 @@
    "packung": 250,
    "tags": [
     "fisch"
-   ]
+   ],
+   "stueck": 150
   },
   "muscheln": {
    "name": "Miesmuscheln",
@@ -1981,7 +2028,8 @@
    "code": "G430100",
    "markt": "gemuese",
    "packung": 300,
-   "tags": []
+   "tags": [],
+   "stueck": 250
   },
   "okra": {
    "name": "Okra",
@@ -2027,7 +2075,8 @@
    "tags": [
     "milch",
     "laktose"
-   ]
+   ],
+   "stueck": 250
   },
   "paneer": {
    "name": "Paneer",
@@ -2070,6 +2119,7 @@
     "milch",
     "laktose"
    ],
+   "stueck": 250,
    "laktosefrei": true
   },
   "butterschmalz": {
@@ -2107,7 +2157,8 @@
    "code": "F501100",
    "markt": "obst",
    "packung": 500,
-   "tags": []
+   "tags": [],
+   "stueck": 900
   },
   "mango": {
    "name": "Mango",
@@ -2190,7 +2241,8 @@
    "markt": "trocken",
    "packung": 25,
    "tags": [],
-   "stueck": 3
+   "stueck": 3,
+   "ganz": true
   },
   "ketchup": {
    "name": "Tomatenketchup",

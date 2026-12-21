@@ -4,6 +4,7 @@ import { bildFeld, foto, teller } from './fotos.js';
 import { baueFilter, filterAn } from './alltag.js';
 import { oeffneTeller } from './teller.js';
 import { auswahl } from './bauteile.js';
+import { bruch, stueckZahl } from '../kern/stueck.js';
 import { feder, gummi, tempoMesser, legeAb } from './bewegung.js';
 import { umbau, zeig } from './wachsen.js';
 import { wischbar } from './wisch.js';
@@ -58,8 +59,8 @@ function aenderungen(k) {
   const teile = [];
   if (k.variante) teile.push(k.variante);
   for (const a of k.anders || []) {
-    const g = Math.round(a.gramm);
-    if (g) teile.push(`${g > 0 ? '+' : MINUS}${zahl(Math.abs(g))}${NBSP}g ${a.name}`);
+    const g = Math.round(a.gramm), n = stueckZahl(a, Math.abs(g));
+    if (g) teile.push(`${g > 0 ? '+' : MINUS}${n === null ? `${zahl(Math.abs(g))}${NBSP}g` : `${bruch(n)}${NBSP}Stück`} ${a.name}`);
   }
   return teile.join(', ');
 }

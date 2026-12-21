@@ -25,9 +25,9 @@ export const VORLAGEN = [
 
 /** Kleines für zwischendurch, gleiche Form wie AUSWAERTS */
 export const KLEINES = [
-  ['Brezel', 'brezel', 'B723000', 60, 85, 110], ['Butterbrezel', 'brezel', 'X061410', 70, 95, 120], ['Belegtes Brötchen', 'baguette', 'X060060', 100, 150, 200], ['Leberkäsbrötchen', 'baguette', 'X041910', 120, 160, 220], ['Croissant', 'croissant', 'D771600', 45, 65, 100], ['Apfel', 'apfel', 'F110100', 120, 160, 220], ['Banane', 'banane', 'F503100', 90, 120, 150],
-  ['Joghurt mit Frucht', 'joghurt', 'M241300', 125, 150, 250], ['Skyr', 'joghurt', 'M710100', 150, 200, 400], ['Müsliriegel', 'riegel', 'S830000', 25, 40, 60], ['Studentenfutter', 'nuesse', 'H810000', 25, 40, 80], ['Gekochtes Ei', 'ei', 'E111132', 50, 60, 120], ['Beilagensalat', 'salat', 'X201400', 100, 150, 250],
-].map(([name, symbol, code, klein, mittel, gross]) => ({ name, symbol, code, portionen: [klein, mittel, gross] }));
+  ['Brezel', 'brezel', 'B723000', 60, 85, 110, 85, true], ['Butterbrezel', 'brezel', 'X061410', 70, 95, 120, 95, true], ['Belegtes Brötchen', 'baguette', 'X060060', 100, 150, 200], ['Leberkäsbrötchen', 'baguette', 'X041910', 120, 160, 220], ['Croissant', 'croissant', 'D771600', 45, 65, 100, 65, true], ['Apfel', 'apfel', 'F110100', 120, 160, 220, 160], ['Banane', 'banane', 'F503100', 90, 120, 150, 120],
+  ['Joghurt mit Frucht', 'joghurt', 'M241300', 125, 150, 250], ['Skyr', 'joghurt', 'M710100', 150, 200, 400], ['Müsliriegel', 'riegel', 'S830000', 25, 40, 60], ['Studentenfutter', 'nuesse', 'H810000', 25, 40, 80], ['Gekochtes Ei', 'ei', 'E111132', 50, 60, 120, 60, true], ['Beilagensalat', 'salat', 'X201400', 100, 150, 250],
+].map(([name, symbol, code, klein, mittel, gross, stueck, ganz]) => ({ name, symbol, code, portionen: [klein, mittel, gross], ...(stueck ? { stueck, ganz: !!ganz } : {}) }));
 
 /** Baustein als Teil eines Tellers: {gruppe, name, code, gramm} */
 export function teilVon(id) { const b = BAUSTEINE[id]; return { gruppe: b.gruppe, name: b.name, code: b.code, gramm: b.gramm }; }

@@ -524,13 +524,13 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
     })).filter((z) => z.kochen > 0 || z.max > 0);
   };
 
-  /** Auffällige Änderungen gegenüber der üblichen Portion, höchstens zwei: [{zutat, name, gramm: +40}]. */
+  /** Auffällige Änderungen gegenüber der üblichen Portion, höchstens zwei: [{zutat, name, stueck, ganz, gramm: +40}]. */
   const unterschied = (karte, gastId) => {
     if (!karte.gramm) return [];
     return varianteVon(karte, gastId).komponenten
       .filter((x) => !['wuerze', 'fett', 'topping'].includes(x.rolle) && x.standard > 0)
-      .map((x) => ({ zutat: x.zutat, name: zutatName(vorrat, x), gramm: karte.gramm[x.zutat] - x.standard, anteil: Math.abs(karte.gramm[x.zutat] / x.standard - 1) }))
-      .filter((x) => x.anteil >= 0.2).sort((a, b) => b.anteil - a.anteil).slice(0, 2).map(({ zutat, name, gramm }) => ({ zutat, name, gramm }));
+      .map((x) => ({ zutat: x.zutat, name: zutatName(vorrat, x), stueck: vorrat.zutaten[x.zutat]?.stueck ?? null, ganz: !!vorrat.zutaten[x.zutat]?.ganz, gramm: karte.gramm[x.zutat] - x.standard, anteil: Math.abs(karte.gramm[x.zutat] / x.standard - 1) }))
+      .filter((x) => x.anteil >= 0.2).sort((a, b) => b.anteil - a.anteil).slice(0, 2).map(({ zutat, name, stueck, ganz, gramm }) => ({ zutat, name, stueck, ganz, gramm }));
   };
 
   /** Anteil der üblichen Portion in Prozent, nach Kalorien */

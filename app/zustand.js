@@ -497,7 +497,9 @@ export async function ladeZustand(profil) {
     suche: (text, art = 'zutat', n = 30) => suche(q.db, vorrat, text, { art, n }),
     /** Macht aus einem Suchtreffer eine Zutat mit Id. @returns {string} */
     zutatId: (treffer) => treffer.zutat || nimmZutat(zutatAusBls(q.db.index.get(treffer.code))),
-    zutat: (id) => { const x = vorrat.zutaten[id]; return x ? { id, name: x.name, packung: x.packung, produkt: id.startsWith('p_') } : null; },
+    /** Zutat mit Stückgewicht zu einem Treffer (Zutat oder BLS-Code), sonst null */
+    stueckInfo(t) { if (!t) return null; if (t.zutat) return z.zutat(t.zutat); if (!t.code) return null; const id = Object.keys(vorrat.zutaten).find((k) => vorrat.zutaten[k].code === t.code && vorrat.zutaten[k].stueck); return id ? z.zutat(id) : null; },
+    zutat: (id) => { const x = vorrat.zutaten[id]; return x ? { id, name: x.name, packung: x.packung, stueck: x.stueck ?? null, ganz: !!x.ganz, produkt: id.startsWith('p_') } : null; },
     /**
      * Produkt zum Strichcode: zuerst gespeicherte, dann Open Food Facts (nur die Nummer geht ins Netz).
      * @returns {Promise<{produkt: object|null, bekannt: boolean, fehler: null|'unbekannt'|'netz'}>}
@@ -526,7 +528,7 @@ export async function ladeZustand(profil) {
     stimmig,
     /** Speichert ein geprüftes Produkt {ean, name, packung, werte, tags}. @returns {string} Zutat-Id */
     speichereProdukt(p) {
-      const x = { ean: p.ean, name: p.name.trim(), packung: p.packung || null, werte: { ...p.werte }, tags: p.tags?.length ? [...p.tags] : ['ungeprueft'] };
+      const x = { ean: p.ean, name: p.name.trim(), packung: p.packung || null, stueck: p.stueck || null, werte: { ...p.werte }, tags: p.tags?.length ? [...p.tags] : ['ungeprueft'] };
       s.eigene.produkte[p.ean] = x; const { id, zutat } = zutatAusProdukt(x); s.eigene.zutaten[id] = zutat; merke('produkt', { ean: p.ean }); bereite(); melde('eigene'); return id;
     },
     /** [{id, name, mahlzeit, kcal}] */

@@ -9,6 +9,7 @@ import { oeffneBlatt, schritt } from './blatt.js';
 import { gewuerzName } from '../kern/gerichte.js';
 import { oeffneSuche } from './lebensmittel.js';
 import { istZahl, parseZahl } from './profil.js';
+import { startGramm, stueckText } from '../kern/stueck.js';
 
 const MAHLZEITEN = [['fruehstueck', 'Frühstück'], ['mittag', 'Mittag'], ['abend', 'Abend'], ['snack', 'Snacks']];
 const GARARTEN = [
@@ -139,12 +140,14 @@ export function oeffneGericht(z, id = null, { beiFertig } = {}) {
         gramm.addEventListener('input', () => {
           x.gramm = parseZahl(gramm.value);
           if (e.portionen && istZahl(x.gramm)) x.ganz = x.gramm * e.portionen;
-          aktualisiereWerte();
+          aktualisiereWerte(); zeigeStueck();
         });
+        const einheit = baue('span', 'g-einheit', 'g'), zeigeStueck = () => { const t = istZahl(x.gramm) ? stueckText(info, x.gramm) : null; einheit.textContent = t ? `g (${t})` : 'g'; };
+        zeigeStueck();
         zeilen.set(x.zutat, gramm);
         feldVon.set(x, gramm);
         const gFeld = baue('label', 'feld g-gramm');
-        gFeld.append(gramm, baue('span', 'g-einheit', 'g'));
+        gFeld.append(gramm, einheit);
         reihe.append(gFeld);
 
         if (!info?.produkt) {
@@ -187,7 +190,8 @@ export function oeffneGericht(z, id = null, { beiFertig } = {}) {
               zeilen.get(zid)?.focus();
               return;
             }
-            e.zutaten.push({ zutat: zid, gramm: 100, garart: 'roh', ...(e.portionen ? { ganz: 100 * e.portionen } : {}) });
+            const g0 = startGramm(z.zutat(zid));
+            e.zutaten.push({ zutat: zid, gramm: g0, garart: 'roh', ...(e.portionen ? { ganz: g0 * e.portionen } : {}) });
             zeichneZutaten();
             aktualisiereWerte();
           },

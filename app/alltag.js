@@ -9,6 +9,7 @@ import { oeffneBlatt, schritt } from './blatt.js';
 import { oeffneProdukt, oeffneScanner, onlineTreffer } from './lebensmittel.js';
 import { baueSelbst, oeffneFoto, oeffneTeller } from './teller.js';
 import { parseZahl } from './profil.js';
+import { mitStueck, startGramm, stueckRegler } from '../kern/stueck.js';
 
 const TAGE = ['sonntags', 'montags', 'dienstags', 'mittwochs', 'donnerstags', 'freitags', 'samstags'];
 const GROESSEN = [['klein', 'Klein'], ['mittel', 'Mittel'], ['gross', 'Groß']];
@@ -97,9 +98,9 @@ export function oeffneWunsch(z, { datum, platzId, name, sofort = false, beiFerti
     let jede = false, was = () => ({ gericht: x.gericht, variante: x.variante });
     if (x.art !== 'gericht') {
       const a = x.art === 'auswaerts' ? x.ort : null, box = el('div'), info = el('p', 'a-kcal'), ort = a ? { code: a.code } : x.zutat ? { zutat: x.zutat } : { code: x.code };
-      let gramm = a ? a.portionen[1] : 100; const max = a ? Math.round((a.portionen[2] * 1.6) / 10) * 10 : 800;
+      const zInfo = z.stueckInfo(x); let gramm = a ? a.portionen[1] : startGramm(zInfo); const max = a ? Math.round((a.portionen[2] * 1.6) / 10) * 10 : 800;
       const sage = () => { info.textContent = `${zahl(z.werteVon({ ...ort, gramm }).kcal)} kcal`; };
-      const balken = () => { box.replaceChildren(dickerBalken({ name: 'Menge', wert: gramm, min: 10, max, schritt: 10, format: (v) => `${zahl(v)} g`, beiAenderung: (v) => { gramm = v; sage(); } })); sage(); };
+      const balken = () => { const st = a ? null : stueckRegler(zInfo, { wert: gramm, min: 10, max }); if (st) gramm = st.wert; box.replaceChildren(dickerBalken({ name: 'Menge', wert: gramm, min: 10, max, schritt: 10, format: (v) => mitStueck(a || zInfo, v), ...(st || {}), beiAenderung: (v) => { gramm = v; sage(); } })); sage(); };
       if (a) teile.push(auswahl({ name: 'Größe', klasse: 'seg', wert: 'mittel', optionen: GROESSEN.map(([id, t]) => ({ id, text: t })), beiAenderung: (id) => { gramm = a.portionen[GROESSEN.findIndex((g) => g[0] === id)]; balken(); } }));
       balken(); teile.push(box, info); was = () => ({ titel: x.name, symbol: a?.symbol, gramm, ...ort });
     } else teile.push(el('p', 'a-kcal', `${zahl(x.kcal)} kcal`));

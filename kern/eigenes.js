@@ -83,11 +83,11 @@ const OFF_TAG = { 'en:milk': ['milch', 'laktose'], 'en:gluten': ['gluten'], 'en:
 const zahl = (v) => { const n = typeof v === 'string' ? Number(v.replace(',', '.')) : v; return typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n : null; };
 
 /** Felder, die von Open Food Facts gebraucht werden. */
-export const OFF_FELDER = 'product_name_de,product_name,brands,product_quantity,product_quantity_unit,nutriments,allergens_tags';
+export const OFF_FELDER = 'product_name_de,product_name,brands,product_quantity,product_quantity_unit,serving_quantity,serving_quantity_unit,nutriments,allergens_tags';
 
 /**
  * Macht aus der Antwort von Open Food Facts ein Produkt. Werte je 100 g, fehlende sind null.
- * @returns {{ean, name, packung: number|null, werte: object, tags: string[], pruefen: boolean}|null} pruefen: Werte fehlen oder passen nicht zusammen
+ * @returns {{ean, name, packung: number|null, stueck: number|null, werte: object, tags: string[], pruefen: boolean}|null} stueck: Portion laut Packung in g; pruefen: Werte fehlen oder passen nicht zusammen
  */
 export function produktAusOff(antwort, ean) {
   const p = antwort?.product;
@@ -98,7 +98,8 @@ export function produktAusOff(antwort, ean) {
   const werte = { kcal: zahl(n['energy-kcal_100g']) ?? (kj === null ? null : Math.round(kj / 4.184)), eiweiss: zahl(n.proteins_100g), fett: zahl(n.fat_100g), kh: zahl(n.carbohydrates_100g), ballaststoffe: zahl(n.fiber_100g), zucker: zahl(n.sugars_100g), fs_ges: zahl(n['saturated-fat_100g']), natrium: salz === null ? null : Math.round(salz * 400) };
   const titel = [marke && !flach(name).includes(flach(marke)) && !flach(name).split(/\s+/).includes(flach(marke).split(/\s+/)[0]) ? marke : '', name].filter(Boolean).join(' ');
   const menge = zahl(p.product_quantity), tags = new Set(['ungeprueft', ...(p.allergens_tags || []).flatMap((a) => OFF_TAG[a] || []), ...tagsAusName(titel)]);
-  return { ean, name: titel, packung: menge && ['g', 'ml', undefined, ''].includes(p.product_quantity_unit) ? menge : null, werte, tags: [...tags], pruefen: !titel || !stimmig(werte) };
+  const portion = zahl(p.serving_quantity), stueck = portion && portion >= 5 && portion <= 500 && ['g', 'ml', undefined, ''].includes(p.serving_quantity_unit) && !(menge && portion > menge) ? Math.round(portion) : null;
+  return { ean, name: titel, packung: menge && ['g', 'ml', undefined, ''].includes(p.product_quantity_unit) ? menge : null, stueck, werte, tags: [...tags], pruefen: !titel || !stimmig(werte) };
 }
 
 /** Adresse der Namenssuche bei Open Food Facts. Längere Wörter dürfen einen Tippfehler haben. */
@@ -133,7 +134,7 @@ export function stimmig(w) {
 
 /** Zutat zu einem Produkt, Werte stehen unter dem Code 'ean:…' in der Datenbank. */
 export function zutatAusProdukt(p) {
-  return { id: `p_${p.ean}`, zutat: { name: p.name, code: `ean:${p.ean}`, markt: 'sonstiges', packung: p.packung || null, tags: p.tags } };
+  return { id: `p_${p.ean}`, zutat: { name: p.name, code: `ean:${p.ean}`, markt: 'sonstiges', packung: p.packung || null, ...(p.stueck ? { stueck: p.stueck } : {}), tags: p.tags } };
 }
 
 // ---------- Fehlende Werte von Produkten schätzen ----------

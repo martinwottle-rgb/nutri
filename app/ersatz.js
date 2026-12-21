@@ -8,6 +8,7 @@ import { oeffneBlatt, schritt } from './blatt.js';
 import { oeffneGericht } from './gericht.js';
 import { oeffneSchneller, oeffneWunsch } from './alltag.js';
 import { oeffneScanner } from './lebensmittel.js';
+import { mitStueck, startGramm, stueckRegler } from '../kern/stueck.js';
 import { oeffneFoto, oeffneTeller } from './teller.js';
 
 const SYMBOL = 'teller';
@@ -46,9 +47,10 @@ function kachel(symbol, name, klasse, aktion) {
   return b;
 }
 
-/** Suchtreffer oder Produkt: 10 bis 800 g, Start immer 100 g. */
+/** Suchtreffer oder Produkt: 10 bis 800 g, Start ein Stück oder 100 g. */
 function gegenstandTreffer(z, t) {
-  return { titel: t.name, symbol: SYMBOL, ort: t.zutat ? { zutat: t.zutat } : { code: t.code }, min: 10, max: 800, start: 100 };
+  const info = z.stueckInfo(t);
+  return { titel: t.name, symbol: SYMBOL, ort: t.zutat ? { zutat: t.zutat } : { code: t.code }, min: 10, max: 800, start: startGramm(info), info };
 }
 
 /**
@@ -137,9 +139,10 @@ export function oeffneErsatz(z, platzId, tag = z.datum) {
     };
 
     const balkenBox = el('div', 'x-balken');
+    const st = stueckRegler(g.info, { wert, min: g.min, max: g.max }); if (st) wert = st.wert;
     const baueBalken = () => dickerBalken({
       name: 'Menge', wert, min: g.min, max: g.max, schritt: 10,
-      format: (v) => `${zahl(v)} g`,
+      format: (v) => mitStueck(g.info, v), ...(st || {}),
       beiAenderung: (v) => { wert = v; rechne(); },
     });
     balkenBox.append(baueBalken());

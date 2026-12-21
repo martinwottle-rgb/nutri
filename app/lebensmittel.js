@@ -230,7 +230,7 @@ export function oeffneScanner(z, { beiWahl, vorab = null }) {
   const zeigeProdukt = ({ produkt: p, fehler: grund }) => {
     blatt.setzeTitel('Produkt');
     const w = p?.werte ?? {}, base = { ...w }, zahl = (v) => (istZahl(v) ? v : null);
-    const m = { name: p?.name ?? '', kcal: zahl(w.kcal), eiweiss: zahl(w.eiweiss), fett: zahl(w.fett), kh: zahl(w.kh), packung: p?.packung ?? null };
+    const m = { name: p?.name ?? '', kcal: zahl(w.kcal), eiweiss: zahl(w.eiweiss), fett: zahl(w.fett), kh: zahl(w.kh), packung: p?.packung ?? null, stueck: p?.stueck ?? null };
     const hinweis = grund === 'unbekannt'
       ? 'Nicht gefunden. Trag die Werte von der Packung ein.'
       : grund === 'netz'
@@ -254,7 +254,7 @@ export function oeffneScanner(z, { beiWahl, vorab = null }) {
         sage('Kalorien und Nährwerte passen nicht zusammen. Trotzdem sichern?');
         return;
       }
-      const id = z.speichereProdukt({ ean, name, packung: m.packung, werte, tags: p?.tags ?? [] });
+      const id = z.speichereProdukt({ ean, name, packung: m.packung, stueck: istZahl(m.stueck) && m.stueck > 0 ? m.stueck : null, werte, tags: p?.tags ?? [] });
       wahl({ zutat: id, code: null, name, kcal: Math.round(m.kcal) });
     });
 
@@ -267,6 +267,7 @@ export function oeffneScanner(z, { beiWahl, vorab = null }) {
       feld('Fett (g)', 'decimal', m.fett, (v) => { m.fett = parseZahl(v); aendere(); }),
       feld('Kohlenhydrate (g)', 'decimal', m.kh, (v) => { m.kh = parseZahl(v); aendere(); }),
       feld('Packung (g, optional)', 'decimal', m.packung, (v) => { m.packung = parseZahl(v); aendere(); }),
+      feld('Stück (g, optional)', 'decimal', m.stueck, (v) => { m.stueck = parseZahl(v); aendere(); }),
       fehler,
       sichern,
       ...(quelle ? [quelle] : []),
