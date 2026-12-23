@@ -2,7 +2,7 @@
 import { zeichen } from './bilder.js';
 import { bildFeld, foto, teller } from './fotos.js';
 import { baueFilter, filterAn } from './alltag.js';
-import { oeffneTeller } from './teller.js';
+import { aendereFremdes, oeffneMahlzeit } from './mahlzeit.js';
 import { auswahl } from './bauteile.js';
 import { bruch, stueckZahl } from '../kern/stueck.js';
 import { feder, gummi, tempoMesser, legeAb } from './bewegung.js';
@@ -108,7 +108,11 @@ export function zeigeHeute(ort, z, werkzeug) {
   const zweite = el('div', 'h-zweite'), datumEl = knopf('h-tag', '', 'tag', () => { tageAuf = tageEl.hidden; datumEl.setAttribute('aria-expanded', String(tageAuf)); zeig(tageEl, tageAuf); }), tageEl = el('div', 'a-filter h-tage'), gemerktEl = el('div', 'h-gemerkt'), zurueckPlatz = el('span', 'h-zurueck'), filter = baueFilter(z);
   const filterKnopf = knopf('rund', zeichen('filter'), 'filter', () => { filterAuf = filter.box.hidden; filterKnopf.setAttribute('aria-expanded', String(filterAuf)); zeig(filter.box, filterAuf); }, 'Filter'); let filterAuf = filterAn(z.filter), tageAuf = false; tageEl.hidden = true; gemerktEl.hidden = true;
   filter.box.hidden = !filterAuf; filterKnopf.setAttribute('aria-expanded', String(filterAuf));
-  const reiheEins = el('div', 'h-eins'); reiheEins.append(leiste, ringKnopf); zweite.append(zurueckPlatz, datumEl, filterKnopf); kopf.append(titelEl, reiheEins, zweite, tageEl, filter.box, gemerktEl);
+  const reiheEins = el('div', 'h-eins'); reiheEins.append(leiste, ringKnopf); const plusKnopf = knopf('rund', zeichen('plus'), 'plus', () => {
+    const id = z.platzId, p = z.plaetze().find((x) => x.id === id), rez = p && p.status !== 'offen' ? z.rezept(id) : null;
+    oeffneMahlzeit(z, { platzId: id, name: p?.name ?? 'Snack', da: rez?.fremd && rez.teile?.length ? { id, titel: rez.titel, symbol: rez.symbol, teile: rez.teile } : null });
+  }, 'Selbst zusammenstellen'), rechts = el('div', 'h-rechts'); rechts.append(filterKnopf, plusKnopf);
+  zweite.append(zurueckPlatz, datumEl, rechts); kopf.append(titelEl, reiheEins, zweite, tageEl, filter.box, gemerktEl);
   const bereich = el('div', 'h-bereich');
   const inhalt = el('div', 'h-inhalt');
   // Flug-Ebene: geworfene Karten bleiben hier, auch wenn der Inhalt neu gebaut wird
@@ -187,7 +191,7 @@ export function zeigeHeute(ort, z, werkzeug) {
     const p = z.plaetze().find((x) => x.id === z.platzId);
     if (!p) return;
     const offen = p.status === 'offen';
-    filterKnopf.hidden = !offen; zeig(filter.box, offen && filterAuf);
+    plusKnopf.hidden = !offen && !z.rezept(p.id)?.fremd; filterKnopf.hidden = !offen; zeig(filter.box, offen && filterAuf);
     filter.zeichne(); filterKnopf.classList.toggle('h-aktiv', filterAn(z.filter));
     const karten = offen ? z.karten(3) : []; gemerktAktualisieren(offen ? z.gemerkte() : []);
     const rez = offen ? null : z.rezept(p.id);
@@ -238,7 +242,7 @@ export function zeigeHeute(ort, z, werkzeug) {
   // ---------- Snacks ----------
   /** Liste mit allem außerhalb der Hauptmahlzeiten. Kommt etwas dazu oder weg, klappt nur diese Zeile. */
   function snacksAktualisieren(zwang) {
-    filterKnopf.hidden = true; zeig(filter.box, false); gemerktAktualisieren([]);
+    plusKnopf.hidden = false; filterKnopf.hidden = true; zeig(filter.box, false); gemerktAktualisieren([]);
     const l = z.snacks(), neu = JSON.stringify(['snacks', z.datum, l.map((x) => [x.id, x.status, x.titel, x.kcal])]);
     if (!zwang && neu === sig) return;
     sig = neu; const da = inhalt.querySelector(':scope > .h-snacks:not(.abgelegt *)');
@@ -254,7 +258,7 @@ export function zeigeHeute(ort, z, werkzeug) {
     return [summe, ...[...fest, ...l.filter((x) => x.status === 'offen')].map((x) => {
       const reihe = el('div', 'h-snack'), tipp = knopf('h-snack-tipp', '', `snack:${x.id}`, () => {
         if (x.status === 'offen') z.waehlePlatz(x.id);
-        else if (x.fremd) { if (x.bild.teile?.length) oeffneTeller(z, { titel: x.titel, symbol: x.bild.symbol, teile: x.bild.teile, knopfText: 'Fertig', beiFertig: (was) => z.aendereFremd(x.id, was) }); } else werkzeug.oeffneRezept(x.id);
+        else if (x.fremd) { if (x.bild.teile?.length) aendereFremdes(z, { id: x.id, name: 'Snack', titel: x.titel, symbol: x.bild.symbol, teile: x.bild.teile, frei: x.bild.frei }); } else werkzeug.oeffneRezept(x.id);
       }), worte = el('span', 'w-worte'), unten = el('span', 'w-platz leise');
       if (x.status === 'gegessen') unten.append(zeichen('haken'), ' '); unten.append(x.status === 'offen' ? `Vorschlag, ${zahl(x.kcal)} kcal` : `${zahl(x.kcal)} kcal`);
       worte.append(el('span', 'w-gericht', x.titel), unten); tipp.append(teller(x.bild), worte); reihe.append(tipp);
@@ -304,7 +308,7 @@ export function zeigeHeute(ort, z, werkzeug) {
     e.setAttribute('role', 'button');
     e.dataset.f = 'karte';
     // Auswärtiges hat kein Rezept, Antippen ändert Menge und Teile
-    const oeffnen = () => { if (rez.fremd) oeffneTeller(z, { titel: rez.titel, symbol: rez.symbol, teile: rez.teile, knopfText: 'Fertig', beiFertig: (was) => z.aendereFremd(id, was) }); else werkzeug.oeffneRezept(id); };
+    const oeffnen = () => { if (rez.fremd) aendereFremdes(z, { id, name: z.plaetze().find((x) => x.id === id)?.name, titel: rez.titel, symbol: rez.symbol, teile: rez.teile, frei: rez.frei }); else werkzeug.oeffneRezept(id); };
     if (rez.fremd && !rez.teile?.length) { e.removeAttribute('role'); e.removeAttribute('tabindex'); } else {
       e.addEventListener('click', oeffnen);
       e.addEventListener('keydown', (v) => { if (v.key === 'Enter') oeffnen(); });

@@ -141,7 +141,7 @@ export function oeffneErsatz(z, platzId, tag = z.datum) {
     const balkenBox = el('div', 'x-balken');
     const st = stueckRegler(g.info, { wert, min: g.min, max: g.max }); if (st) wert = st.wert;
     const baueBalken = () => dickerBalken({
-      name: 'Menge', wert, min: g.min, max: g.max, schritt: 10,
+      name: 'Menge', wert, min: g.min, max: g.max, ab: 1, bis: 2000, schritt: 10, einheit: 'g',
       format: (v) => mitStueck(g.info, v), ...(st || {}),
       beiAenderung: (v) => { wert = v; rechne(); },
     });

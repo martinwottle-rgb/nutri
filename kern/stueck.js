@@ -38,5 +38,6 @@ export function stueckRegler(z, { wert, min, max }) {
   // Liegt die Menge zwischen den Stück (200 g Paprika), bleibt es beim Gramm-Regler, sonst springt der Wert
   if (wert > 0 && Math.abs(wert - auf(wert)) > s.g * 0.1) return null;
   const lo = min <= 0 ? 0 : Math.max(s.ganz ? s.g : schritt, auf(min)), hi = Math.max(lo + schritt, auf(max));
-  return { schritt, min: lo, max: hi, wert: Math.min(hi, Math.max(lo, auf(wert))), format: (g) => `${bruch(g / s.g)}\u00a0Stück · ${zahl(g)}\u00a0g` };
+  // Genau eingetippte 118 g bleiben 118 g und werden nicht zum glatten Stück
+  return { schritt, min: lo, max: hi, wert: wert > 0 ? wert : lo, format: (g) => (Math.abs(g - auf(g)) < 0.5 ? `${bruch(auf(g) / s.g)}\u00a0Stück · ${zahl(g)}\u00a0g` : mitStueck(z, g)) };
 }

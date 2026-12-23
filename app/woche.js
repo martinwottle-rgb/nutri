@@ -2,7 +2,7 @@
 import { umbau } from './wachsen.js';
 import { zeichen } from './bilder.js';
 import { auswahl } from './bauteile.js';
-import { oeffneTeller } from './teller.js';
+import { aendereFremdes } from './mahlzeit.js';
 import { teller } from './fotos.js';
 import { baueWuensche, euro, oeffneWunsch } from './alltag.js';
 import { oeffneVorkochen } from './vorkochen.js';
@@ -224,7 +224,7 @@ export function zeigeWoche(ort, z, werkzeug) {
     const unten = baue('span', 'w-platz leise', b.aus ? p.name : `${p.name}, ${zahl(b.werte.kcal)} kcal`), name = baue('span', 'w-gericht', p.titel); if (!da) name.classList.add('leise');
     worte.append(unten, name); tipp.append(b.aus ? baue('span', 'teller w-leer') : teller(b), worte); wrap.append(tipp);
     tipp.addEventListener('click', () => {
-      if (da && b.fremd && b.teile?.length) oeffneTeller(z, { titel: p.titel, symbol: b.symbol, teile: b.teile, knopfText: 'Fertig', beiFertig: (was) => z.aendereFremd(p.id, was, datum) });
+      if (da && b.fremd && b.teile?.length) aendereFremdes(z, { id: p.id, name: p.name, tag: datum, titel: p.titel, symbol: b.symbol, teile: b.teile, frei: b.frei });
       else if (da && !b.fremd) werkzeug.oeffneRezept(p.id, datum); else werkzeug.oeffneErsatz(p.id, datum);
     });
     // Geplant, aber nie abgehakt

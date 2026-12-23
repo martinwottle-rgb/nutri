@@ -118,7 +118,7 @@ export function oeffneRezept(z, platzId, tag = z.datum) {
     if (ganz.contains(document.activeElement)) return;
     const teile = [], mitGast = !!r.gastTeller, kc = (g, basisG, basisK) => (basisG > 0 ? (basisK * g) / basisG : 0);
     const regler = (name, wert, lo, hi, schritt, kcal, beiAenderung) => dickerBalken({
-      name, wert: Math.round(wert / schritt) * schritt, min: Math.min(lo, Math.round(wert / schritt) * schritt), max: Math.max(hi, Math.round(wert / schritt) * schritt), schritt, einheit: 'g',
+      name, wert: Math.round(wert), min: Math.min(lo, Math.round(wert / schritt) * schritt), max: Math.max(hi, Math.round(wert / schritt) * schritt), schritt, einheit: 'g',
       format: (v) => `${zahl(v)} g · ${zahl(kc(v, wert, kcal))} kcal`, beiAenderung,
     });
     const ich = r.zutaten.reduce((a, x) => a + x.ich, 0), offen = r.status === 'gewaehlt';
@@ -220,7 +220,7 @@ export function oeffneRezept(z, platzId, tag = z.datum) {
   const balkenZeile = (x) => {
     const st = stueckRegler(z.zutat(x.zutat), { wert: x.roh, min: x.min, max: x.max });
     return dickerBalken({
-      name: x.name, wert: x.roh, min: x.min, max: x.max, schritt: x.schritt, einheit: 'g', format: (v) => mitStueck(z.zutat(x.zutat), v), ...(st || {}),
+      name: x.name, wert: x.roh, min: x.min, max: x.max, ab: Math.min(x.min, 1), bis: Math.max(x.max, 1500), schritt: x.schritt, einheit: 'g', format: (v) => mitStueck(z.zutat(x.zutat), v), ...(st || {}),
       beiAenderung: (v) => sendeMenge(x.zutat, v),
     });
   };
@@ -263,7 +263,7 @@ export function oeffneRezept(z, platzId, tag = z.datum) {
     if (mitGast) tab.append(el('span'), el('span', 'r-kopf', 'Du'), el('span', 'r-kopf', r.gastName ?? 'Gast'));
     const zeilen = nurBox ? [{ name: 'Portion', kochen: r.gegart, gast: box.portionGast }] : r.zutaten;
     for (const x of zeilen) {
-      const a = rundeG(x.kochen), b = mitGast ? rundeG(x.gast ?? 0) : 0;
+      const a = mitGast || r.topfInfo ? rundeG(x.kochen) : Math.round(x.kochen), b = mitGast ? rundeG(x.gast ?? 0) : 0;
       if (a <= 0 && b <= 0) continue;
       tab.append(el('span', null, x.name), el('span', 'r-zahl', x.zutat ? mitStueck(z.zutat(x.zutat), a) : gramm(a)));
       if (mitGast) tab.append(el('span', 'r-zahl', gramm(b)));

@@ -540,7 +540,7 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
 
   /** Name und Eckdaten einer Karte oder eines Platzes. */
   const beschreibe = (karte, { gast = null, topf = null } = {}, k = null) => {
-    if (karte.fremd) { const f = karte.fremd; return { id: 'fremd', fremd: true, titel: f.titel, vorhanden: [], zeit: 0, kueche: [], mealprep: { tage: 0, einfrieren: false }, variante: '', varianten: [], werte: f.werte, gramm: f.gramm, aus: f.art === 'aus', teile: f.teile || null, symbol: f.symbol, hauptzutaten: f.symbol ? [f.symbol] : [] }; }
+    if (karte.fremd) { const f = karte.fremd; return { id: 'fremd', fremd: true, titel: f.titel, vorhanden: [], zeit: 0, kueche: [], mealprep: { tage: 0, einfrieren: false }, variante: '', varianten: [], werte: f.werte, gramm: f.gramm, aus: f.art === 'aus', frei: !!f.frei, teile: f.teile || null, symbol: f.symbol, hauptzutaten: f.symbol ? [f.symbol] : [] }; }
     const g = nachId.get(karte.gericht), t = topf ? topfVon(topf, k) : null, v = varianteVon(karte, t ? t.gast : gast);
     const gramm = t ? t.gramm : karte.gramm;
     const da = [...v.komponenten.filter((x) => gramm[x.zutat] > 0).map((x) => x.zutat), ...passendFuer(g.id, t ? t.gast : gast).gewuerze];

@@ -133,3 +133,6 @@ function fuelle(text, da) {
     .trim()
     .replace(/(^|[.!?] )(\p{Ll})/gu, (_, vor, z) => vor + z.toLocaleUpperCase('de-DE'));
 }
+
+/** Passt eine einzelne Zutat zu Ernährungsform und Ausschlüssen? */
+export const zutatPasst = (id, profil, vorrat) => !!vorrat.zutaten[id] && passend({ id: 'zutat', name: vorrat.zutaten[id].name, komponenten: [{ zutat: id }], gewuerze: [] }, profil, vorrat).varianten.length > 0;

@@ -51,8 +51,10 @@ body.voll { overflow: hidden; overscroll-behavior: none; }
 .h-urteil.h-hoch { top: 56%; }
 
 /* Tag */
-.h-zweite { display: grid; grid-template-columns: 44px 1fr 44px; justify-items: center; }
-.h-zweite > .rund { grid-column: 3; }
+.h-zweite { display: grid; grid-template-columns: 96px 1fr 96px; justify-items: center; }
+.h-rechts { grid-column: 3; display: flex; justify-content: flex-end; gap: 8px; width: 100%; }
+.h-rechts .rund { margin-left: 0; }
+.h-rechts .rund[hidden] { display: none; }
 .h-tag .zeichen { transition: rotate 240ms var(--aus); }
 .h-tag[aria-expanded="true"] .zeichen { rotate: 180deg; }
 .h-tag.h-anders { background: var(--gelb); color: #2a1530; }

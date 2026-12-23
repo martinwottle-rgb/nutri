@@ -22,14 +22,16 @@ function raste(v, min, max, schritt) {
 
 /**
  * Breiter Balken wie im Kontrollzentrum. Ziehen ist relativ zum Startwert:
- * Antippen ohne Bewegung ändert nichts.
+ * Antippen ohne Bewegung ändert nichts. Antippen der Zahl (oder Enter) öffnet ein Feld für den genauen Wert.
  * @param {{name: string, wert: number, min: number, max: number, schritt?: number,
- *   einheit?: string, format?: (v: number) => string, beiAenderung?: (v: number) => void}} p
+ *   einheit?: string, format?: (v: number) => string, ab?: number, bis?: number, beiAenderung?: (v: number) => void}} p
+ *   ab, bis: Grenzen beim Eintippen, wenn sie weiter sind als der Regler
  * @returns {HTMLElement}
  */
-export function dickerBalken({ name, wert, min, max, schritt = 1, einheit = '', format, beiAenderung }) {
+export function dickerBalken({ name, wert, min, max, schritt = 1, einheit = '', format, ab = min, bis = max, beiAenderung }) {
   const anzeige = (v) => (format ? format(v) : `${v.toLocaleString('de-DE')}${einheit ? ' ' + einheit : ''}`);
-  let aktuell = raste(wert ?? min, min, max, schritt);
+  // Eingetippte Werte liegen neben dem Raster und bleiben, wie sie sind
+  let aktuell = begrenze(wert ?? min, ab, bis);
 
   const wurzel = baue('div', 'dick');
   wurzel.tabIndex = 0;
@@ -44,7 +46,7 @@ export function dickerBalken({ name, wert, min, max, schritt = 1, einheit = '', 
   zeile.append(baue('span', 'dick-name', name), wertEl);
   wurzel.append(fuell, zeile);
 
-  const anteil = (v) => (v - min) / (max - min);
+  const anteil = (v) => begrenze((v - min) / (max - min), 0, 1);
   const schreibe = () => {
     const text = anzeige(aktuell);
     wertEl.textContent = text;
@@ -78,10 +80,37 @@ export function dickerBalken({ name, wert, min, max, schritt = 1, einheit = '', 
     if (beiAenderung) beiAenderung(neu);
   };
 
+  // ---------- Genaue Zahl ----------
+  let feld = null, gezogen = false;
+  const tippe = () => {
+    if (feld) return;
+    const vorher = aktuell, f = baue('input', 'dick-feld'), huelle = baue('span', 'dick-eingabe'); let ende = false;
+    f.type = 'text'; f.inputMode = Number.isInteger(schritt) ? 'numeric' : 'decimal'; f.autocomplete = 'off'; f.enterKeyHint = 'done'; f.maxLength = 6; f.setAttribute('aria-label', einheit ? `${name} in ${einheit}` : name);
+    f.value = String(Math.round(aktuell * 10) / 10).replace('.', ','); huelle.append(f, ...(einheit ? [baue('span', null, einheit)] : []));
+    feld = f; wurzel.setAttribute('role', 'group'); wurzel.removeAttribute('tabindex'); wurzel.classList.add('tippt'); wertEl.hidden = true; zeile.append(huelle);
+    const fertig = (nimm, fokus) => {
+      if (ende) return; ende = true; feld = null;
+      const t = f.value.trim().replace(/\.(?=\d{3}$)/, '').replace(',', '.'), n = t === '' ? NaN : Number(t);
+      huelle.remove(); wertEl.hidden = false; wurzel.classList.remove('tippt'); wurzel.setAttribute('role', 'slider'); wurzel.tabIndex = 0;
+      if (fokus) wurzel.focus({ preventScroll: true });
+      const neu = Number.isFinite(n) && n >= 0 ? begrenze(Number.isInteger(schritt) ? Math.round(n) : n, ab, bis) : vorher;
+      if (!nimm || neu === vorher) return;
+      aktuell = neu; schreibe(); lage.zu(anteil(neu), { antwort: 0.32 }); if (beiAenderung) beiAenderung(neu);
+    };
+    f.addEventListener('blur', () => fertig(true, false));
+    f.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); fertig(true, true); } else if (e.key === 'Escape') { e.preventDefault(); fertig(false, true); } });
+    f.focus({ preventScroll: true }); f.select();
+  };
+  wurzel.addEventListener('click', (e) => {
+    if (feld || gezogen) return;
+    const r = wertEl.getBoundingClientRect(); if (e.clientX >= r.left - 14) tippe();
+  });
+
   let zieh = null;
   const messer = tempoMesser();
   wurzel.addEventListener('pointerdown', (e) => {
-    if (e.button > 0 || zieh) return;
+    if (e.button > 0 || zieh || feld) return;
+    gezogen = false;
     lage.halt();
     zieh = { id: e.pointerId, x: e.clientX, start: lage.x, breite: wurzel.offsetWidth || 1, bewegt: false };
     messer.neu(e.clientX, e.timeStamp);
@@ -93,7 +122,7 @@ export function dickerBalken({ name, wert, min, max, schritt = 1, einheit = '', 
   wurzel.addEventListener('pointermove', (e) => {
     if (!zieh || e.pointerId !== zieh.id) return;
     if (!zieh.bewegt && Math.abs(e.clientX - zieh.x) < 2) return;
-    zieh.bewegt = true;
+    zieh.bewegt = gezogen = true;
     messer.dazu(e.clientX, e.timeStamp);
     const a = zieh.start + (e.clientX - zieh.x) / zieh.breite;
     lage.setze(a < 0 ? gummi(a, 0.07) : a > 1 ? 1 + gummi(a - 1, 0.07) : a);
@@ -112,7 +141,12 @@ export function dickerBalken({ name, wert, min, max, schritt = 1, einheit = '', 
   wurzel.addEventListener('lostpointercapture', loslassen);
 
   wurzel.addEventListener('keydown', (e) => {
+    if (feld) return;
     switch (e.key) {
+      case 'Enter':
+        e.preventDefault();
+        tippe();
+        break;
       case 'ArrowRight':
       case 'ArrowUp':
         e.preventDefault();

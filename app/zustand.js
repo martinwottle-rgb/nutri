@@ -1,7 +1,8 @@
 // Zustand der App nach dem Onboarding: lädt Daten, hält Tage, Töpfe und Mitesser, rechnet und speichert.
 // Die Oberfläche liest über die Sichten, ändert nur über die Aktionen und zeichnet neu, wenn beiAenderung ruft.
 import { baueDb } from '../kern/naehrwerte.js';
-import { schritte, titel, werteVon, varianten } from '../kern/gerichte.js';
+import { schritte, titel, werteVon, varianten, zutatPasst } from '../kern/gerichte.js';
+import { haeufig, letzteMenge, mahlzeiten, passtDazu } from '../kern/kombi.js';
 import { alsEntwurf, AUSWAERTS, baueGericht, ergaenzeDb, OFF_FELDER, istLink, produktAusOff, produkteAusSuche, stimmig, suchAdresse, suche, zutatAusBls, zutatAusProdukt } from '../kern/eigenes.js';
 import { ablauf, bedarf, buche, fehlt, haltbar, MAERKTE, mengenVon, nameVon, reste, schluessel, zutatVon } from '../kern/einkauf.js';
 import { AMINO, baueNaehrstoffe } from '../kern/naehrstoffe.js';
@@ -172,10 +173,13 @@ export async function ladeZustand(profil) {
   const werteFuer = (zutat, gramm, garart) => komponente(q.db, { code: vorrat.zutaten[zutat].code, gramm, garart }).werte;
 
   /** Auswärtiges auf der Karte: ein Teller aus Teilen oder ein einzelnes Lebensmittel {code|zutat, gramm} */
-  const fremdVon = ({ titel, symbol = 'teller', gramm, code, zutat, teile }) => {
+  const fremdVon = ({ titel, symbol = 'teller', gramm, code, zutat, teile, frei }) => {
     const l = (teile || [{ gruppe: 'haupt', name: titel, ...(zutat ? { zutat } : { code }), gramm }]).map((t) => ({ ...kopie(t), gramm: Math.round(t.gramm) }));
-    return { art: !teile && zutat ? 'produkt' : 'auswaerts', titel, symbol, gramm: l.reduce((n, t) => n + t.gramm, 0), werte: tellerWerte(q.db, l, 1, (id) => vorrat.zutaten[id]?.code), teile: l };
+    return { art: !teile && zutat ? 'produkt' : 'auswaerts', titel, symbol, ...(frei ? { frei: true } : {}), gramm: l.reduce((n, t) => n + t.gramm, 0), werte: tellerWerte(q.db, l, 1, (id) => vorrat.zutaten[id]?.code), teile: l };
   };
+  /** Dasselbe Lebensmittel, ob als Zutat oder aus der Tabelle gewählt */
+  const teilKey = (t) => t.code || vorrat.zutaten[t.zutat]?.code || null;
+  const gegessenes = () => mahlzeiten(s.tage, teilKey);
   const AUS = { art: 'aus', titel: 'Ausgelassen', symbol: '', gramm: 0, werte: { kcal: 0, eiweiss: 0, fett: 0, kh: 0, ballaststoffe: 0 } };
   /** Nach einer Änderung an einem anderen Tag: dort neu rechnen und hier auch */
   const rechneNach = (d) => { if (d !== datum && d >= heute) tagMitMengen(d); rechne(); };
@@ -381,6 +385,16 @@ export async function ladeZustand(profil) {
     werteVon: ({ code, zutat, gramm, garart }) => (zutat ? werteFuer(zutat, gramm, garart) : komponente(q.db, { code, gramm }).werte),
     /** Nährwerte eines Tellers, f: Faktor der ganzen Portion */
     tellerWerte: (teile, f = 1) => tellerWerte(q.db, teile, f, (id) => vorrat.zutaten[id]?.code),
+    // ---------- Selbst zusammenstellen ----------
+    /** Was zu den Teilen passt, gelernt aus den eingetragenen Tagen: [{name, zutat|code, gramm}] */
+    passtDazu(teile, platzId2) {
+      const start = (id) => { if (!zutatPasst(id, profil, vorrat)) return null; const x = vorrat.zutaten[id]; return { name: x.name, zutat: id, gramm: x.stueck ?? 100, key: x.code }; };
+      return passtDazu(gegessenes(), teile.map((t) => ({ ...t, key: teilKey(t) })), { platz: platzId2, heute, start }).filter((t) => !t.zutat || zutatPasst(t.zutat, profil, vorrat)).map(({ key, ...t }) => t);
+    },
+    /** Häufige eigene Mahlzeiten für diese Tageszeit: [{titel, teile, kcal}] */
+    haeufig: (platzId2) => haeufig(gegessenes(), { platz: platzId2, heute }).filter((m) => m.teile.every((t) => !t.zutat || vorrat.zutaten[t.zutat])).map((m) => ({ ...m, kcal: Math.round(z.tellerWerte(m.teile).kcal) })),
+    /** Menge vom letzten Mal in g oder null */
+    letzteMenge: (teil) => letzteMenge(gegessenes(), teilKey(teil)),
     /** Kleinigkeiten, gleiche Form wie auswaerts */
     get kleines() { return KLEINES.map((a) => ({ ...a, kcal: Math.round(q.db.index.get(a.code).werte[0]) })); },
     /** Gespeicherte Teller, zuletzt gemerkte zuerst, dann die Vorlagen: [{id?, name, symbol, teile}] */

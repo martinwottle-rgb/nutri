@@ -44,3 +44,14 @@
 .x-wochentage .a-chip { min-width: 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) { .t-kopf .zeichen { transition: none; } }
 .x-raster .kachel { padding: 10px 4px; }
+
+/* Selbst zusammenstellen */
+.k-treffer { display: flex; flex-direction: column; min-height: 50dvh; }
+.k-mitte, .k-liste, .k-dazu { display: flex; flex-direction: column; gap: 10px; }
+.k-mitte { gap: 16px; min-height: 40dvh; }
+.k-mitte > .knopf { margin-top: auto; }
+.k-treffer[hidden], .k-mitte[hidden], .k-mitte > [hidden] { display: none; }
+.k-liste:empty, .k-dazu:empty { display: none; }
+.k-reihe { display: flex; align-items: center; gap: 8px; }
+.k-reihe .dick { flex: 1; min-width: 0; }
+.k-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; text-align: left; }

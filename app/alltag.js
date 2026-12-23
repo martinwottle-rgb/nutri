@@ -100,7 +100,7 @@ export function oeffneWunsch(z, { datum, platzId, name, sofort = false, beiFerti
       const a = x.art === 'auswaerts' ? x.ort : null, box = el('div'), info = el('p', 'a-kcal'), ort = a ? { code: a.code } : x.zutat ? { zutat: x.zutat } : { code: x.code };
       const zInfo = z.stueckInfo(x); let gramm = a ? a.portionen[1] : startGramm(zInfo); const max = a ? Math.round((a.portionen[2] * 1.6) / 10) * 10 : 800;
       const sage = () => { info.textContent = `${zahl(z.werteVon({ ...ort, gramm }).kcal)} kcal`; };
-      const balken = () => { const st = a ? null : stueckRegler(zInfo, { wert: gramm, min: 10, max }); if (st) gramm = st.wert; box.replaceChildren(dickerBalken({ name: 'Menge', wert: gramm, min: 10, max, schritt: 10, format: (v) => mitStueck(a || zInfo, v), ...(st || {}), beiAenderung: (v) => { gramm = v; sage(); } })); sage(); };
+      const balken = () => { const st = a ? null : stueckRegler(zInfo, { wert: gramm, min: 10, max }); if (st) gramm = st.wert; box.replaceChildren(dickerBalken({ name: 'Menge', wert: gramm, min: 10, max, ab: 1, bis: 2000, schritt: 10, einheit: 'g', format: (v) => mitStueck(a || zInfo, v), ...(st || {}), beiAenderung: (v) => { gramm = v; sage(); } })); sage(); };
       if (a) teile.push(auswahl({ name: 'Größe', klasse: 'seg', wert: 'mittel', optionen: GROESSEN.map(([id, t]) => ({ id, text: t })), beiAenderung: (id) => { gramm = a.portionen[GROESSEN.findIndex((g) => g[0] === id)]; balken(); } }));
       balken(); teile.push(box, info); was = () => ({ titel: x.name, symbol: a?.symbol, gramm, ...ort });
     } else teile.push(el('p', 'a-kcal', `${zahl(x.kcal)} kcal`));
@@ -132,7 +132,7 @@ export function oeffneKueche(z) {
     box.append(chips,
       dickerBalken({ name: 'Kochzeit je Mahlzeit', wert: z.profil.kochzeit || 30, min: 10, max: 90, schritt: 5, einheit: 'min', beiAenderung: (v) => spaeter({ kochzeit: v }) }),
       schalter({ name: 'Nur One-Pot', wert: !!z.profil.onepot, beiAenderung: (an) => z.setzeKueche({ onepot: an }) }),
-      dickerBalken({ name: 'Budget je Woche', wert: z.profil.budget || 0, min: 0, max: 150, schritt: 5, format: (v) => (v ? euro(v, false) : 'Aus'), beiAenderung: (v) => spaeter({ budget: v || null }) }),
+      dickerBalken({ name: 'Budget je Woche', wert: z.profil.budget || 0, min: 0, max: 150, bis: 1000, schritt: 5, einheit: '€', format: (v) => (v ? euro(v, false) : 'Aus'), beiAenderung: (v) => spaeter({ budget: v || null }) }),
       knopf('knopf zweit', 'Preise', () => oeffnePreise(z)));
   } });
 }
