@@ -59,13 +59,13 @@ export function oeffneSchneller(z, platzId, beiWahl) {
 // ---------- Wunschessen ----------
 /**
  * Sucht über Gerichte, Auswärtiges und Lebensmittel und trägt fest ein.
- * @param {{datum: string, platzId: string, name: string, sofort?: boolean, beiFertig?: () => void}} p name: Titel, z. B. „Freitag, Abend“; sofort: Auswärtiges gilt heute gleich als gegessen
+ * @param {{datum: string, platzId: string, name: string, beiFertig?: () => void}} p name: Titel, z. B. „Freitag, Abend“
  */
-export function oeffneWunsch(z, { datum, platzId, name, sofort = false, beiFertig }) {
+export function oeffneWunsch(z, { datum, platzId, name, beiFertig }) {
   let blatt = null, inhalt = null, zu = () => {}, text = '', online = null;
   const immer = `Immer ${TAGE[new Date(`${datum}T12:00:00`).getDay()]}`, klein = !platzId.startsWith('abend');
   /** Trägt ein. false: passt nicht zu den Ausschlüssen */
-  const trage = (was, jede) => { if (sofort && !jede && !was.gericht) z.ersetze(platzId, was, datum); else if (!z.wuensche(datum, platzId, was, jede)) return false; zu(); beiFertig?.(); return true; };
+  const trage = (was, jede) => { if (!z.wuensche(datum, platzId, was, jede)) return false; zu(); beiFertig?.(); return true; };
   const oft = datum >= z.heute, mehr = { woche: oft ? immer : '', beiFertig: trage };
   const fehler = () => { const f = el('p', 'ob-fehler', 'Das passt nicht zu deinen Ausschlüssen.'); f.setAttribute('role', 'alert'); f.hidden = true; return f; };
 

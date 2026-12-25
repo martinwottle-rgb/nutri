@@ -93,3 +93,5 @@ body.voll { overflow: hidden; overscroll-behavior: none; }
 .h-snack-tipp { flex: 1; min-width: 0; min-height: 72px; display: flex; align-items: center; gap: 14px; padding: 8px 0; border: 0; background: none; color: inherit; font-size: var(--mittel); text-align: left; cursor: pointer; }
 .h-snacks .h-knoepfe::before { content: ""; position: absolute; z-index: -1; inset: -28px -24px calc(0px - var(--leiste) - 18px); background: linear-gradient(transparent, var(--grund) 28px); pointer-events: none; }
 @media (max-width: 359.98px) { .h-leiste .auswahl.gleitend { width: max-content; min-width: 100%; } .h-leiste .auswahl.gleitend .auswahl-opt { flex: 1 0 auto; padding: 0 8px; } }
+.h-tage .h-heute { position: relative; }
+.h-tage .h-heute::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }

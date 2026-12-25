@@ -3,15 +3,17 @@ import { legeAb } from './bewegung.js';
 import { zeigeBilanz } from './bilanz.js';
 import { zeigeHeute } from './heute.js';
 import { zeigeEinkauf } from './einkauf.js';
-import { oeffneErsatz } from './ersatz.js';
+import { oeffneMehr } from './ersatz.js';
 import { zeigeIch } from './ich.js';
 import { ladeFotos } from './fotos.js';
-import { beiNeuer, neuDa, zeigeHinweis } from './neu.js';
+import { beiNeuer, neuDa, zeigeHinweis, zeigeNichtGespeichert } from './neu.js';
 import { baueLeiste } from './leiste.js';
+import { oeffneEintragen } from './mahlzeit.js';
 import { oeffneRezept } from './rezept.js';
 import { zeigeWoche } from './woche.js';
 import { ladeZustand } from './zustand.js';
 
+window.addEventListener('nutri-nicht-gespeichert', (e) => zeigeNichtGespeichert(e.detail));
 const NS = 'http://www.w3.org/2000/svg';
 const REITER = [
   ['heute', 'Heute', 'M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8'],
@@ -37,10 +39,10 @@ export async function starteHaupt({ wurzel, profil, beiProfil }) {
     aufraeumen = SEITEN[id](ort, z, werkzeug) || null;
     window.scrollTo(0, 0);
   };
-  const werkzeug = { oeffneRezept: (platzId, tag) => oeffneRezept(z, platzId, tag), oeffneErsatz: (platzId, tag) => oeffneErsatz(z, platzId, tag), geh, beiProfil: () => { aufraeumen?.(); document.body.classList.remove('haupt', 'voll'); beiProfil(z.gewicht().jetzt); } };
+  const werkzeug = { oeffneRezept: (platzId, tag) => oeffneRezept(z, platzId, tag), oeffneMehr: (platzId, tag) => oeffneMehr(z, platzId, tag), oeffneEintragen: (platzId, tag) => oeffneEintragen(z, platzId, tag), geh, beiProfil: () => { aufraeumen?.(); document.body.classList.remove('haupt', 'voll'); beiProfil(z.gewicht().jetzt); } };
   const leiste = baueLeiste(REITER, (id) => { if (id === 'heute' && aktiv === 'heute' && z.datum !== z.heute) z.waehleTag(z.heute); else if (id !== aktiv) geh(id); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  // Punkt am Reiter Ich, wenn ein Vorschlag oder eine neue Version wartet
-  const hinweis = () => { const b = leiste.knoepfe.get('ich'), vorschlag = !!z.gewicht().vorschlag, da = vorschlag || neuDa(); b.classList.toggle('gw-hinweis', da); b.setAttribute('aria-label', vorschlag ? 'Ich, neuer Vorschlag' : da ? 'Ich, neue Version' : 'Ich'); };
+  // Punkt am Reiter Ich, wenn ein Vorschlag oder eine neue Version wartet oder die Sicherung zu alt ist
+  const hinweis = () => { const b = leiste.knoepfe.get('ich'), vorschlag = !!z.gewicht().vorschlag, da = vorschlag || neuDa() || z.sicherungFaellig; b.classList.toggle('gw-hinweis', da); b.setAttribute('aria-label', vorschlag ? 'Ich, neuer Vorschlag' : neuDa() ? 'Ich, neue Version' : da ? 'Ich, Sicherung fällig' : 'Ich'); };
   z.beiAenderung(hinweis); hinweis();
   wurzel.replaceChildren(ort, leiste.teil);
   beiNeuer(() => { hinweis(); zeigeHinweis(); });

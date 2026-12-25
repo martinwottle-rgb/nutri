@@ -72,7 +72,7 @@ export function oeffneGericht(z, id = null, { beiFertig } = {}) {
 
       // Name
       const nameIn = baue('input');
-      nameIn.type = 'text';
+      nameIn.type = 'text'; nameIn.maxLength = 120;
       nameIn.autocomplete = 'off';
       nameIn.value = e.name;
       nameIn.addEventListener('input', () => { e.name = nameIn.value; });

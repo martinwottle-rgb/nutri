@@ -2,7 +2,7 @@
 import { zeichen } from './bilder.js';
 import { bildFeld, foto, teller } from './fotos.js';
 import { baueFilter, filterAn } from './alltag.js';
-import { aendereFremdes, oeffneMahlzeit } from './mahlzeit.js';
+import { aendereFremdes } from './mahlzeit.js';
 import { auswahl } from './bauteile.js';
 import { bruch, stueckZahl } from '../kern/stueck.js';
 import { feder, gummi, tempoMesser, legeAb } from './bewegung.js';
@@ -108,10 +108,7 @@ export function zeigeHeute(ort, z, werkzeug) {
   const zweite = el('div', 'h-zweite'), datumEl = knopf('h-tag', '', 'tag', () => { tageAuf = tageEl.hidden; datumEl.setAttribute('aria-expanded', String(tageAuf)); zeig(tageEl, tageAuf); }), tageEl = el('div', 'a-filter h-tage'), gemerktEl = el('div', 'h-gemerkt'), zurueckPlatz = el('span', 'h-zurueck'), filter = baueFilter(z);
   const filterKnopf = knopf('rund', zeichen('filter'), 'filter', () => { filterAuf = filter.box.hidden; filterKnopf.setAttribute('aria-expanded', String(filterAuf)); zeig(filter.box, filterAuf); }, 'Filter'); let filterAuf = filterAn(z.filter), tageAuf = false; tageEl.hidden = true; gemerktEl.hidden = true;
   filter.box.hidden = !filterAuf; filterKnopf.setAttribute('aria-expanded', String(filterAuf));
-  const reiheEins = el('div', 'h-eins'); reiheEins.append(leiste, ringKnopf); const plusKnopf = knopf('rund', zeichen('plus'), 'plus', () => {
-    const id = z.platzId, p = z.plaetze().find((x) => x.id === id), rez = p && p.status !== 'offen' ? z.rezept(id) : null;
-    oeffneMahlzeit(z, { platzId: id, name: p?.name ?? 'Snack', da: rez?.fremd && rez.teile?.length ? { id, titel: rez.titel, symbol: rez.symbol, teile: rez.teile } : null });
-  }, 'Selbst zusammenstellen'), rechts = el('div', 'h-rechts'); rechts.append(filterKnopf, plusKnopf);
+  const reiheEins = el('div', 'h-eins'); reiheEins.append(leiste, ringKnopf); const plusKnopf = knopf('rund', zeichen('plus'), 'plus', () => werkzeug.oeffneEintragen(z.platzId), 'Eintragen'), rechts = el('div', 'h-rechts'); rechts.append(filterKnopf, plusKnopf);
   zweite.append(zurueckPlatz, datumEl, rechts); kopf.append(titelEl, reiheEins, zweite, tageEl, filter.box, gemerktEl);
   const bereich = el('div', 'h-bereich');
   const inhalt = el('div', 'h-inhalt');
@@ -137,9 +134,9 @@ export function zeigeHeute(ort, z, werkzeug) {
   function kopfAktualisieren() {
     const d = z.datum;
     const tag = new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
-    const name = d === z.heute ? 'Heute' : d === z.plusTage(z.heute, 1) ? 'Morgen' : tag.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+    const name = d === z.heute ? 'Heute' : d === z.plusTage(z.heute, 1) ? 'Morgen' : d === z.plusTage(z.heute, -1) ? 'Gestern' : tag.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
     titelEl.textContent = name; datumEl.replaceChildren(name, zeichen('klapp')); datumEl.setAttribute('aria-label', `Plan für ${name}, Tag wählen`); datumEl.setAttribute('aria-expanded', String(tageAuf)); datumEl.classList.toggle('h-anders', d !== z.heute);
-    tageEl.replaceChildren(...Array.from({ length: 7 }, (_, i) => { const x = z.plusTage(z.heute, i), t = new Date(`${x}T12:00:00`), b = knopf('a-chip', t.toLocaleDateString('de-DE', { weekday: 'short' }), `tag:${x}`, () => { tageAuf = false; zeig(tageEl, false); if (x !== z.datum) z.waehleTag(x); else kopfAktualisieren(); }); b.setAttribute('aria-pressed', String(x === d)); b.setAttribute('aria-label', i ? t.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) : 'Heute'); return b; }));
+    tageEl.replaceChildren(...Array.from({ length: 7 }, (_, n) => { const i = n - 1, x = z.plusTage(z.heute, i), t = new Date(`${x}T12:00:00`), b = knopf('a-chip', t.toLocaleDateString('de-DE', { weekday: 'short' }), `tag:${x}`, () => { tageAuf = false; zeig(tageEl, false); if (x !== z.datum) z.waehleTag(x); else kopfAktualisieren(); }); b.setAttribute('aria-pressed', String(x === d)); b.classList.toggle('h-heute', i === 0); b.setAttribute('aria-label', i === 0 ? 'Heute' : i < 0 ? 'Gestern' : t.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })); return b; }));
     const u = z.uebersicht(), sage = [];
     for (const r of ringe.liste) {
       const ziel = u.ziele[r.id] || 0, anteil = (w) => (ziel > 0 ? klemme(w / ziel, 0, 1) : 0);
@@ -191,11 +188,12 @@ export function zeigeHeute(ort, z, werkzeug) {
     const p = z.plaetze().find((x) => x.id === z.platzId);
     if (!p) return;
     const offen = p.status === 'offen';
-    plusKnopf.hidden = !offen && !z.rezept(p.id)?.fremd; filterKnopf.hidden = !offen; zeig(filter.box, offen && filterAuf);
+    const plan = offen && z.datum >= z.heute; // Vergangenes wird nachgetragen, nicht geplant
+    plusKnopf.hidden = offen && !plan; filterKnopf.hidden = !plan; zeig(filter.box, plan && filterAuf);
     filter.zeichne(); filterKnopf.classList.toggle('h-aktiv', filterAn(z.filter));
     const karten = offen ? z.karten(3) : []; gemerktAktualisieren(offen ? z.gemerkte() : []);
     const rez = offen ? null : z.rezept(p.id);
-    const fehlt = rez?.fremd ? z.luecke() : 0, neu = JSON.stringify([p.id, p.status, rez?.teile, fehlt, z.filter, karten.map(kartenDaten), kartenDaten(rez)]);
+    const fehlt = rez?.fremd ? z.luecke() : 0, neu = JSON.stringify([p.id, z.datum, p.status, rez?.teile, fehlt, z.filter, karten.map(kartenDaten), kartenDaten(rez)]);
     if (!zwang && neu === sig) return;
     sig = neu;
     const fokus = inhalt.contains(document.activeElement) ? document.activeElement.dataset.f : undefined;
@@ -233,6 +231,7 @@ export function zeigeHeute(ort, z, werkzeug) {
 
   function baueLeer(huelle) {
     const leer = el('div', 'h-leer');
+    if (z.datum < z.heute) { leer.append(el('p', 'h-leer-text', 'Offen'), knopf('knopf', 'Eintragen', 'nachtragen', () => werkzeug.oeffneEintragen(z.platzId))); huelle.append(leer); return huelle; }
     const eng = filterAn(z.filter);
     leer.append(el('p', 'h-leer-text', eng ? 'Nichts passt' : 'Alle durch'), eng ? knopf('knopf zweit', 'Filter aus', 'filteraus', () => z.filterAus()) : knopf('knopf zweit', 'Von vorn', 'vonvorn', () => z.vonVorn()));
     huelle.append(leer);
@@ -242,13 +241,13 @@ export function zeigeHeute(ort, z, werkzeug) {
   // ---------- Snacks ----------
   /** Liste mit allem außerhalb der Hauptmahlzeiten. Kommt etwas dazu oder weg, klappt nur diese Zeile. */
   function snacksAktualisieren(zwang) {
-    plusKnopf.hidden = false; filterKnopf.hidden = true; zeig(filter.box, false); gemerktAktualisieren([]);
+    plusKnopf.hidden = filterKnopf.hidden = true; zeig(filter.box, false); gemerktAktualisieren([]);
     const l = z.snacks(), neu = JSON.stringify(['snacks', z.datum, l.map((x) => [x.id, x.status, x.titel, x.kcal])]);
     if (!zwang && neu === sig) return;
     sig = neu; const da = inhalt.querySelector(':scope > .h-snacks:not(.abgelegt *)');
     if (da && da.dataset.tag === z.datum) { umbau(da.firstChild, () => da.firstChild.replaceChildren(...snackZeilen(l))); return; }
     const seite = el('div', 'h-snacks'), liste = el('div', 'h-snackliste'), knoepfe = el('div', 'h-knoepfe'); seite.dataset.tag = z.datum;
-    liste.append(...snackZeilen(l)); const b = knopf('knopf', 'Snack', 'snackdazu', () => werkzeug.oeffneErsatz('snacks')); b.prepend(zeichen('plus')); knoepfe.append(b); seite.append(liste, knoepfe);
+    liste.append(...snackZeilen(l)); const b = knopf('knopf', 'Snack', 'snackdazu', () => werkzeug.oeffneEintragen('snacks')); b.prepend(zeichen('plus')); knoepfe.append(b); seite.append(liste, knoepfe);
     if (zuvor) legeAb(inhalt, inhalt);
     for (const k of [...inhalt.children]) if (!k.classList.contains('abgelegt')) k.remove();
     inhalt.prepend(seite); zuvor = { tag: z.datum, i: -1, offen: false };
@@ -292,7 +291,7 @@ export function zeigeHeute(ort, z, werkzeug) {
       knopf('h-neben', zeichen('kreuz'), 'nein', () => oben.wirf('nein'), 'Nein'),
       knopf('h-neben', zeichen('merken'), 'gemerkt', () => oben.wirf('gemerkt'), 'Merken'),
       knopf('knopf', 'Koche ich', 'nimm', () => oben.wirf('nimm')),
-      knopf('h-neben', zeichen('mehr'), 'ersatz', () => werkzeug.oeffneErsatz(z.platzId), 'Stattdessen'),
+      knopf('h-neben', zeichen('mehr'), 'ersatz', () => werkzeug.oeffneMehr(z.platzId), 'Auslassen'),
     );
     huelle.append(stapel, knoepfe);
     return huelle;
@@ -311,10 +310,10 @@ export function zeigeHeute(ort, z, werkzeug) {
     const oeffnen = () => { if (rez.fremd) aendereFremdes(z, { id, name: z.plaetze().find((x) => x.id === id)?.name, titel: rez.titel, symbol: rez.symbol, teile: rez.teile, frei: rez.frei }); else werkzeug.oeffneRezept(id); };
     if (rez.fremd && !rez.teile?.length) { e.removeAttribute('role'); e.removeAttribute('tabindex'); } else {
       e.addEventListener('click', oeffnen);
-      e.addEventListener('keydown', (v) => { if (v.key === 'Enter') oeffnen(); });
+      e.addEventListener('keydown', (v) => { if (v.key === 'Enter' || v.key === ' ') { v.preventDefault(); oeffnen(); } });
     }
     stapel.append(e);
-    const aktionen = faerbe(el('div', 'h-knoepfe'), rez), anderes = (klasse) => knopf(klasse, 'Anderes', 'anders', () => z.oeffne(id)), mehr = () => knopf('h-neben', zeichen('mehr'), 'ersatz', () => werkzeug.oeffneErsatz(id), 'Stattdessen');
+    const aktionen = faerbe(el('div', 'h-knoepfe'), rez), anderes = (klasse) => knopf(klasse, 'Anderes', 'anders', () => z.oeffne(id)), mehr = () => knopf('h-neben', zeichen('mehr'), 'ersatz', () => werkzeug.oeffneMehr(id), 'Mehr');
     // Auswärtiges wird nicht gekocht: gleich wieder frei geben statt nur „nicht gegessen“. Essen kann man erst am Tag selbst.
     const snack = () => { const b = knopf('knopf h-snack', 'Snack dazu', 'snack', () => z.snackDazu()); b.prepend(zeichen('plus')); return b; };
     if (rez.aus) aktionen.append(anderes('knopf zweit'), ...(fehlt ? [snack()] : []));
@@ -444,7 +443,7 @@ export function zeigeHeute(ort, z, werkzeug) {
     e.addEventListener('pointercancel', abbruch);
     e.addEventListener('lostpointercapture', abbruch);
     e.addEventListener('keydown', (v) => {
-      if (v.key === 'Enter') {
+      if (v.key === 'Enter' || v.key === ' ') {
         v.preventDefault();
         werkzeug.oeffneRezept(z.platzId);
       }

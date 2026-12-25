@@ -28,3 +28,11 @@ export function zeigeHinweis() {
   e.append(t, ja, weg); document.body.append(e);
   if (!RUHE.matches) e.animate([{ opacity: 0, translate: '0 -14px', scale: '0.94' }, { opacity: 1, translate: '0 0', scale: '1' }], { duration: 420, easing: kurve });
 }
+
+/** Speichern hat nicht geklappt, etwa weil das Gerät voll ist. Bleibt stehen, bis es nochmal versucht wird. */
+export function zeigeNichtGespeichert(nochmal) {
+  if (document.querySelector('.neu-fehler')) return; document.querySelector('.neu')?.remove();
+  const e = document.createElement('div'), ja = document.createElement('button'); e.className = 'neu neu-fehler'; e.setAttribute('role', 'alert'); ja.type = 'button'; ja.className = 'a-chip neu-ja'; ja.textContent = 'Nochmal';
+  ja.addEventListener('click', () => { e.remove(); nochmal(); }); e.append('Nicht gespeichert', ja); document.body.append(e);
+  if (!RUHE.matches) e.animate([{ opacity: 0, translate: '0 -14px' }, { opacity: 1, translate: '0 0' }], { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+}

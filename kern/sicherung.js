@@ -11,9 +11,12 @@ const MAX_REGELN = 200;
 const istObjekt = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const zahl = (x, a, b) => typeof x === 'number' && Number.isFinite(x) && x >= a && x <= b;
 const datum = (x) => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && !Number.isNaN(Date.parse(x));
-const text = (x, n = 200) => typeof x === 'string' && x.length > 0 && x.length <= n;
+/** Großzügig: Ein langer Name darf nie die ganze Sicherung unbrauchbar machen. */
+const text = (x, n = 5000) => typeof x === 'string' && x.length > 0 && x.length <= n;
 const liste = (x, f) => Array.isArray(x) && x.every(f);
 const werte = (o, f) => istObjekt(o) && Object.entries(o).every(([k, v]) => k !== '__proto__' && f(v, k));
+/** Nährwert: endliche Zahl oder unbekannt. JSON macht aus 1e999 sonst Unendlich. */
+const wertOk = (v) => v === null || Number.isFinite(v);
 const mengen = (o) => werte(o, (v) => zahl(v, 0, 1e5));
 
 /** @returns {object} Inhalt der Sicherungsdatei */
@@ -22,7 +25,7 @@ export const baueSicherung = (profil, daten, jetzt) => ({ art: FORMAT, version: 
 const profilOk = (p) => istObjekt(p) && ['m', 'w'].includes(p.geschlecht) && zahl(p.alter, 10, 120) && zahl(p.groesse, 100, 250) && zahl(p.gewicht, 30, 400) && zahl(p.pal, 1, 3) && zahl(p.kcal, 800, 8000)
   && ['alles', 'flexi', 'pesce', 'vegetarisch', 'vegan'].includes(p.form) && zahl(p.mahlzeiten, 1, 6) && zahl(p.snacks, 0, 6) && istObjekt(p.ziele) && ['kcal', 'eiweiss', 'fett', 'kh', 'ballaststoffe'].every((n) => zahl(p.ziele[n], 0, 8000))
   && ['gern', 'nichtVertragen', 'nichtMag', 'nichtFrei'].every((n) => p[n] === undefined || liste(p[n], (x) => text(x))) && (p.budget === undefined || p.budget === null || zahl(p.budget, 1, 10000)) && (p.geraete === undefined || liste(p.geraete, (x) => text(x, 20))) && (p.puffer === undefined || (istObjekt(p.puffer) && zahl(p.puffer.kcal, 0, 3000) && liste(p.puffer.tage, (x) => zahl(x, 0, 6))));
-const fremdOk = (f) => istObjekt(f) && text(f.titel) && istObjekt(f.werte) && Object.values(f.werte).every((v) => v === null || typeof v === 'number') && (f.teile === undefined || f.teile === null || liste(f.teile, teilOk));
+const fremdOk = (f) => istObjekt(f) && text(f.titel) && istObjekt(f.werte) && Object.values(f.werte).every(wertOk) && (f.teile === undefined || f.teile === null || liste(f.teile, teilOk));
 const karteOk = (c) => istObjekt(c) && (c.fremd ? fremdOk(c.fremd) : text(c.gericht) && (c.gramm === undefined || mengen(c.gramm)) && (c.gegart === undefined || c.gegart === null || zahl(c.gegart, 0, 1e5)) && (c.gramm !== undefined || zahl(c.gegart, 0, 1e5)));
 /** Wünsche merken sich das Gericht, die Mengen rechnet erst der Tag. */
 const wunschOk = (c) => istObjekt(c) && (c.fremd ? fremdOk(c.fremd) : text(c.gericht) && text(c.variante));
@@ -41,7 +44,7 @@ const PRUEFUNG = {
   tage: (x) => werte(x, tagOk), toepfe: (x) => liste(x, topfOk), mitesser: (x) => liste(x, (m) => istObjekt(m) && text(m.id) && text(m.name) && zahl(m.gewicht, 10, 400)), geschmack: (x) => werte(x, (v) => zahl(v, -5, 5)),
   protokoll: (x) => liste(x, (e) => istObjekt(e) && text(e.art, 40) && text(e.zeit, 40) && datum(e.datum)), zuhause: (x) => werte(x, (v) => istObjekt(v) && (v.gramm === null || zahl(v.gramm, 0, 1e6))),
   einkauf: (x) => istObjekt(x) && (x.tage === undefined || zahl(x.tage, 1, 31)) && (x.gekauft === undefined || werte(x.gekauft, istObjekt)) && (x.preise === undefined || werte(x.preise, (v) => zahl(v, 0, 1000))) && (x.eintraege === undefined || liste(x.eintraege, (e) => istObjekt(e) && text(e.text, 500))),
-  eigene: (x) => istObjekt(x) && liste(x.gerichte ?? [], gerichtOk) && werte(x.zutaten ?? {}, zutatOk) && werte(x.produkte ?? {}, (p) => istObjekt(p) && text(p.ean, 20) && text(p.name) && istObjekt(p.werte)) && (x.teller === undefined || liste(x.teller, (t) => istObjekt(t) && text(t.id) && text(t.name) && liste(t.teile, teilOk) && t.teile.length > 0)),
+  eigene: (x) => istObjekt(x) && liste(x.gerichte ?? [], gerichtOk) && werte(x.zutaten ?? {}, zutatOk) && werte(x.produkte ?? {}, (p) => istObjekt(p) && text(p.ean, 20) && text(p.name) && werte(p.werte, wertOk) && [p.packung, p.stueck].every((v) => v === undefined || v === null || Number.isFinite(v))) && (x.teller === undefined || liste(x.teller, (t) => istObjekt(t) && text(t.id) && text(t.name) && liste(t.teile, teilOk) && t.teile.length > 0)),
   filter: (x) => werte(x, (f, d) => datum(d) && istObjekt(f) && (f.zeit === null || zahl(f.zeit, 1, 300))), wuensche: (x) => liste(x, (w) => istObjekt(w) && text(w.id) && platzId(w.platz) && Number.isInteger(w.wochentag) && zahl(w.wochentag, 0, 6) && datum(w.seit) && wunschOk(w.karte)),
   lernen: (x) => istObjekt(x) && (x.aus === undefined || liste(x.aus, (y) => text(y))) && (x.seit === undefined || x.seit === null || text(x.seit, 40)) && (!x.anpassung || regelnOk(x.anpassung.regeln)),
 };
@@ -89,3 +92,9 @@ export function pruefe(inhalt, { gerichte, vorrat, hatCode }) {
 
 /** Kürzt das Protokoll auf die letzten rund 13 Monate. */
 export const kuerze = (protokoll, heute) => { const ab = new Date(Date.parse(heute) - 400 * 864e5).toISOString(); return protokoll.length && protokoll[0].zeit < ab ? protokoll.filter((e) => e.zeit >= ab) : protokoll; };
+
+/** Zu alt: über 30 Tage seit der letzten Sicherung, ohne Sicherung seit dem ersten Eintrag. Leeres muss nicht gesichert werden. */
+export function sicherungFaellig(gesichert, erster, heute, tage = 30) {
+  if (!erster) return false; const von = gesichert ? gesichert.slice(0, 10) : erster;
+  return (Date.parse(heute) - Date.parse(von)) / 864e5 > tage;
+}

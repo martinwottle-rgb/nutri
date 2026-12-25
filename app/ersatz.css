@@ -1,11 +1,4 @@
-/* Blatt „Stattdessen“ (Präfix x-): Kacheln, Mengenansicht, eigene Gerichte. Farben nur über die Variablen aus haupt.css. */
-.x-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.x-raster .kachel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-.x-raster .kachel.x-gross { min-height: 84px; }
-
-.kachel .x-sym { font-size: 32px; line-height: 1; margin-top: 0; }
-
-.kachel .x-name { font-size: var(--mittel); font-weight: 500; line-height: 1.2; margin-top: 0; overflow-wrap: anywhere; }
+/* Listen in Blättern, Auslassen (Präfix x-). Farben nur über die Variablen aus haupt.css. */
 
 .x-abschnitt { margin: 6px 0 0; font-size: var(--mittel); font-weight: 600; }
 
@@ -21,10 +14,7 @@
   .x-zeile { transition: none; }
 }
 
-.x-raster .x-gross .x-sym { font-size: 24px; }
-
 /* Teller und Foto (Präfix t-) */
-.x-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .t-gruppen { display: flex; flex-direction: column; }
 .t-gruppe { border-bottom: 1px solid var(--linie); }
 .t-kopf { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 0; border: 0; background: none; color: var(--text); font-size: var(--mittel); text-align: left; cursor: pointer; }
@@ -43,7 +33,6 @@
 .a-chips.x-wochentage { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .x-wochentage .a-chip { min-width: 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) { .t-kopf .zeichen { transition: none; } }
-.x-raster .kachel { padding: 10px 4px; }
 
 /* Selbst zusammenstellen */
 .k-treffer { display: flex; flex-direction: column; min-height: 50dvh; }
@@ -55,3 +44,6 @@
 .k-reihe { display: flex; align-items: center; gap: 8px; }
 .k-reihe .dick { flex: 1; min-width: 0; }
 .k-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; text-align: left; }
+.k-gruppe { display: flex; flex-direction: column; }
+.k-treffer .k-gruppe + .k-gruppe { margin-top: 18px; }
+.k-mehr { align-self: flex-start; min-height: 48px; padding: 0 16px 0 0; border: 0; background: none; color: var(--fokus); font-size: var(--mittel); font-weight: 600; cursor: pointer; }

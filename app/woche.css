@@ -67,3 +67,4 @@
 .w-tag-kcal { margin-left: auto; font-size: var(--klein); font-weight: 600; font-variant-numeric: tabular-nums; }
 .w-nach .w-leer { display: grid; place-items: center; color: var(--leise); }
 .w-zeile.wisch-zeile { background: var(--grund); }
+.w-person { overflow-wrap: anywhere; }

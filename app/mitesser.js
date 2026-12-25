@@ -19,7 +19,7 @@ function baue(tag, klasse, text) {
 function eingabe(name, modus, wert, beiEingabe, klasse = '') {
   const label = baue('label', `feld ${klasse}`.trim());
   const input = baue('input');
-  input.type = 'text';
+  input.type = 'text'; if (!modus) input.maxLength = 80;
   if (modus) input.inputMode = modus;
   input.autocomplete = 'off';
   input.value = typeof wert === 'string' ? wert : istZahl(wert) ? String(wert).replace('.', ',') : '';

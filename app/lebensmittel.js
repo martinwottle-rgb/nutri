@@ -18,6 +18,7 @@ function feld(name, modus, wert, beiEingabe) {
   const label = baue('label', 'feld');
   const input = baue('input');
   input.type = 'text';
+  if (!modus) input.maxLength = 120;
   if (modus) input.inputMode = modus;
   input.autocomplete = 'off';
   input.value = typeof wert === 'string' ? wert : istZahl(wert) ? String(wert).replace('.', ',') : '';
@@ -41,7 +42,8 @@ export function onlineTreffer(z, beiTipp) {
     uhr = setTimeout(async () => {
       const mein = new AbortController(); ab = mein;
       const l = await z.sucheOnline(t, mein.signal);
-      if (ab !== mein || !l.length) return;
+      if (ab !== mein) return;
+      if (!l.length) { if (!navigator.onLine) { box.replaceChildren(baue('p', 'l-online-kopf', 'Produkte: kein Internet')); zeig(box, true); } return; }
       ab = null;
       box.replaceChildren(baue('p', 'l-online-kopf', 'Produkte'), ...l.map((p) => {
         const b = baue('button', 'l-zeile'); b.type = 'button';

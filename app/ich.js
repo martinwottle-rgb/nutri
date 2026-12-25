@@ -1,5 +1,7 @@
 // Seite Ich: Kalorien und Makros aus dem Profil, Mitesser, Profil ändern (SPEC-4, Auftrag C).
 import { umbau } from './wachsen.js';
+import { zeichen } from './bilder.js';
+import { oeffneBlatt } from './blatt.js';
 import { oeffneKueche } from './alltag.js';
 import { baueDaten, oeffneGelernt, oeffneQuellen } from './daten.js';
 import { baueGerichteListe, oeffneGericht } from './gericht.js';
@@ -19,6 +21,17 @@ function baue(tag, klasse, text) {
   if (klasse) e.className = klasse;
   if (text != null) e.append(text);
   return e;
+}
+
+/** Selteneres: Profil, Küche, Gelernt, Quellen */
+function oeffneEinstellungen(z, werkzeug) {
+  oeffneBlatt({ titel: 'Einstellungen', fuelle: (box, zu) => {
+    const liste = baue('div', 'x-liste');
+    for (const [name, f] of [['Profil', () => { zu(); werkzeug.beiProfil(); }], ['Küche', () => oeffneKueche(z)], ['Gelernt', () => oeffneGelernt(z)], ['Quellen', oeffneQuellen]]) {
+      const b = baue('button', 'x-zeile', undefined); b.type = 'button'; b.append(baue('span', 'x-zeile-name', name), zeichen('rechts')); b.addEventListener('click', () => f()); liste.append(b);
+    }
+    box.append(liste);
+  } });
 }
 
 /**
@@ -76,32 +89,17 @@ export function zeigeIch(ort, z, werkzeug) {
     gericht.dataset.fokus = 'gericht';
     gericht.addEventListener('click', () => oeffneGericht(z));
 
-    const profil = baue('button', 'knopf zweit', 'Profil ändern');
-    profil.type = 'button';
-    profil.dataset.fokus = 'profil';
-    profil.addEventListener('click', () => werkzeug.beiProfil());
-
-    const kueche = baue('button', 'knopf zweit', 'Küche');
-    kueche.type = 'button';
-    kueche.dataset.fokus = 'kueche';
-    kueche.addEventListener('click', () => oeffneKueche(z));
-
-    const gelernt = baue('button', 'knopf zweit', 'Gelernt');
-    gelernt.type = 'button';
-    gelernt.dataset.fokus = 'gelernt';
-    gelernt.addEventListener('click', () => oeffneGelernt(z));
-
-    const quellen = baue('button', 'knopf zweit', 'Quellen');
-    quellen.type = 'button';
-    quellen.dataset.fokus = 'quellen';
-    quellen.addEventListener('click', oeffneQuellen);
+    const mehr = baue('button', 'knopf zweit', 'Einstellungen');
+    mehr.type = 'button';
+    mehr.dataset.fokus = 'mehr';
+    mehr.addEventListener('click', () => oeffneEinstellungen(z, werkzeug));
 
     const version = baue('button', 'knopf', 'Neue Version laden');
     version.type = 'button';
     version.addEventListener('click', () => { version.disabled = true; lade(); });
 
     if (neuDa()) document.querySelector('.neu')?.remove(); // der Knopf hier ersetzt die Leiste
-    umbau(wurzel, () => wurzel.replaceChildren(baue('h1', 'gross', 'Ich'), ...(neuDa() ? [version] : []), karte, baue('h2', 'w-abschnitt', 'Gewicht'), baueGewicht(z), baue('h2', 'w-abschnitt', 'Wer isst mit?'), liste, neu, baue('h2', 'w-abschnitt', 'Gerichte'), baueGerichteListe(z), gericht, baue('h2', 'w-abschnitt', 'Profil'), profil, kueche, gelernt, baueDaten(z), quellen));
+    umbau(wurzel, () => wurzel.replaceChildren(baue('h1', 'gross', 'Ich'), ...(neuDa() ? [version] : []), karte, baue('h2', 'w-abschnitt', 'Gewicht'), baueGewicht(z), baue('h2', 'w-abschnitt', 'Wer isst mit?'), liste, neu, baue('h2', 'w-abschnitt', 'Gerichte'), baueGerichteListe(z), gericht, baueDaten(z), mehr));
     fokusSetzen(merk);
     if (window.scrollY !== scroll) window.scrollTo(0, scroll);
   }

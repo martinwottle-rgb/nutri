@@ -200,7 +200,7 @@ export function zeigeEinkauf(ort, z, werkzeug) {
 
     const feld = baue('input');
     feld.type = 'text';
-    feld.placeholder = 'Dazu';
+    feld.placeholder = 'Dazu'; feld.maxLength = 200;
     feld.setAttribute('aria-label', 'Dazu');
     feld.autocomplete = 'off';
     feld.enterKeyHint = 'done';

@@ -23,7 +23,7 @@
 /* Haken: füllt sich in --gelb, Haken in #2a1530 */
 .e-haken { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border: 2px solid var(--leise); border-radius: 50%; color: transparent; font-size: 15px; font-weight: 620; line-height: 1; transition: background-color 350ms var(--aus), border-color 350ms var(--aus), color 350ms var(--aus); }
 .e-zeile[aria-checked="true"] .e-haken { background: var(--an); border-color: var(--an); color: var(--an-text); }
-.e-blass { opacity: 0.55; }
+.e-blass { opacity: 0.68; }
 .e-blass .e-name { text-decoration: line-through; }
 
 /* Eigenes: Zeile mit Haken und Löschen, darunter das Feld Dazu */

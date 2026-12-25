@@ -216,7 +216,7 @@ export function zeigeWoche(ort, z, werkzeug) {
   /** Leerer Platz: Antippen trägt nach */
   function nachtragen(datum, id, name) {
     const wrap = baue('div', 'w-zeile'), b = baue('button', 'w-tipp w-nach'); b.type = 'button'; b.dataset.fokus = `nach:${datum}:${id}`; b.setAttribute('aria-label', `${name} nachtragen`);
-    const kreis = baue('span', 'teller w-leer'); kreis.append(symbol('plus')); b.append(kreis, baue('span', 'w-platz leise', name)); b.addEventListener('click', () => werkzeug.oeffneErsatz(id, datum)); wrap.append(b); return wrap;
+    const kreis = baue('span', 'teller w-leer'); kreis.append(symbol('plus')); b.append(kreis, baue('span', 'w-platz leise', name)); b.addEventListener('click', () => werkzeug.oeffneEintragen(id, datum)); wrap.append(b); return wrap;
   }
   function gegessenZeile(datum, p) {
     if (p.status === 'offen') return nachtragen(datum, p.id, p.name);
@@ -225,7 +225,7 @@ export function zeigeWoche(ort, z, werkzeug) {
     worte.append(unten, name); tipp.append(b.aus ? baue('span', 'teller w-leer') : teller(b), worte); wrap.append(tipp);
     tipp.addEventListener('click', () => {
       if (da && b.fremd && b.teile?.length) aendereFremdes(z, { id: p.id, name: p.name, tag: datum, titel: p.titel, symbol: b.symbol, teile: b.teile, frei: b.frei });
-      else if (da && !b.fremd) werkzeug.oeffneRezept(p.id, datum); else werkzeug.oeffneErsatz(p.id, datum);
+      else if (da && !b.fremd) werkzeug.oeffneRezept(p.id, datum); else werkzeug.oeffneEintragen(p.id, datum);
     });
     // Geplant, aber nie abgehakt
     if (!da) { const ja = baue('button', 'rund w-rueck', symbol('haken')); ja.type = 'button'; ja.dataset.fokus = `ja:${datum}:${p.id}`; ja.setAttribute('aria-label', `${p.titel} gegessen`); ja.addEventListener('click', () => z.gegessen(p.id, true, datum)); wrap.append(ja); }

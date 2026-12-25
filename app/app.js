@@ -4,6 +4,7 @@ import './druck.js';
 import { starteHaupt } from './haupt.js';
 import { beobachte } from './neu.js';
 import { starteOnboarding } from './onboarding/ablauf.js';
+import { sichereRoh } from './daten.js';
 import { ausFrueherem, berechneZiele, neuesProfil } from './profil.js';
 import { lies, loesche, schreibe } from './speicher.js';
 
@@ -23,7 +24,11 @@ async function heute(profil) {
 
 function fehlerAnzeige(fehler) {
   console.error(fehler);
-  wurzel.replaceChildren(el('p', 'ob-fehler', 'Etwas ist schiefgelaufen. Lade die Seite bitte neu.'));
+  document.body.classList.remove('haupt', 'voll');
+  const box = el('div', 'fehlstart'), knopf = (klasse, text, f) => { const b = el('button', klasse, text); b.type = 'button'; b.addEventListener('click', f); return b; };
+  // Auch wenn die App nicht startet, kommt man an seine Daten
+  box.append(el('p', 'ob-fehler', 'Etwas ist schiefgelaufen.'), knopf('knopf', 'Neu laden', () => location.reload()), knopf('knopf zweit', 'Daten sichern', () => sichereRoh().catch((f) => console.error(f))));
+  wurzel.replaceChildren(box);
 }
 
 /** Startet das Onboarding mit dem Entwurf. Das alte Profil bleibt bis „Los geht’s“ gültig. */

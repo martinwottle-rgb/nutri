@@ -3,6 +3,8 @@ import { zeichen } from './bilder.js';
 import { umbau, zeig } from './wachsen.js';
 import { wischbar } from './wisch.js';
 import { oeffneBlatt } from './blatt.js';
+import { lies } from './speicher.js';
+import { baueSicherung, TEILE } from '../kern/sicherung.js';
 
 const FEHLER = { format: 'Das ist keine Nutri-Datei.', neuer: 'Die Datei ist aus einer neueren App.', kaputt: 'Die Datei ist beschädigt.', lesen: 'Die Datei lässt sich nicht lesen.', schreiben: 'Nicht geladen. Deine Daten sind unverändert.' };
 const MAX = 60e6; // größer ist keine Sicherung
@@ -15,6 +17,12 @@ function el(tag, klasse, text) {
 }
 function knopf(klasse, text, beiKlick) { const b = el('button', klasse, text); b.type = 'button'; b.addEventListener('click', beiKlick); return b; }
 const tagText = (iso, jahr = false) => new Date(iso).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', ...(jahr ? { year: 'numeric' } : {}) });
+
+/** Sicherung direkt aus dem Speicher, wenn die App nicht startet */
+export async function sichereRoh() {
+  const daten = Object.fromEntries(await Promise.all(Object.keys(TEILE).map(async (k) => [k, await lies(k)]))), jetzt = new Date().toISOString(), profil = await lies('profil');
+  await sichere({ sicherung: () => ({ name: `nutri-${jetzt.slice(0, 10)}.json`, text: JSON.stringify(baueSicherung(profil, daten, jetzt)) }), merkeSicherung() {} });
+}
 
 /** Teilt oder speichert die Sicherung. @returns {Promise<boolean>} false, wenn abgebrochen */
 async function sichere(z) {
@@ -94,9 +102,9 @@ export function oeffneQuellen() {
 /** Abschnitt auf der Seite Ich */
 export function baueDaten(z) {
   const box = el('section', 'd-abschnitt'), kopf = el('div', 'd-kopf'), fehler = el('p', 'ob-fehler'); fehler.hidden = true; fehler.setAttribute('role', 'alert');
-  kopf.append(el('h2', 'w-abschnitt', 'Sicherung')); if (z.gesichert) kopf.append(el('span', 'leise', tagText(z.gesichert)));
+  kopf.append(el('h2', 'w-abschnitt', 'Sicherung')); const alt = z.sicherungFaellig; if (z.gesichert || alt) kopf.append(el('span', alt ? 'd-alt' : 'leise', z.gesichert ? tagText(z.gesichert) : 'Noch nie'));
   const zeige = (f) => { fehler.textContent = FEHLER[f]; zeig(fehler, true); };
-  const sichern = knopf('knopf zweit', 'Sichern', () => { zeig(fehler, false); sichere(z).catch((f) => { console.error(f); zeige('lesen'); }); }); sichern.dataset.fokus = 'sichern';
+  const sichern = knopf(alt ? 'knopf' : 'knopf zweit', 'Sichern', () => { zeig(fehler, false); sichere(z).catch((f) => { console.error(f); zeige('lesen'); }); }); sichern.dataset.fokus = 'sichern';
   const laden = dateiKnopf('knopf zweit', 'Laden', async (inhalt) => { zeig(fehler, false); const x = await z.pruefeDatei(inhalt); if (x.fehler) zeige(x.fehler); else if (x.art === 'anpassung') fragAnpassung(z, x); else fragSicherung(z, x); }, zeige); laden.knopf.dataset.fokus = 'laden';
   const reihe = el('div', 'd-reihe'); reihe.append(sichern, laden.huelle); box.append(kopf, reihe, fehler); return box;
 }

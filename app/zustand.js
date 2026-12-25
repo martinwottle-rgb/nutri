@@ -7,7 +7,7 @@ import { alsEntwurf, AUSWAERTS, baueGericht, ergaenzeDb, OFF_FELDER, istLink, pr
 import { ablauf, bedarf, buche, fehlt, haltbar, MAERKTE, mengenVon, nameVon, reste, schluessel, zutatVon } from '../kern/einkauf.js';
 import { AMINO, baueNaehrstoffe } from '../kern/naehrstoffe.js';
 import { baueLernen } from '../kern/lernen.js';
-import { baueSicherung, kuerze, pruefe, TEILE } from '../kern/sicherung.js';
+import { baueSicherung, kuerze, pruefe, sicherungFaellig, TEILE } from '../kern/sicherung.js';
 import { komponente } from '../kern/naehrwerte.js';
 import { alsDatum, erstellePlaner, neuerTag, plaetzeFuer, plusTage, tageZwischen, wochentag } from '../kern/plan.js';
 import { KLEINES, sucheTeller, tellerWerte, VORLAGEN } from '../kern/teller.js';
@@ -88,8 +88,14 @@ export async function ladeZustand(profil) {
   const preis = (id) => preisVon(id, vorrat.zutaten[id], s.einkauf.preise);
   const sichere = () => {
     clearTimeout(uhr); if (zu) return; // nach dem Laden einer Sicherung nichts mehr überschreiben
-    uhr = setTimeout(() => { for (const n of SCHLUESSEL) schreibe(n, s[n]).catch((f) => console.error('Nicht gespeichert', n, f)); }, 150);
+    uhr = setTimeout(speichere, 150);
   };
+  /** Schreibt den ganzen Stand in einem Zug, damit nie halbe Stände liegen bleiben. Klappt es nicht, erfährt es die Oberfläche. */
+  const nichtGespeichert = (f) => { console.error('Nicht gespeichert', f); window.dispatchEvent(new CustomEvent('nutri-nicht-gespeichert', { detail: () => { sichereProfil(); sichere(); } })); };
+  const speichere = () => { clearTimeout(uhr); uhr = 0; if (!zu) tausche(Object.fromEntries(SCHLUESSEL.map((n) => [n, s[n]]))).catch(nichtGespeichert); };
+  // iOS hält Zeitgeber an, sobald die App in den Hintergrund geht: Ausstehendes sofort schreiben
+  const sofort = () => { if (uhr) speichere(); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) sofort(); }); window.addEventListener('pagehide', sofort);
   const merke = (art, mehr = {}) => { s.protokoll.push({ zeit: new Date().toISOString(), art, datum, platz: platzId, ...mehr }); gelernt = null; };
   const schmeckt = (gericht, n) => { s.geschmack[gericht] = Math.max(-5, Math.min(5, (s.geschmack[gericht] || 0) + n)); };
   const merkeRueck = () => { rueck = kopie({ tage: s.tage, toepfe: s.toepfe, geschmack: s.geschmack, gemerkt: s.gemerkt, datum, platzId }); };
@@ -97,7 +103,7 @@ export async function ladeZustand(profil) {
   const melde = (grund, stapelBleibt = null) => {
     stapelMerker = stapelBleibt; sichere(); for (const h of hoerer) h(grund); };
   /** Rechnet den Tag neu. ohne: Platz, dessen Vorschlag stehen bleibt. */
-  const rechne = (ohne = null) => planer.schlageVor(tag(), k(), ohne);
+  const rechne = (ohne = null) => { if (datum >= heute) planer.schlageVor(tag(), k(), ohne); else tag(); }; // Vergangenes bekommt keine Vorschläge
   const vorbei = (id) => datum === heute && istVorbei(id, new Date().getHours());
   const istAus = (p) => p.karte?.fremd?.art === 'aus';
   /** Nächste Mahlzeit, die noch zu planen ist. Was heute schon vorbei ist, zählt nicht. */
@@ -129,7 +135,7 @@ export async function ladeZustand(profil) {
   };
 
   // ---------- Gewicht ----------
-  const sichereProfil = () => { if (!zu) schreibe('profil', profil).catch((f) => console.error('Nicht gespeichert', f)); };
+  const sichereProfil = () => { if (!zu) schreibe('profil', profil).catch(nichtGespeichert); };
   const planWochen = () => { if (profil.ziel !== 'abnehmen') return null; try { return planeTempi({ profil: kernProfil(profil), zielgewicht: profil.zielgewicht }).find((x) => x.id === profil.tempoId)?.wochen ?? null; } catch { return null; } };
   /** Neuer Plan nach dem Anlegen oder Ändern des Profils. Was über den Verbrauch schon bekannt ist, bleibt. */
   const richtePlan = () => {
@@ -195,7 +201,7 @@ export async function ladeZustand(profil) {
   const stelleZurueck = () => { let n = 0; for (const t of Object.values(s.tage)) for (const p of t.plaetze) if (p.alt) { if (p.status === 'offen') { Object.assign(p, { status: 'gewaehlt' }, p.alt); n++; } delete p.alt; } return n; };
   const legeOben = (c, rest) => { planer.legeVor(platz(), c); planer.rechneMengen(tag(), k()); return [c, ...rest]; };
 
-  const stapel = () => (stapelMerker ??= platz()?.status === 'offen' ? planer.stapel(tag(), platzId, k()) : []);
+  const stapel = () => (stapelMerker ??= datum >= heute && platz()?.status === 'offen' ? planer.stapel(tag(), platzId, k()) : []);
   // ---------- Bilanz ----------
   /** Ein Tag zum Ansehen. Vergangenes ohne Vorschläge, die nie gegessen wurden, Kommendes mit frischen Vorschlägen. */
   const sichtTag = (d) => {
@@ -222,7 +228,7 @@ export async function ladeZustand(profil) {
     /** Plätze des Tages: [{id, name, status, titel|null, gast, topf}] */
     plaetze: (d = datum) => (s.tage[d] ? s.tage[d].plaetze.map((p) => ({ id: p.id, name: planer.plaetze.get(p.id).name, status: p.status, gast: p.gast, topf: p.topf, fest: !!p.karte?.fest && p.status !== 'offen', titel: p.karte && p.status !== 'offen' ? karteInfo(p.karte, p).titel : null, bild: p.karte && p.status !== 'offen' ? karteInfo(p.karte, p) : null })) : plaetzeFuer(profil).map((p) => ({ id: p.id, name: p.name, status: 'offen', gast: null, topf: null, fest: false, titel: null, bild: null }))),
     /** Alle Snacks eines Tages ohne Ausgelassenes: [{id, status, fremd, titel, kcal, bild}] */
-    snacks: (d = datum) => (s.tage[d]?.plaetze || []).filter((p) => istSnack(p.id) && p.karte && p.karte.fremd?.art !== 'aus').map((p) => { const i = karteInfo(p.karte, p); return { id: p.id, status: p.status, fremd: !!p.karte.fremd, titel: i.titel, kcal: i.werte.kcal, bild: i }; }),
+    snacks: (d = datum) => (s.tage[d]?.plaetze || []).filter((p) => istSnack(p.id) && p.karte && p.karte.fremd?.art !== 'aus' && (d >= heute || p.status !== 'offen')).map((p) => { const i = karteInfo(p.karte, p); return { id: p.id, status: p.status, fremd: !!p.karte.fremd, titel: i.titel, kcal: i.werte.kcal, bild: i }; }),
     /** Nimmt einen Snack heraus, der Rest des Tages gleicht aus */
     loescheSnack(id, d = datum) {
       const t = tag(d), p = platz(id, d); if (!p) return; merkeRueck();
@@ -236,11 +242,11 @@ export async function ladeZustand(profil) {
     /** Erster Tag mit Einträgen, mindestens eine Woche zurück */
     get fruehester() { return [plusTage(heute, -7), ...Object.values(s.tage).filter((t) => t.plaetze.some((p) => p.status !== 'offen')).map((t) => t.datum)].sort()[0]; },
     /** {ziele, plan, stand, puffer, imRahmen}; plan enthält Vorschläge und Puffer, stand nur Gegessenes */
-    uebersicht: () => planer.uebersicht(tag(), k()),
+    uebersicht: () => planer.uebersicht(datum < heute ? sichtTag(datum) : tag(), k()),
     /** Oberste n Karten des offenen Platzes, fertig beschrieben */
     karten: (n = 3) => stapel().slice(0, n).map((c) => ({ ...karteInfo(c, { gast: platz().gast, topf: c.topf }), schluessel: c.topf || c.gericht, gewaehlt: !!platz().alt && schluesselVon(platz().alt.topf ? platz().alt : platz().alt.karte) === schluesselVon(c) })),
     /** Gemerkte Gerichte, die auf diesen Platz passen, zuletzt gemerkte zuerst */
-    gemerkte: () => { const oben = stapel()[0]; return kartenVon(s.gemerkt).filter((c) => !oben || schluesselVon(c) !== schluesselVon(oben)).slice(0, 4).map((c) => ({ ...karteInfo(c, { gast: platz().gast, topf: c.topf }), schluessel: schluesselVon(c) })); },
+    gemerkte: () => { if (datum < heute) return []; const oben = stapel()[0]; return kartenVon(s.gemerkt).filter((c) => !oben || schluesselVon(c) !== schluesselVon(oben)).slice(0, 4).map((c) => ({ ...karteInfo(c, { gast: platz().gast, topf: c.topf }), schluessel: schluesselVon(c) })); },
     /** Belegter Platz oder oberste Karte mit allem fürs Rezept */
     rezept: (id = platzId, d = datum) => {
       const p = platz(id, d);
@@ -315,7 +321,7 @@ export async function ladeZustand(profil) {
       merke('rueckgaengig'); melde('zurueck');
     },
     /** Gewählte Mahlzeit wieder freigeben. Eine Box wandert zurück in den Vorrat. */
-    oeffne(id = platzId) { rueck = null; Object.assign(platz(id), { status: 'offen', karte: null, topf: null, gast: null, hand: null }); platzId = id; merke('geoeffnet'); rechne(); melde('platz'); },
+    oeffne(id = platzId) { merkeRueck(); Object.assign(platz(id), { status: 'offen', karte: null, topf: null, gast: null, hand: null }); platzId = id; merke('geoeffnet'); rechne(); melde('platz'); },
     gegessen(id, ja, d = datum) { rueck = null; const p = platz(id, d); if (ja) ziehAb(p); else gibZurueck(p); p.status = ja ? 'gegessen' : 'gewaehlt'; merke(ja ? 'gegessen' : 'nicht_gegessen', { datum: d, platz: id, gericht: p.karte.gericht }); rechneNach(d); if (ja) weiterNach(id, d); melde('gegessen'); },
     setzeVariante(id, variante) { rueck = null; const p = platz(id); p.karte = { ...p.karte, variante, gramm: {} }; p.hand = null; rechne(); melde('rezept'); },
     /** Menge einer Zutat von Hand (g roh, eigene Portion); der Rest des Tages gleicht aus. */
@@ -369,7 +375,7 @@ export async function ladeZustand(profil) {
     /** Box auf Tag und Platz legen. @returns {boolean} */
     legeBox(topfId, d, id) { rueck = null; const ok = planer.legeBox(tag(d), id, topfId, k()); if (ok) { merke('box', { datum: d, platz: id, topf: topfId }); rechne(); melde('box'); } return ok; },
     /** Portion vom Tag zurück in den Vorrat */
-    nimmBoxZurueck(d, id) { rueck = null; Object.assign(platz(id, d), { status: 'offen', karte: null, topf: null, gast: null, hand: null }); rechne(); melde('box'); },
+    nimmBoxZurueck(d, id) { merkeRueck(); Object.assign(platz(id, d), { status: 'offen', karte: null, topf: null, gast: null, hand: null }); rechne(); melde('box'); },
     /** Freie Portionen wegwerfen, Verplantes bleibt */
     leereTopf(topfId) { rueck = null; s.toepfe.find((t) => t.id === topfId).leer = true; merke('weggeworfen', { topf: topfId }); rechne(); melde('box'); },
     /** Mitesser anlegen oder ändern: {id?, name, geschlecht, alter, groesse, gewicht, pal, form, nichtVertragen, nichtMag} @returns {string} id */
@@ -445,10 +451,11 @@ export async function ladeZustand(profil) {
       merke('verschoben', { platz: id }); rechne(); platzId = id; melde('ersetzt'); return true;
     },
     /** Eigenes Gericht auf einen Platz legen */
-    nimmGericht(wo, gericht, d = datum) {
-      const g = planer.gericht(gericht); if (!g) return; merkeRueck(); const id = echterPlatz(wo, d);
-      const v = varianten(g)[0]; Object.assign(platz(id, d), { status: d < heute ? 'gegessen' : 'gewaehlt', topf: null, gast: null, hand: null, gebucht: null, karte: { gericht, variante: v.id, gramm: Object.fromEntries(v.komponenten.map((x) => [x.zutat, x.standard])) } });
-      planer.saeubere(tag(d), k(d)); const ok = !!platz(id, d).karte; merke('genommen', { datum: d, gericht, platz: id }); rechneNach(d); if (ok) weiterNach(id, d); melde('genommen'); return ok;
+    nimmGericht(wo, gericht, d = datum, variante = null) {
+      const g = planer.gericht(gericht); if (!g) return; merkeRueck(); const id = echterPlatz(wo, d), v = varianten(g).find((x) => x.id === variante) || varianten(g)[0];
+      if (platz(id, d).status === 'gegessen') gibZurueck(platz(id, d));
+      Object.assign(platz(id, d), { status: d < heute ? 'gegessen' : 'gewaehlt', topf: null, gast: null, hand: null, gebucht: null, karte: { gericht, variante: v.id, gramm: Object.fromEntries(v.komponenten.map((x) => [x.zutat, x.standard])) } });
+      planer.saeubere(tag(d), k(d)); const ok = !!platz(id, d).karte; if (!ok) { z.zurueck(); return false; } merke('genommen', { datum: d, gericht, platz: id }); rechneNach(d); weiterNach(id, d); melde('genommen'); return true;
     },
 
     // ---------- Alltag: Filter, Küche, Schneller ----------
@@ -460,7 +467,7 @@ export async function ladeZustand(profil) {
     /** [{id, name, an}] */
     get geraete() { return GERAETE.map(([id, name]) => ({ id, name, an: (profil.geraete || GERAETE_START).includes(id) })); },
     /** Dauerhaftes: {geraete: [id], onepot, kochzeit, budget: € je Woche|null} */
-    setzeKueche(teil) { rueck = null; Object.assign(profil, teil); schreibe('profil', profil).catch((f) => console.error('Nicht gespeichert', f)); rechne(); melde('kueche'); },
+    setzeKueche(teil) { rueck = null; Object.assign(profil, teil); sichereProfil(); rechne(); melde('kueche'); },
     /** Schnellere Gerichte für eine gewählte Mahlzeit: [{gericht, name, zeit}] */
     schneller(id) { const p = platz(id); return planer.schneller(tag(), id, k()).map((c) => ({ gericht: c.gericht, name: karteInfo(c, p).titel, zeit: c.zeit, karte: c })); },
     nimmSchneller(id, karte) { merkeRueck(); const p = platz(id); planer.legeVor(p, karte); p.hand = null; merke('schneller', { platz: id, gericht: karte.gericht }); rechne(); melde('rezept'); },
@@ -714,6 +721,7 @@ export async function ladeZustand(profil) {
 
     // ---------- Sicherung ----------
     get gesichert() { return s.lernen.gesichert; },
+    get sicherungFaellig() { return sicherungFaellig(s.lernen.gesichert, Object.values(s.tage).filter((t) => t.plaetze.some((p) => p.status !== 'offen')).map((t) => t.datum).sort()[0], heute); },
     /** {name, text} der Sicherungsdatei */
     sicherung() { const jetzt = new Date().toISOString(); return { name: `nutri-${heute}.json`, text: JSON.stringify(baueSicherung(profil, { ...s, lernen: { ...s.lernen, gesichert: jetzt } }, jetzt)) }; },
     merkeSicherung() { s.lernen.gesichert = new Date().toISOString(); melde('lernen'); },
@@ -721,7 +729,7 @@ export async function ladeZustand(profil) {
     pruefeDatei: (inhalt) => pruefeDatei(inhalt),
     nimmAnpassung({ erstellt, regeln }) { s.lernen.anpassung = { erstellt, regeln }; merke('anpassung', { regeln: regeln.length }); rechne(); melde('lernen'); },
     /** Ersetzt alles durch die geprüfte Sicherung. Danach muss die Seite neu laden. */
-    async ladeSicherung(x) { clearTimeout(uhr); zu = true; try { await ersetzeAlles(x); } catch (f) { zu = false; sichere(); throw f; } },
+    async ladeSicherung(x) { clearTimeout(uhr); uhr = 0; zu = true; try { await ersetzeAlles(x); } catch (f) { zu = false; sichere(); throw f; } },
     plusTage, tageZwischen,
   };
   stelleZurueck(); richtePlan(); bereite(); z.beginne(); sichere();

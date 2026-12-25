@@ -387,6 +387,13 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
    * nur: auf diese Gerichte beschränken.
    * @returns {{gericht, variante, gramm?, topf?, gegart?, punkte: number}[]}
    */
+  // Dieselbe Aufgabe kommt beim Vorschlagen und gleich danach beim Stapel wieder: Ergebnis merken
+  const geloest = new Map();
+  const loese = (e) => {
+    const s = JSON.stringify(e); let r = geloest.get(s);
+    if (!r) { if (geloest.size > 2000) geloest.clear(); r = optimiere(e); geloest.set(s, r); }
+    return r;
+  };
   const stapel = (tag, platzId, k, nur = null) => {
     const p = tag.plaetze.find((x) => x.id === platzId), art = plaetze.get(platzId).art;
     const heute = new Set(tag.plaetze.filter((x) => x.id !== platzId && x.karte && x.status !== 'offen').map((x) => x.karte.gericht));
@@ -401,8 +408,8 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
     for (const g of gerichte) {
       if ((nur && !nur.has(g.id)) || !g.mahlzeit.includes(art) || heute.has(g.id) || p.weg.includes(g.id)) continue;
       const moeglich = kochbar(g, p, tag, k); if (!moeglich) continue;
-      const r = optimiere(eingabe(tag, k, moeglich)), m = r.mahlzeiten.find((x) => x.id === platzId);
-      karten.push({ gericht: g.id, variante: m.variante, gramm: m.gramm, punkte: r.j + (r.imRahmen ? 0 : QUALITAET.rahmen) + zuschlag(g, tag, platzId, k) + qualitaet(tag, platzId, g.id, r, p.gast, k) + (vorschlaege.has(g.id) ? 0.1 : vorrang(g, tag, k) ? -(g.eigen ? QUALITAET.eigen : QUALITAET.quelle) : 0) + (k.budget ? teuer(preisVonGramm(m.gramm, k), ((k.budget / 7) * ANTEIL[art]) / summeAnteile) : 0) });
+      const r = loese(eingabe(tag, k, moeglich)), m = r.mahlzeiten.find((x) => x.id === platzId);
+      karten.push({ gericht: g.id, variante: m.variante, gramm: { ...m.gramm }, punkte: r.j + (r.imRahmen ? 0 : QUALITAET.rahmen) + zuschlag(g, tag, platzId, k) + qualitaet(tag, platzId, g.id, r, p.gast, k) + (vorschlaege.has(g.id) ? 0.1 : vorrang(g, tag, k) ? -(g.eigen ? QUALITAET.eigen : QUALITAET.quelle) : 0) + (k.budget ? teuer(preisVonGramm(m.gramm, k), ((k.budget / 7) * ANTEIL[art]) / summeAnteile) : 0) });
     }
     return karten.sort((a, b) => a.punkte - b.punkte);
   };
@@ -436,7 +443,7 @@ export function erstellePlaner({ db, vorrat, gerichte, profil, mitesser = [], na
     }
     // Erst alles, dann nur noch die besten 30 je Platz gegeneinander
     const beste = new Map();
-    for (let runde = 0; runde < 3; runde++) for (const p of offen) {
+    for (let runde = 0; runde < (offen.length > 1 ? 3 : 1); runde++) for (const p of offen) {
       const l = stapel(tag, p.id, k, beste.get(p.id));
       if (!runde) beste.set(p.id, new Set([...l.slice(0, 30).map((c) => c.gericht), ...l.filter((c) => nachId.get(c.gericht).eigen || nachId.get(c.gericht).quelle).map((c) => c.gericht)]));
       legeVor(p, l[0]);
