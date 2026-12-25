@@ -18,8 +18,11 @@ function el(tag, klasse, text) {
 }
 
 async function heute(profil) {
-  wurzel.replaceChildren();
+  // Das Startbild bleibt stehen, bis die Daten da sind
+  const bild = Object.assign(document.createElement('img'), { className: 'start', src: 'icons/icon-192.png', width: 96, height: 96, alt: 'Nutri lädt' }), da = wurzel.querySelector(':scope > .start') || bild;
+  wurzel.replaceChildren(da);
   await starteHaupt({ wurzel, profil, beiProfil: (gewicht) => aendern(profil, gewicht).catch(fehlerAnzeige) });
+  da.remove();
 }
 
 function fehlerAnzeige(fehler) {
@@ -33,6 +36,7 @@ function fehlerAnzeige(fehler) {
 
 /** Startet das Onboarding mit dem Entwurf. Das alte Profil bleibt bis „Los geht’s“ gültig. */
 function onboarding(entwurf, alt = null) {
+  wurzel.querySelector(':scope > .start')?.remove();
   starteOnboarding({
     wurzel,
     neu: !alt,

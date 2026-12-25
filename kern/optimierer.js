@@ -16,6 +16,8 @@ const SOLL_GEWICHT = 8;
 const MAX_KOMBINATIONEN = 64;
 /** Anzahl Durchgänge beim gierigen Verfahren. */
 const GIERIG_DURCHGAENGE = 3;
+/** Abstand zum Besten, bis zu dem die Vorauswahl genau nachrechnet. */
+const GENAU = 1e-7;
 /** Höchstzahl der Runden im Koordinatenabstieg. */
 const MAX_RUNDEN = 50;
 
@@ -125,7 +127,15 @@ function normiere(eingabe) {
       obergrenze: new Set(eingabe.nurObergrenze ?? NUR_OBERGRENZE_VORGABE).has(k),
     }));
 
+  // Nur diese Nährstoffe gehen in J ein
+  const kcalIdx = namen.indexOf('kcal'), eiweissIdx = namen.indexOf('eiweiss');
+  const relevant = [...new Set([...bewertet.map((b) => b.idx), kcalIdx, eiweissIdx])].filter((x) => x >= 0);
+  for (const b of bewertet) b.stelle = relevant.indexOf(b.idx);
+
   return {
+    relevant,
+    kcalStelle: relevant.indexOf(kcalIdx),
+    eiweissStelle: relevant.indexOf(eiweissIdx),
     ziele,
     namen,
     festVektor,
@@ -205,28 +215,103 @@ function optimiereKombination(o, vs) {
     g: m.varianten[vs[i]].komponenten.map((k) => k.start),
   }));
 
+  // Schnelle Bewertung: Je Probe ändert sich nur eine Komponente. Alles davor steht als Zwischensumme bereit,
+  // alles danach wird in derselben Reihenfolge wie in bewerteIntern addiert, damit J auf das Bit gleich bleibt.
+  const { relevant, bewertet } = o, r = relevant.length, anzahl = o.offen.length;
+  const listen = o.offen.map((m, i) => m.varianten[vs[i]].komponenten);
+  const strafe = (k, menge) => ((menge - k.standard) / k.standard) ** 2;
+  const produkt = listen.map((l, i) => l.map((k, c) => Float64Array.from(relevant, (x) => sel[i].g[c] * k.pg[x])));
+  const summen = listen.map((l, i) => { const t = new Float64Array(r); for (const v of produkt[i]) for (let x = 0; x < r; x++) t[x] += v[x]; return t; });
+  const davorTag = new Float64Array(r), davor = new Float64Array(r), tot = new Float64Array(r), ist = new Float64Array(r);
+  const probe = (i, c, g, davorStrafe) => {
+    const l = listen[i], pg = l[c].pg;
+    for (let x = 0; x < r; x++) {
+      let t = davor[x] + g * pg[relevant[x]];
+      for (let d = c + 1; d < l.length; d++) t += produkt[i][d][x];
+      tot[x] = t;
+      let s = davorTag[x] + t;
+      for (let m = i + 1; m < anzahl; m++) s += summen[m][x];
+      ist[x] = s;
+    }
+    let lambdaSumme = davorStrafe;
+    if (l[c].lambdaAktiv) lambdaSumme += strafe(l[c], g);
+    for (let m = i; m < anzahl; m++) for (let d = m === i ? c + 1 : 0; d < listen[m].length; d++) if (listen[m][d].lambdaAktiv) lambdaSumme += strafe(listen[m][d], sel[m].g[d]);
+    let j = 0;
+    for (const w of bewertet) {
+      let a = (ist[w.stelle] - w.ziel) / w.ziel;
+      if (w.untergrenze) a = a < 0 ? a : 0;
+      if (w.obergrenze) a = a > 0 ? a : 0;
+      j += w.gewicht * a * a;
+    }
+    j += o.lambda * lambdaSumme;
+    if (o.eiweissZiel !== null && o.eiweissZiel > 0) {
+      for (let m = 0; m < anzahl; m++) {
+        if (!o.offen[m].hauptmahlzeit) continue;
+        const e = o.eiweissStelle >= 0 ? (m === i ? tot : summen[m])[o.eiweissStelle] : 0;
+        if (e < o.eiweissZiel) j += o.mu * ((o.eiweissZiel - e) / o.eiweissZiel) ** 2;
+      }
+    }
+    if (o.kcalStelle >= 0) for (let m = 0; m < anzahl; m++) if (o.offen[m].soll) j += SOLL_GEWICHT * ((m === i ? tot : summen[m])[o.kcalStelle] / o.offen[m].soll - 1) ** 2;
+    return j;
+  };
+
+  // Vorauswahl: J bis auf einen festen Rest und Rundung. Genau gerechnet wird nur, was dem Besten bis auf GENAU nahekommt.
+  const rest = new Float64Array(r), eigen = new Float64Array(r); let grob = new Float64Array(64);
+  const vorauswahl = (i, c) => {
+    const l = listen[i], k = l[c], pg = k.pg, raster = k.raster, mahl = o.offen[i];
+    if (grob.length < raster.length) grob = new Float64Array(raster.length);
+    for (let x = 0; x < r; x++) {
+      let t = davor[x]; for (let d = c + 1; d < l.length; d++) t += produkt[i][d][x];
+      eigen[x] = t; t += davorTag[x]; for (let m = i + 1; m < anzahl; m++) t += summen[m][x];
+      rest[x] = t;
+    }
+    const e = o.eiweissStelle, q = o.kcalStelle, mitEiweiss = o.eiweissZiel > 0 && mahl.hauptmahlzeit;
+    let min = Infinity;
+    for (let n = 0; n < raster.length; n++) {
+      const g = raster[n]; let j = k.lambdaAktiv ? o.lambda * strafe(k, g) : 0;
+      for (const w of bewertet) {
+        let a = (rest[w.stelle] + g * pg[w.idx] - w.ziel) / w.ziel;
+        if ((w.untergrenze && a > 0) || (w.obergrenze && a < 0)) a = 0;
+        j += w.gewicht * a * a;
+      }
+      if (mitEiweiss) { const f = o.eiweissZiel - (e >= 0 ? eigen[e] + g * pg[relevant[e]] : 0); if (f > 0) j += o.mu * (f / o.eiweissZiel) ** 2; }
+      if (q >= 0 && mahl.soll) j += SOLL_GEWICHT * ((eigen[q] + g * pg[relevant[q]]) / mahl.soll - 1) ** 2;
+      grob[n] = j; if (j < min) min = j;
+    }
+    return min + GENAU * (1 + min);
+  };
+
   let geaendert = true;
   let runde = 0;
   while (geaendert && runde < MAX_RUNDEN) {
     geaendert = false;
     runde++;
-    for (let i = 0; i < o.offen.length; i++) {
-      const komponenten = o.offen[i].varianten[vs[i]].komponenten;
+    for (let x = 0; x < r; x++) davorTag[x] = o.festVektor[relevant[x]];
+    let davorStrafe = 0;
+    for (let i = 0; i < anzahl; i++) {
+      const komponenten = listen[i];
+      davor.fill(0);
       for (let c = 0; c < komponenten.length; c++) {
-        const alt = sel[i].g[c];
+        const k = komponenten[c], alt = sel[i].g[c];
         let besteJ = Infinity;
         let besteG = alt;
-        for (const g of komponenten[c].raster) {
-          sel[i].g[c] = g;
-          const j = bewerteIntern(o, sel).j;
+        const grenze = vorauswahl(i, c);
+        for (let n = 0; n < k.raster.length; n++) {
+          if (grob[n] > grenze) continue;
+          const g = k.raster[n], j = probe(i, c, g, davorStrafe);
           if (j < besteJ || (j === besteJ && g < besteG)) {
             besteJ = j;
             besteG = g;
           }
         }
-        sel[i].g[c] = besteG;
-        if (besteG !== alt) geaendert = true;
+        if (besteG !== alt) {
+          geaendert = true; sel[i].g[c] = besteG;
+          for (let x = 0; x < r; x++) produkt[i][c][x] = besteG * k.pg[relevant[x]];
+        }
+        for (let x = 0; x < r; x++) davor[x] += produkt[i][c][x];
+        if (k.lambdaAktiv) davorStrafe += strafe(k, besteG);
       }
+      for (let x = 0; x < r; x++) { summen[i][x] = davor[x]; davorTag[x] += davor[x]; }
     }
   }
 

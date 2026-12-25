@@ -43,7 +43,7 @@ export function onlineTreffer(z, beiTipp) {
       const mein = new AbortController(); ab = mein;
       const l = await z.sucheOnline(t, mein.signal);
       if (ab !== mein) return;
-      if (!l.length) { if (!navigator.onLine) { box.replaceChildren(baue('p', 'l-online-kopf', 'Produkte: kein Internet')); zeig(box, true); } return; }
+      if (!l?.length) { if (!l) { box.replaceChildren(baue('p', 'l-online-kopf', 'Produkte gerade nicht erreichbar')); zeig(box, true); } return; }
       ab = null;
       box.replaceChildren(baue('p', 'l-online-kopf', 'Produkte'), ...l.map((p) => {
         const b = baue('button', 'l-zeile'); b.type = 'button';

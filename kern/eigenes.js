@@ -105,7 +105,7 @@ export function produktAusOff(antwort, ean) {
 /** Adresse der Namenssuche bei Open Food Facts. Längere Wörter dürfen einen Tippfehler haben. */
 export function suchAdresse(text, n = 20) {
   const woerter = String(text).toLocaleLowerCase('de-DE').split(/[^\p{L}\p{N}]+/u).filter(Boolean).slice(0, 6);
-  if (!woerter.length) return null;
+  if (!woerter.some((w) => w.length >= 3)) return null; // „((a-“ fände nur Zufälliges
   const q = woerter.map((w) => (w.length >= 4 ? `${w}~1` : w)).join(' ');
   return `https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=${n}&fields=code,${OFF_FELDER}`;
 }

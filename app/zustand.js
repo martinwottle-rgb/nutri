@@ -537,14 +537,14 @@ export async function ladeZustand(profil) {
     },
     /**
      * Produkte bei Open Food Facts nach Namen, ohne schon gespeicherte. Nur der Suchtext geht ins Netz. Ohne Netz leer.
-     * @returns {Promise<object[]>} Produkte wie bei produkt()
+     * @returns {Promise<object[]|null>} Produkte wie bei produkt(), null ohne Antwort
      */
     async sucheOnline(text, signal) {
       const url = suchAdresse(text); if (!url || String(text).trim().length < 3) return [];
       try {
         const a = await fetch(url, { signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
-        return a.ok ? produkteAusSuche(await a.json()).filter((p) => !s.eigene.produkte[p.ean]).slice(0, 8) : [];
-      } catch { return []; }
+        return a.ok ? produkteAusSuche(await a.json()).filter((p) => !s.eigene.produkte[p.ean]).slice(0, 8) : null;
+      } catch { return null; } // keine Verbindung oder Dienst gestört
     },
     stimmig,
     /** Speichert ein geprüftes Produkt {ean, name, packung, werte, tags}. @returns {string} Zutat-Id */

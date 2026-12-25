@@ -91,7 +91,15 @@ export function baueNaehrstoffe({ db, vorrat, referenz, synergien }) {
   };
   const leer = () => new Float64Array(ALLE.length);
   const plus = (a, b) => { for (let i = 0; i < a.length; i++) a[i] += b[i]; return a; };
-  const summe = (teile) => teile.reduce((s, t) => plus(s, werteTeil(t)), leer());
+  const summe = (teile) => {
+    const s = leer();
+    for (const t of teile) {
+      if (t.werte) { plus(s, werteTeil(t)); continue; }
+      const { v } = vektor(t.zutat, t.garart), g = t.gramm;
+      for (let i = 0; i < s.length; i++) s[i] += v[i] * g;
+    }
+    return s;
+  };
 
   const feinVon = new Map();
   /**

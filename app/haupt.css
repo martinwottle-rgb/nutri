@@ -63,3 +63,8 @@ body.haupt .auswahl.gleitend .auswahl-opt { font-size: var(--klein); }
 body.voll .neu { bottom: auto; top: calc(env(safe-area-inset-top) + 128px); }
 .neu .neu-ja { margin-left: 10px; background: var(--an); color: var(--an-text); font-weight: 600; }
 .neu-weg { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: inherit; cursor: pointer; }
+
+/* Startbild: erscheint nur, wenn das Laden spürbar dauert */
+.start { position: fixed; inset: 0; margin: auto; border-radius: 22px; animation: start 1.6s 350ms ease-in-out infinite alternate both; }
+@keyframes start { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .start { animation: none; } }
